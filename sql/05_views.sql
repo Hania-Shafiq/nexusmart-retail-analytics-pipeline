@@ -1,0 +1,20 @@
+-- =============================================================================
+-- Script: sql/05_views.sql
+-- Description: Analytical and Reporting Views for Power BI and Business Intelligence.
+-- Status: PLACEHOLDER / RESERVED FOR PHASE 9.
+--
+-- Planned Views:
+-- 1. dw.vw_executive_kpis:
+--    High-level metrics (NMV, Net Revenue, Return Rate, Cancellation Rate, Margin).
+-- 2. dw.vw_regional_performance:
+--    Sales and return metrics broken down by Pakistan province, region, and tier.
+-- 3. dw.vw_merchant_scorecard:
+--    Seller metrics (delivered lines, return rates, average ratings, volume).
+-- 4. dw.vw_customer_rfm:
+--    Customer segmentation by recency, frequency, and monetary contribution.
+-- 5. dw.vw_logistics_sla:
+--    Carrier performance, on-time delivery rates, and average delivery durations.
+--
+-- Author: NexusMart Data Engineering Team
+-- Note: Views will be implemented in Phase 9 after pipeline data loads are verified.
+-- =============================================================================
