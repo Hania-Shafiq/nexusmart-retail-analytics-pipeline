@@ -120,13 +120,13 @@ def clean(
         valid_orders = set(clean_orders_df["order_id"].dropna().astype(str).unique())
         orphan_order_mask = ~work_df["order_id"].astype(str).str.strip().isin(valid_orders)
         if orphan_order_mask.any():
-            for idx, row in work_df[orphan_order_mask].iterrows():
+            for rec in work_df[orphan_order_mask].to_dict(orient="records"):
                 rejected_rows_list.append(
                     build_reject_record(
                         source_file="order_items.csv",
-                        row_id=str(row.get("order_item_id", idx)),
+                        row_id=str(rec.get("order_item_id", "")),
                         reason_code="ORPHAN_ORDER_ID",
-                        raw_row=row,
+                        raw_row=rec,
                         run_id=run_id,
                     )
                 )
