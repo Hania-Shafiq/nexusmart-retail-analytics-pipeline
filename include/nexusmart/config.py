@@ -57,6 +57,9 @@ INPUT_DIR: Path = Path(os.getenv("INPUT_DIR", "data/input/batch_01_main"))
 if not INPUT_DIR.is_absolute():
     INPUT_DIR = PROJECT_ROOT / INPUT_DIR
 
+if not (INPUT_DIR / "locations.csv").exists() and (INPUT_DIR / "batch_01_main" / "locations.csv").exists():
+    INPUT_DIR = INPUT_DIR / "batch_01_main"
+
 # Directory for cleaned outputs, intermediate datasets, and reject audits
 OUTPUT_DIR: Path = Path(os.getenv("OUTPUT_DIR", "data/output"))
 if not OUTPUT_DIR.is_absolute():
@@ -66,19 +69,51 @@ if not OUTPUT_DIR.is_absolute():
 REJECTS_DIR: Path = OUTPUT_DIR / "rejects"
 REJECTS_DIR.mkdir(parents=True, exist_ok=True)
 
+# Directory containing database initialization and loader SQL scripts
+SQL_DIR: Path = Path(os.getenv("SQL_DIR", "sql"))
+if not SQL_DIR.is_absolute():
+    SQL_DIR = PROJECT_ROOT / SQL_DIR
+
+from urllib.parse import urlparse
+
 # -----------------------------------------------------------------------------
 # 2. PostgreSQL Warehouse Database Credentials
 # -----------------------------------------------------------------------------
+# Parse WAREHOUSE_URL if present in the environment
+_warehouse_url_env = os.getenv("WAREHOUSE_URL")
+if _warehouse_url_env:
+    _clean_url = _warehouse_url_env.replace("+psycopg2", "")
+    _parsed = urlparse(_clean_url)
+    _default_host = _parsed.hostname or "warehouse-db"
+    _default_port = _parsed.port or 5432
+    _default_user = _parsed.username or "warehouse"
+    _default_pw = _parsed.password or "warehouse_pw_123"
+    _default_db = _parsed.path.lstrip("/") or "nexusmart"
+else:
+    _default_host = "localhost"
+    _default_port = 5437
+    _default_user = "warehouse"
+    _default_pw = "warehouse_pw_123"
+    _default_db = "nexusmart"
+
 # Database host: 'localhost' for local development or 'warehouse-db' in Docker network
-DB_HOST: str = os.getenv("WAREHOUSE_HOST", "localhost")
+DB_HOST: str = os.getenv("WAREHOUSE_HOST", _default_host)
+DB_PORT: int = int(os.getenv("WAREHOUSE_PORT", str(_default_port)))
+DB_NAME: str = os.getenv("WAREHOUSE_DB", _default_db)
+DB_USER: str = os.getenv("WAREHOUSE_USER", _default_user)
+DB_PASSWORD: str = os.getenv("WAREHOUSE_PASSWORD", _default_pw)
 
-# Database port: 5433 when mapping from host to container, or 5432 internal
-DB_PORT: int = int(os.getenv("WAREHOUSE_PORT", "5433"))
-
-# Database name, credentials
-DB_NAME: str = os.getenv("WAREHOUSE_DB", "nexusmart")
-DB_USER: str = os.getenv("WAREHOUSE_USER", "warehouse")
-DB_PASSWORD: str = os.getenv("WAREHOUSE_PASSWORD", "warehouse_pw_123")
+# Inside Docker container, never use localhost for warehouse
+_is_docker = os.path.exists("/.dockerenv") or Path("/opt/airflow").is_dir()
+if _is_docker:
+    if DB_HOST in ("localhost", "127.0.0.1"):
+        DB_HOST = "warehouse-db"
+    if DB_PORT == 5437:
+        DB_PORT = 5432
+else:
+    # On Windows host, map localhost to 127.0.0.1 to avoid IPv6 ::1 timeout
+    if DB_HOST == "localhost":
+        DB_HOST = "127.0.0.1"
 
 # Formatted SQLAlchemy / psycopg connection string
 WAREHOUSE_URL: str = os.getenv(

@@ -69,6 +69,13 @@ def run_sql_file(file_path: Union[Path, str], conn: Optional[PgConnection] = Non
     with open(path, "r", encoding="utf-8") as f:
         sql_content = f.read()
 
+    # Check if file has any executable statements besides whitespace and comments
+    import re
+    cleaned_sql = re.sub(r"--.*$", "", sql_content, flags=re.MULTILINE).strip()
+    if not cleaned_sql:
+        logger.info(f"Skipping SQL file {path.name} (empty or comments only)")
+        return
+
     should_close = False
     if conn is None:
         conn = get_connection()
