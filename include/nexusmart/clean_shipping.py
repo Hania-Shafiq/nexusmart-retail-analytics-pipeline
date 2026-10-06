@@ -70,11 +70,11 @@ def clean(
     duplicate_rows_count = int(dup_mask.sum())
 
     if duplicate_rows_count > 0:
-        for idx, row in df[dup_mask].iterrows():
+        for row in df[dup_mask].to_dict(orient="records"):
             rejected_rows_list.append(
                 build_reject_record(
                     source_file="shipping.csv",
-                    row_id=str(row.get(id_col, idx)),
+                    row_id=str(row.get(id_col, "")),
                     reason_code="DUPLICATE_SHIPPING_ROW",
                     raw_row=row,
                     run_id=run_id,

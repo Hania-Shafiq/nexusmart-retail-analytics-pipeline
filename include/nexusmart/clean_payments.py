@@ -69,11 +69,11 @@ def clean(
     duplicate_rows_count = int(dup_mask.sum())
 
     if duplicate_rows_count > 0:
-        for idx, row in df[dup_mask].iterrows():
+        for row in df[dup_mask].to_dict(orient="records"):
             rejected_rows_list.append(
                 build_reject_record(
                     source_file="payments.csv",
-                    row_id=str(row.get("payment_id", idx)),
+                    row_id=str(row.get("payment_id", "")),
                     reason_code="DUPLICATE_PAYMENT_ROW",
                     raw_row=row,
                     run_id=run_id,
@@ -90,11 +90,11 @@ def clean(
     # Quarantine negative or zero amounts (corrupted ledger settlements)
     invalid_amount_mask = work_df["parsed_amount"].isna() | (work_df["parsed_amount"] <= 0)
     if invalid_amount_mask.any():
-        for idx, row in work_df[invalid_amount_mask].iterrows():
+        for row in work_df[invalid_amount_mask].to_dict(orient="records"):
             rejected_rows_list.append(
                 build_reject_record(
                     source_file="payments.csv",
-                    row_id=str(row.get("payment_id", idx)),
+                    row_id=str(row.get("payment_id", "")),
                     reason_code="INVALID_PAYMENT_AMOUNT",
                     raw_row=row,
                     run_id=run_id,

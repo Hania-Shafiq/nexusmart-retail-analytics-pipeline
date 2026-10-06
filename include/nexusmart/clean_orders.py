@@ -82,11 +82,11 @@ def clean(
     duplicate_rows_count = int(dup_mask.sum())
 
     if duplicate_rows_count > 0:
-        for idx, row in df[dup_mask].iterrows():
+        for row in df[dup_mask].to_dict(orient="records"):
             rejected_rows_list.append(
                 build_reject_record(
                     source_file="orders.csv",
-                    row_id=str(row.get("order_id", idx)),
+                    row_id=str(row.get("order_id", "")),
                     reason_code="DUPLICATE_ORDER_ROW",
                     raw_row=row,
                     run_id=run_id,
@@ -105,7 +105,10 @@ def clean(
     if shipping_df is not None and "order_id" in shipping_df.columns and "shipped_date" in shipping_df.columns:
         valid_shipped = shipping_df.dropna(subset=["shipped_date"]).copy()
         if not valid_shipped.empty:
-            shipping_date_map = dict(zip(valid_shipped["order_id"].astype(str), parse_date(valid_shipped["shipped_date"])))
+            s_dates = valid_shipped["shipped_date"]
+            if not pd.api.types.is_datetime64_any_dtype(s_dates):
+                s_dates = parse_date(s_dates)
+            shipping_date_map = dict(zip(valid_shipped["order_id"].astype(str), s_dates))
 
     # Cross-repair impossible dates using shipping dates where available
     if shipping_date_map:
@@ -116,11 +119,11 @@ def clean(
     # Check for remaining unresolvable / impossible dates (ORD-03)
     unresolvable_date_mask = work_df["parsed_order_date"].isna()
     if unresolvable_date_mask.any():
-        for idx, row in work_df[unresolvable_date_mask].iterrows():
+        for row in work_df[unresolvable_date_mask].to_dict(orient="records"):
             rejected_rows_list.append(
                 build_reject_record(
                     source_file="orders.csv",
-                    row_id=str(row.get("order_id", idx)),
+                    row_id=str(row.get("order_id", "")),
                     reason_code="INVALID_ORDER_DATE",
                     raw_row=row,
                     run_id=run_id,
@@ -131,11 +134,11 @@ def clean(
     # Check for future dates beyond 2025-06-30 (ORD-04)
     future_date_mask = work_df["parsed_order_date"] > MAX_VALID_ORDER_DATE
     if future_date_mask.any():
-        for idx, row in work_df[future_date_mask].iterrows():
+        for row in work_df[future_date_mask].to_dict(orient="records"):
             rejected_rows_list.append(
                 build_reject_record(
                     source_file="orders.csv",
-                    row_id=str(row.get("order_id", idx)),
+                    row_id=str(row.get("order_id", "")),
                     reason_code="FUTURE_ORDER_DATE",
                     raw_row=row,
                     run_id=run_id,

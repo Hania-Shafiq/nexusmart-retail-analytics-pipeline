@@ -72,11 +72,11 @@ def clean(
     duplicate_rows_count = int(dup_mask.sum())
 
     if duplicate_rows_count > 0:
-        for idx, row in df[dup_mask].iterrows():
+        for row in df[dup_mask].to_dict(orient="records"):
             rejected_rows_list.append(
                 build_reject_record(
                     source_file="returns.csv",
-                    row_id=str(row.get("return_id", idx)),
+                    row_id=str(row.get("return_id", "")),
                     reason_code="DUPLICATE_RETURN_ROW",
                     raw_row=row,
                     run_id=run_id,
@@ -96,11 +96,11 @@ def clean(
         orphan_item_mask = ~work_df["order_item_id"].astype(str).str.strip().isin(valid_items)
 
         if orphan_item_mask.any():
-            for idx, row in work_df[orphan_item_mask].iterrows():
+            for row in work_df[orphan_item_mask].to_dict(orient="records"):
                 rejected_rows_list.append(
                     build_reject_record(
                         source_file="returns.csv",
-                        row_id=str(row.get("return_id", idx)),
+                        row_id=str(row.get("return_id", "")),
                         reason_code="ORPHAN_ORDER_ITEM",
                         raw_row=row,
                         run_id=run_id,
@@ -146,48 +146,24 @@ def clean(
     if clean_orders_df is not None and "order_id" in clean_orders_df.columns and "order_date" in clean_orders_df.columns:
         order_date_map = dict(zip(clean_orders_df["order_id"].astype(str), parse_date(clean_orders_df["order_date"])))
 
-    work_df["days_to_return"] = np.nan
-    for idx, row in work_df.iterrows():
-        o_item_id = str(row.get("order_item_id", "")).strip()
-        o_id = str(row.get("order_id", item_order_id_map.get(o_item_id, ""))).strip()
-        r_dt = row["return_date"]
-        o_dt = order_date_map.get(o_id)
-
-        if pd.notna(r_dt) and pd.notna(o_dt):
-            diff = (r_dt - o_dt).days
-            if diff >= 0:
-                work_df.loc[idx, "days_to_return"] = diff
-            else:
-                # Realignment: return cannot happen before purchase
-                work_df.loc[idx, "return_date"] = o_dt + pd.Timedelta(days=1)
-                work_df.loc[idx, "days_to_return"] = 1
+    # Vectorized return timeline calculation and realignment
+    order_ids = work_df["order_item_id"].astype(str).map(item_order_id_map)
+    order_dates = order_ids.map(order_date_map)
+    
+    diff_days = (work_df["return_date"] - order_dates).dt.days
+    invalid_timeline = diff_days < 0
+    work_df.loc[invalid_timeline, "return_date"] = order_dates[invalid_timeline] + pd.Timedelta(days=1)
+    work_df["days_to_return"] = np.where(invalid_timeline, 1, np.where(diff_days >= 0, diff_days, np.nan))
 
     # -------------------------------------------------------------------------
     # STEP 5: Refund Amount Validation & Capping (RET-04)
     # -------------------------------------------------------------------------
     work_df["parsed_refund"] = work_df["refund_amount"].apply(parse_money)
 
-    clean_refunds: List[float] = []
-    capped_flags: List[bool] = []
-
-    for _, row in work_df.iterrows():
-        o_item_id = str(row.get("order_item_id", "")).strip()
-        raw_ref = row["parsed_refund"]
-        line_max = item_net_amount_map.get(o_item_id, float("inf"))
-
-        if raw_ref is None or np.isnan(raw_ref) or raw_ref < 0:
-            clean_refunds.append(0.0)
-            capped_flags.append(False)
-        elif raw_ref > line_max:
-            # Cap refund at line net purchase price
-            clean_refunds.append(float(line_max))
-            capped_flags.append(True)
-        else:
-            clean_refunds.append(float(raw_ref))
-            capped_flags.append(False)
-
-    work_df["refund_amount"] = clean_refunds
-    work_df["returned_amount_capped"] = capped_flags
+    # Vectorized refund capping
+    max_refunds = work_df["order_item_id"].astype(str).map(item_net_amount_map).fillna(float("inf"))
+    work_df["returned_amount_capped"] = (work_df["parsed_refund"] > max_refunds)
+    work_df["refund_amount"] = np.clip(work_df["parsed_refund"].fillna(0.0), 0.0, max_refunds).round(2)
 
     # Standardize string IDs
     work_df["return_id"] = work_df["return_id"].astype(str).str.strip()
