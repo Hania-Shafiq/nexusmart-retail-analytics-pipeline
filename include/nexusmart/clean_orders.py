@@ -241,18 +241,42 @@ def clean(
     work_df["order_total_repaired"] = is_bad_total
 
     # -------------------------------------------------------------------------
-    # STEP 7: Ship City Validation (ORD-11)
+    # STEP 7: Ship City Validation & Customer Fallback (ORD-11)
     # -------------------------------------------------------------------------
+    def _clean_city(c: Any) -> Optional[str]:
+        if pd.isna(c):
+            return None
+        s = str(c).strip()
+        if not s or s.lower() in ("", "nan", "none", "unknown"):
+            return None
+        try:
+            return str(int(float(s)))
+        except Exception:
+            return s
+
     valid_cities: Optional[Set[str]] = None
     if locations_df is not None and "city_id" in locations_df.columns:
-        valid_cities = set(locations_df["city_id"].dropna().astype(str).unique())
+        valid_cities = set(locations_df["city_id"].dropna().apply(_clean_city).unique())
 
-    raw_cities = work_df["ship_city_id"].fillna("Unknown").astype(str).str.strip()
-    is_na_city = raw_cities.isin(["", "nan", "NaN", "None", "Unknown"])
+    parsed_cities = work_df["ship_city_id"].apply(_clean_city)
+
+    # Cross-repair missing ship_city_id from customer's home city
+    cust_file = OUTPUT_DIR / "golden_customers.csv"
+    if not cust_file.exists():
+        cust_file = INPUT_DIR / "customers.csv"
+    if cust_file.exists():
+        try:
+            df_cust_ref = pd.read_csv(cust_file, low_memory=False)
+            if "customer_id" in df_cust_ref.columns and "city_id" in df_cust_ref.columns:
+                cust_city_map = dict(zip(df_cust_ref["customer_id"].astype(str), df_cust_ref["city_id"].apply(_clean_city)))
+                parsed_cities = parsed_cities.fillna(work_df["customer_id"].astype(str).map(cust_city_map))
+        except Exception as e:
+            logger.warning(f"Could not load customer home city fallback: {e}")
+
     if valid_cities is not None:
-        work_df["ship_city_id"] = np.where(is_na_city | ~raw_cities.isin(valid_cities), "Unknown", raw_cities)
+        work_df["ship_city_id"] = np.where(parsed_cities.isin(valid_cities), parsed_cities, "Unknown")
     else:
-        work_df["ship_city_id"] = np.where(is_na_city, "Unknown", raw_cities)
+        work_df["ship_city_id"] = parsed_cities.fillna("Unknown")
 
     # -------------------------------------------------------------------------
     # STEP 8: Payment Method Enrichment

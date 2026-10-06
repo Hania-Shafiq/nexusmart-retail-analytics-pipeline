@@ -100,3 +100,16 @@ SLA_METRO_DAYS: int = int(os.getenv("SLA_METRO_DAYS", "3"))
 SLA_TIER2_DAYS: int = int(os.getenv("SLA_TIER2_DAYS", "4"))
 SLA_TIER3_DAYS: int = int(os.getenv("SLA_TIER3_DAYS", "6"))
 
+# -----------------------------------------------------------------------------
+# 5. Data Quality Gate Thresholds
+# -----------------------------------------------------------------------------
+DQ_MAX_ORPHAN_PRODUCT_RATE_PCT: float = float(os.getenv("DQ_MAX_ORPHAN_PRODUCT_RATE_PCT", "1.0"))
+DQ_MAX_ORPHAN_CUSTOMER_RATE_PCT: float = float(os.getenv("DQ_MAX_ORPHAN_CUSTOMER_RATE_PCT", "1.0"))
+DQ_MAX_UNKNOWN_LOCATION_RATE_PCT: float = float(os.getenv("DQ_MAX_UNKNOWN_LOCATION_RATE_PCT", "3.0"))
+DQ_MAX_SHIPPING_FEE_ALLOC_DIFF_PCT: float = float(os.getenv("DQ_MAX_SHIPPING_FEE_ALLOC_DIFF_PCT", "0.1"))
+DQ_MIN_ORDER_TOTAL_MATCH_PCT: float = float(os.getenv("DQ_MIN_ORDER_TOTAL_MATCH_PCT", "90.0"))
+DQ_MAX_REJECT_RATE_ORDER_ITEMS_PCT: float = float(os.getenv("DQ_MAX_REJECT_RATE_ORDER_ITEMS_PCT", "1.0"))
+DQ_MAX_REJECT_RATE_RETURNS_PCT: float = float(os.getenv("DQ_MAX_REJECT_RATE_RETURNS_PCT", "3.0"))
+DQ_MAX_NMV_DIFF_PCT: float = float(os.getenv("DQ_MAX_NMV_DIFF_PCT", "5.0"))
+
+
