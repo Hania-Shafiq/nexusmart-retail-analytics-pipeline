@@ -487,3 +487,100 @@ def load_dimensions(run_id: Optional[str] = None) -> Dict[str, Any]:
         return dim_summary
     finally:
         conn.close()
+
+
+def load_fact_sales(run_id: Optional[str] = None) -> Dict[str, Any]:
+    """
+    Loads the central FactSales table in dw.fact_sales from staging tables.
+
+    Executes sql/07_load_fact_sales.sql idempotently via INSERT ... ON CONFLICT (order_item_id)
+    DO UPDATE, guaranteeing zero Cartesian duplication by pre-aggregating payments,
+    deduplicating shipments, and aggregating valid returns per line item.
+
+    Args:
+        run_id: Optional execution run identifier.
+
+    Returns:
+        Dict[str, Any]: Reconciliation block containing row counts, financial KPIs,
+                        orphan key distributions, and logistics shipping fee totals.
+    """
+    if run_id is None:
+        run_id = generate_run_id()
+
+    logger.info(f"--- STARTING FACT SALES LOAD (Run ID: {run_id}) ---")
+    conn = get_connection()
+    t0 = datetime.now(timezone.utc)
+
+    try:
+        sql_file = PROJECT_ROOT / "sql" / "07_load_fact_sales.sql"
+        run_sql_file(sql_file, conn=conn)
+
+        # Query reconciliation KPIs and invariant metrics
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT
+                    COUNT(*)                                                                             AS fact_rows,
+                    COUNT(DISTINCT order_item_id)                                                        AS distinct_order_items,
+                    (SELECT COUNT(*) FROM staging.stg_order_items)                                       AS stg_order_items_rows,
+                    ROUND(SUM(net_amount) FILTER (WHERE NOT is_cancelled), 2)                            AS nmv,
+                    ROUND(SUM(returned_amount) FILTER (WHERE NOT is_cancelled), 2)                       AS refunds,
+                    ROUND((SUM(net_amount) FILTER (WHERE NOT is_cancelled) - 
+                           SUM(returned_amount) FILTER (WHERE NOT is_cancelled)), 2)                     AS net_revenue,
+                    ROUND(100.0 * COUNT(DISTINCT order_id) FILTER (WHERE is_cancelled) / 
+                          NULLIF(COUNT(DISTINCT order_id), 0), 2)                                       AS cancellation_rate,
+                    ROUND(100.0 * COUNT(*) FILTER (WHERE is_returned) / 
+                          NULLIF(COUNT(*) FILTER (WHERE is_delivered), 0), 2)                           AS return_rate,
+                    ROUND(SUM(net_amount) FILTER (WHERE NOT is_cancelled) / 
+                          NULLIF(COUNT(DISTINCT order_id) FILTER (WHERE NOT is_cancelled), 0), 2)       AS aov,
+                    COUNT(*) FILTER (WHERE product_key = -1)                                            AS orphan_product_lines,
+                    COUNT(*) FILTER (WHERE customer_key = -1)                                           AS orphan_customer_lines,
+                    ROUND(SUM(shipping_fee_alloc), 2)                                                   AS total_allocated_shipping,
+                    (
+                        WITH deduped_shipping AS (
+                            SELECT DISTINCT ON (order_id) order_id, shipping_fee
+                            FROM staging.stg_shipping
+                            ORDER BY order_id, delivered_date DESC NULLS LAST, shipping_id
+                        )
+                        SELECT ROUND(SUM(shipping_fee), 2)
+                        FROM deduped_shipping
+                        WHERE order_id IN (SELECT order_id FROM staging.stg_order_items)
+                    )                                                                                    AS total_order_shipping
+                FROM dw.fact_sales;
+                """
+            )
+            row = cur.fetchone()
+
+        recon: Dict[str, Any] = {
+            "fact_rows": row[0],
+            "distinct_order_items": row[1],
+            "stg_order_items_rows": row[2],
+            "nmv": float(row[3]) if row[3] is not None else 0.0,
+            "refunds": float(row[4]) if row[4] is not None else 0.0,
+            "net_revenue": float(row[5]) if row[5] is not None else 0.0,
+            "cancellation_rate": float(row[6]) if row[6] is not None else 0.0,
+            "return_rate": float(row[7]) if row[7] is not None else 0.0,
+            "aov": float(row[8]) if row[8] is not None else 0.0,
+            "orphan_product_lines": row[9],
+            "orphan_customer_lines": row[10],
+            "total_allocated_shipping": float(row[11]) if row[11] is not None else 0.0,
+            "total_order_shipping": float(row[12]) if row[12] is not None else 0.0,
+            "shipping_diff": round(float(row[11]) - float(row[12]), 2) if row[11] is not None and row[12] is not None else 0.0,
+        }
+
+        log_pipeline_audit(
+            conn=conn,
+            run_id=run_id,
+            task_name="load_fact_sales",
+            rows_read=recon["stg_order_items_rows"],
+            rows_rejected=0,
+            rows_loaded=recon["fact_rows"],
+            status="SUCCESS",
+            started_at=t0,
+        )
+
+        logger.info(f"--- FACT SALES LOAD COMPLETED SUCCESSFULLY (Run ID: {run_id}) ---")
+        return recon
+    finally:
+        conn.close()
+

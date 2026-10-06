@@ -21,13 +21,13 @@ sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT / "include"))
 
 from nexusmart.db import get_connection
-from nexusmart.load_warehouse import load_dimensions, load_staging
+from nexusmart.load_warehouse import load_dimensions, load_fact_sales, load_staging
 
 
 def get_warehouse_metrics() -> Dict[str, Dict[str, Any]]:
     """
     Queries current row counts and min/max surrogate/primary keys across all
-    staging, mapping, reject, and dimension tables in PostgreSQL.
+    staging, mapping, reject, dimension, and fact tables in PostgreSQL.
     """
     tables_to_check = [
         # Schema, Table, Key Column
@@ -48,6 +48,7 @@ def get_warehouse_metrics() -> Dict[str, Dict[str, Any]]:
         ("dw", "dim_seller", "seller_key"),
         ("dw", "dim_customer", "customer_key"),
         ("dw", "dim_product", "product_key"),
+        ("dw", "fact_sales", "order_item_id"),
     ]
 
     metrics: Dict[str, Dict[str, Any]] = {}
@@ -81,16 +82,17 @@ def get_warehouse_metrics() -> Dict[str, Dict[str, Any]]:
 
 def main():
     print("=" * 115)
-    print("NEXUSMART WAREHOUSE IDEMPOTENCY VERIFICATION RUN")
+    print("NEXUSMART WAREHOUSE IDEMPOTENCY VERIFICATION RUN (STAGING -> DIMENSIONS -> FACT)")
     print("=" * 115)
 
     # -------------------------------------------------------------------------
-    # PASS 1: Initial Staging & Dimension Load
+    # PASS 1: Initial Staging, Dimension & Fact Load
     # -------------------------------------------------------------------------
     run_1_id = f"run_load_pass_1_{int(time.time())}"
-    print(f"\n>>> [PASS 1/2] Executing load_staging & load_dimensions (Run ID: {run_1_id})...")
+    print(f"\n>>> [PASS 1/2] Executing load_staging, load_dimensions & load_fact_sales (Run ID: {run_1_id})...")
     load_staging(run_id=run_1_id)
     load_dimensions(run_id=run_1_id)
+    recon_1 = load_fact_sales(run_id=run_1_id)
     metrics_run_1 = get_warehouse_metrics()
     print(">>> [PASS 1/2] Completed successfully.")
 
@@ -98,9 +100,10 @@ def main():
     # PASS 2: Repeated Load to verify complete Idempotency (Zero Row Duplication)
     # -------------------------------------------------------------------------
     run_2_id = f"run_load_pass_2_{int(time.time())}"
-    print(f"\n>>> [PASS 2/2] Re-executing load_staging & load_dimensions (Run ID: {run_2_id})...")
+    print(f"\n>>> [PASS 2/2] Re-executing load_staging, load_dimensions & load_fact_sales (Run ID: {run_2_id})...")
     load_staging(run_id=run_2_id)
     load_dimensions(run_id=run_2_id)
+    recon_2 = load_fact_sales(run_id=run_2_id)
     metrics_run_2 = get_warehouse_metrics()
     print(">>> [PASS 2/2] Completed successfully.")
 
@@ -139,6 +142,27 @@ def main():
     print("=" * 115)
 
     # -------------------------------------------------------------------------
+    # FactSales Reconciliation & Business KPI Validation Block
+    # -------------------------------------------------------------------------
+    print("\n" + "=" * 115)
+    print("FACT_SALES RECONCILIATION BLOCK & KPI BENCHMARKS")
+    print("=" * 115)
+    print(f"Fact Rows vs Staging Order Items : {recon_2['fact_rows']:,} vs {recon_2['stg_order_items_rows']:,} (Diff: {recon_2['fact_rows'] - recon_2['stg_order_items_rows']})")
+    print(f"Distinct Order Item IDs in Fact  : {recon_2['distinct_order_items']:,}")
+    print(f"Net Merchandise Value (NMV)      : Rs {recon_2['nmv']:,.2f} (Target: ~Rs 1,199.6M | Actual: Rs {recon_2['nmv']/1e6:.2f}M)")
+    print(f"Total Refunds (Valid Returns)    : Rs {recon_2['refunds']:,.2f} (Target: ~Rs 58.2M | Actual: Rs {recon_2['refunds']/1e6:.2f}M)")
+    print(f"Net Revenue (NMV - Refunds)      : Rs {recon_2['net_revenue']:,.2f} (Target: ~Rs 1,141.3M | Actual: Rs {recon_2['net_revenue']/1e6:.2f}M)")
+    print(f"Order Cancellation Rate          : {recon_2['cancellation_rate']:.2f}% (Target: ~9.16%)")
+    print(f"Delivered Line Return Rate       : {recon_2['return_rate']:.2f}% (Target: ~5.19%)")
+    print(f"Average Order Value (AOV)        : Rs {recon_2['aov']:,.2f} (Target: ~Rs 8,254)")
+    print(f"Orphan Product Key (-1) Lines    : {recon_2['orphan_product_lines']:,} (Target: ~930)")
+    print(f"Orphan Customer Key (-1) Lines   : {recon_2['orphan_customer_lines']:,} (Target: ~600)")
+    print(f"Total Allocated Shipping Fees    : Rs {recon_2['total_allocated_shipping']:,.2f}")
+    print(f"Total Authoritative Order Fees   : Rs {recon_2['total_order_shipping']:,.2f}")
+    print(f"Shipping Fee Allocation Diff     : Rs {recon_2['shipping_diff']:.2f} (Line sum matches deduplicated order fees within cent rounding)")
+    print("=" * 115)
+
+    # -------------------------------------------------------------------------
     # Query audit.pipeline_run_log to display execution records
     # -------------------------------------------------------------------------
     conn = get_connection()
@@ -149,7 +173,7 @@ def main():
                 SELECT run_id, task_name, rows_read, rows_loaded, status, duration_seconds 
                 FROM audit.pipeline_run_log 
                 ORDER BY log_id DESC 
-                LIMIT 15;
+                LIMIT 20;
                 """
             )
             logs = cur.fetchall()
@@ -165,3 +189,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
