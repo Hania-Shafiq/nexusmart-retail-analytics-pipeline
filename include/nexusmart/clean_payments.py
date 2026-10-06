@@ -85,7 +85,7 @@ def clean(
     # -------------------------------------------------------------------------
     # STEP 2: Monetary Parsing & Invalid Amount Quarantine (PAY-02)
     # -------------------------------------------------------------------------
-    work_df["parsed_amount"] = work_df["amount"].apply(parse_money)
+    work_df["parsed_amount"] = parse_money(work_df["amount"])
 
     # Quarantine negative or zero amounts (corrupted ledger settlements)
     invalid_amount_mask = work_df["parsed_amount"].isna() | (work_df["parsed_amount"] <= 0)
@@ -107,12 +107,13 @@ def clean(
     # -------------------------------------------------------------------------
     # STEP 3: Payment Method & Status Canonicalization (PAY-04, PAY-05)
     # -------------------------------------------------------------------------
-    work_df["payment_method"] = work_df["payment_method"].apply(
-        lambda m: canon_lookup(m, PAYMENT_METHOD_MAP, default="COD")
-    )
-    work_df["payment_status"] = work_df["payment_status"].apply(
-        lambda s: canon_lookup(s, PAYMENT_STATUS_MAP, default="Pending")
-    )
+    unique_methods = work_df["payment_method"].dropna().unique()
+    method_lookup = {m: canon_lookup(m, PAYMENT_METHOD_MAP, default="COD") for m in unique_methods}
+    work_df["payment_method"] = work_df["payment_method"].map(method_lookup).fillna("COD")
+
+    unique_statuses = work_df["payment_status"].dropna().unique()
+    status_lookup = {s: canon_lookup(s, PAYMENT_STATUS_MAP, default="Pending") for s in unique_statuses}
+    work_df["payment_status"] = work_df["payment_status"].map(status_lookup).fillna("Pending")
 
     # -------------------------------------------------------------------------
     # STEP 4: Date Parsing & Timeline Cross-Repair (PAY-03)

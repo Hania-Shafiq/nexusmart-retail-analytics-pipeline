@@ -22,11 +22,11 @@
 -- -----------------------------------------------------------------------------
 INSERT INTO dw.dim_date (
     date_key, full_date, year, quarter, month, month_name, year_month,
-    week, day, day_of_month, day_name, is_weekend, is_holiday, holiday_name,
+    week, day_of_month, day_name, is_weekend, is_holiday, holiday_name,
     is_ramadan, is_pre_eid_week, shopping_event
 ) VALUES (
     -1, '1900-01-01'::DATE, 1900, 1, 1, 'Unknown', '1900-01',
-    1, 1, 1, 'Unknown', FALSE, FALSE, NULL,
+    1, 1, 'Unknown', FALSE, FALSE, NULL,
     FALSE, FALSE, 'None'
 )
 ON CONFLICT (date_key) DO NOTHING;
@@ -133,12 +133,12 @@ date_enriched AS (
 )
 INSERT INTO dw.dim_date (
     date_key, full_date, year, quarter, month, month_name, year_month,
-    week, day, day_of_month, day_name, is_weekend, is_holiday, holiday_name,
+    week, day_of_month, day_name, is_weekend, is_holiday, holiday_name,
     is_ramadan, is_pre_eid_week, shopping_event
 )
 SELECT
     date_key, full_date, year, quarter, month, month_name, year_month,
-    week, day_of_month, day_of_month, day_name, is_weekend, (holiday_name IS NOT NULL), holiday_name,
+    week, day_of_month, day_name, is_weekend, (holiday_name IS NOT NULL), holiday_name,
     is_ramadan, is_pre_eid_week, shopping_event
 FROM date_enriched
 ON CONFLICT (date_key) DO UPDATE SET
@@ -149,7 +149,6 @@ ON CONFLICT (date_key) DO UPDATE SET
     month_name      = EXCLUDED.month_name,
     year_month      = EXCLUDED.year_month,
     week            = EXCLUDED.week,
-    day             = EXCLUDED.day,
     day_of_month    = EXCLUDED.day_of_month,
     day_name        = EXCLUDED.day_name,
     is_weekend      = EXCLUDED.is_weekend,

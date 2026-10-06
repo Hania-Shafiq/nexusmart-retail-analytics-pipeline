@@ -92,3 +92,11 @@ WAREHOUSE_URL: str = os.getenv(
 # Maximum acceptable percentage of rejected records before raising pipeline alarm
 # Default 0.05 represents a 5% rejection tolerance
 MAX_REJECT_RATE_THRESHOLD: float = float(os.getenv("MAX_REJECT_RATE_THRESHOLD", "0.05"))
+
+# -----------------------------------------------------------------------------
+# 4. Delivery SLA Thresholds (Days)
+# -----------------------------------------------------------------------------
+SLA_METRO_DAYS: int = int(os.getenv("SLA_METRO_DAYS", "3"))
+SLA_TIER2_DAYS: int = int(os.getenv("SLA_TIER2_DAYS", "4"))
+SLA_TIER3_DAYS: int = int(os.getenv("SLA_TIER3_DAYS", "6"))
+

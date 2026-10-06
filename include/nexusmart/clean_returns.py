@@ -127,12 +127,13 @@ def clean(
     # -------------------------------------------------------------------------
     # STEP 3: Return Reason & Status Canonicalization (RET-01, RET-02)
     # -------------------------------------------------------------------------
-    work_df["return_reason"] = work_df["return_reason"].apply(
-        lambda r: canon_lookup(r, RETURN_REASON_MAP, default="Changed mind")
-    )
-    work_df["return_status"] = work_df["return_status"].apply(
-        lambda s: canon_lookup(s, RETURN_STATUS_MAP, default="Refunded")
-    )
+    uniq_reasons = work_df["return_reason"].dropna().unique()
+    reason_map = {r: canon_lookup(r, RETURN_REASON_MAP, default="Changed mind") for r in uniq_reasons}
+    work_df["return_reason"] = work_df["return_reason"].map(reason_map).fillna("Changed mind")
+
+    uniq_statuses = work_df["return_status"].dropna().unique()
+    status_map = {s: canon_lookup(s, RETURN_STATUS_MAP, default="Refunded") for s in uniq_statuses}
+    work_df["return_status"] = work_df["return_status"].map(status_map).fillna("Refunded")
 
     # Flag valid returns: only Refunded and Approved reduce revenue in DW
     work_df["is_valid_return"] = work_df["return_status"].isin(["Refunded", "Approved"])

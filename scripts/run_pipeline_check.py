@@ -116,7 +116,13 @@ def main():
     # 6. Shipping
     print("[6/9] Processing shipping.csv...")
     raw_shp = pd.read_csv(INPUT_DIR / "shipping.csv")
-    clean_shp, rej_shp, stats_shp = clean_shipping(raw_shp, run_id=run_id)
+    raw_ord_temp = pd.read_csv(INPUT_DIR / "orders.csv")
+    clean_shp, rej_shp, stats_shp = clean_shipping(
+        raw_shp,
+        orders_df=raw_ord_temp,
+        locations_df=clean_loc,
+        run_id=run_id,
+    )
     summary_rows.append({
         "file": "shipping.csv",
         "read": stats_shp["rows_read"],
@@ -135,6 +141,7 @@ def main():
         locations_df=clean_loc,
         payments_summary_df=pay_summary,
         shipping_df=clean_shp,
+        payments_df=clean_pay,
         run_id=run_id,
     )
     summary_rows.append({
@@ -199,12 +206,53 @@ def main():
 
     # Save cleaned tables to data/output/
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    clean_loc.to_csv(OUTPUT_DIR / "clean_locations.csv", index=False)
+    clean_sel.to_csv(OUTPUT_DIR / "clean_sellers.csv", index=False)
+    clean_cust.to_csv(OUTPUT_DIR / "golden_customers.csv", index=False)
+    cust_map.to_csv(OUTPUT_DIR / "customer_id_mapping.csv", index=False)
+    clean_prod.to_csv(OUTPUT_DIR / "clean_products.csv", index=False)
+    prod_map.to_csv(OUTPUT_DIR / "product_id_mapping.csv", index=False)
     clean_pay.to_csv(OUTPUT_DIR / "clean_payments.csv", index=False)
     clean_shp.to_csv(OUTPUT_DIR / "clean_shipping.csv", index=False)
     clean_ord.to_csv(OUTPUT_DIR / "clean_orders.csv", index=False)
     clean_oit.to_csv(OUTPUT_DIR / "clean_order_items.csv", index=False)
     clean_ret.to_csv(OUTPUT_DIR / "clean_returns.csv", index=False)
     print("\nAll cleaned datasets saved successfully to data/output/.")
+
+    # -------------------------------------------------------------------------
+    # WAREHOUSE LOAD CHAIN: Staging -> Dimensions -> Fact (Run 1 & 2)
+    # -------------------------------------------------------------------------
+    from nexusmart.load_warehouse import load_staging, load_dimensions, load_fact_sales
+    print("\n" + "=" * 110)
+    print("EXECUTING WAREHOUSE LOADS (PostgreSQL)")
+    print("=" * 110)
+    print("[1/3] Loading Staging Tables...")
+    stg_res = load_staging(run_id=run_id)
+    print(f"Loaded staging tables: {list(stg_res.keys())}")
+
+    print("\n[2/3] Loading Dimensional Tables...")
+    dim_res = load_dimensions(run_id=run_id)
+    print("Dimensions loaded:", dim_res)
+
+    print("\n[3/3] Loading FactSales (Run 1)...")
+    fact_1 = load_fact_sales(run_id=run_id)
+
+    print("\n[3/3] Loading FactSales (Run 2 - Idempotency Verification)...")
+    fact_2 = load_fact_sales(run_id=run_id)
+
+    print("\n" + "=" * 110)
+    print("FINAL RECONCILIATION SUMMARY (Fact Sales)")
+    print("=" * 110)
+    print(f"Fact Rows (Run 1): {fact_1['fact_rows']:,} | Run 2: {fact_2['fact_rows']:,}")
+    print(f"Net Merchandise Value (NMV): Rs {fact_2['nmv'] / 1e6:,.2f}M")
+    print(f"Refunds: Rs {fact_2['refunds'] / 1e6:,.2f}M")
+    print(f"Net Revenue: Rs {fact_2['net_revenue'] / 1e6:,.2f}M")
+    print(f"Cancellation Rate: {fact_2['cancellation_rate']}%")
+    print(f"Return Rate: {fact_2['return_rate']}%")
+    print(f"Courier Shipping Allocated: Rs {fact_2['total_allocated_shipping'] / 1e6:,.2f}M")
+    print(f"Total Order Shipping: Rs {fact_2['total_order_shipping'] / 1e6:,.2f}M")
+    print(f"Shipping Diff: Rs {fact_2['shipping_diff']}")
+    print("=" * 110)
 
 
 if __name__ == "__main__":

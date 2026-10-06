@@ -116,9 +116,8 @@ valid_returns_agg AS (
 
 -- -----------------------------------------------------------------------------
 -- CTE 4: prepared_items
--- Purpose: Resolves catalog product metadata, applies quantity bounds (resetting
---          extreme wholesale anomalies > 20 to 1 per cleaning rules), and repairs
---          unreasonable unit prices against catalog baselines.
+-- Purpose: Resolves catalog product metadata and surrogate key references.
+--          Price, quantity, and discount repairs are pre-processed in clean_order_items.
 -- -----------------------------------------------------------------------------
 prepared_items AS (
     SELECT
@@ -126,19 +125,11 @@ prepared_items AS (
         oi.order_id,
         oi.product_id,
         oi.seller_id,
-        -- Reset non-positive or bulk quantities (> 20) to 1 per cleaning rules
-        CASE
-            WHEN oi.quantity <= 0 OR oi.quantity > 20 THEN 1
-            ELSE oi.quantity
-        END AS quantity,
-        -- Repair extreme price outliers and corrupted currency values
-        CASE
-            WHEN oi.unit_price >= 50000 AND p.list_price >= 50000 THEN ROUND(COALESCE(p.cost_price * 1.5, 1000.0), 2)
-            WHEN oi.unit_price >= 50000 AND p.list_price > 0 THEN p.list_price
-            WHEN oi.unit_price <= 0 AND p.list_price > 0 AND p.list_price < 50000 THEN p.list_price
-            WHEN p.list_price > 0 AND p.list_price < 50000 AND (oi.unit_price / p.list_price NOT BETWEEN 0.6 AND 1.6) THEN p.list_price
-            ELSE oi.unit_price
-        END AS unit_price,
+        oi.quantity,
+        oi.unit_price,
+        ROUND(oi.quantity * oi.unit_price, 2) AS gross_amount,
+        oi.discount_amount,
+        ROUND((oi.quantity * oi.unit_price) - oi.discount_amount, 2) AS net_amount,
         p.product_key,
         p.cost_price
     FROM staging.stg_order_items oi
@@ -148,13 +139,13 @@ prepared_items AS (
 
 -- -----------------------------------------------------------------------------
 -- CTE 5: order_gross_totals
--- Purpose: Computes total order gross across repaired items to serve as the
+-- Purpose: Computes total order gross across line items to serve as the
 --          denominator for proportional shipping fee allocation.
 -- -----------------------------------------------------------------------------
 order_gross_totals AS (
     SELECT
         order_id,
-        SUM(quantity * unit_price) AS total_order_gross,
+        SUM(gross_amount) AS total_order_gross,
         COUNT(*) AS total_line_count
     FROM prepared_items
     GROUP BY order_id
@@ -187,15 +178,15 @@ fact_source AS (
         -- Purchase Quantitative & Monetary Measures
         pi.quantity,
         pi.unit_price,
-        ROUND(pi.quantity * pi.unit_price, 2) AS gross_amount,
-        ROUND(pi.quantity * pi.unit_price * COALESCE(o.discount_pct, 0) / 100.0, 2) AS discount_amount,
-        ROUND(pi.quantity * pi.unit_price - (pi.quantity * pi.unit_price * COALESCE(o.discount_pct, 0) / 100.0), 2) AS net_amount,
+        pi.gross_amount,
+        pi.discount_amount,
+        pi.net_amount,
         ROUND(pi.quantity * COALESCE(pi.cost_price, 0.00), 2) AS cost_amount,
 
         -- Proportional Shipping Fee Allocation
         CASE
             WHEN shp.shipping_fee IS NULL THEN 0.00
-            WHEN ogt.total_order_gross > 0 THEN ROUND(shp.shipping_fee * ((pi.quantity * pi.unit_price) / ogt.total_order_gross), 2)
+            WHEN ogt.total_order_gross > 0 THEN ROUND(shp.shipping_fee * (pi.gross_amount / ogt.total_order_gross), 2)
             ELSE ROUND(shp.shipping_fee / ogt.total_line_count, 2)
         END AS shipping_fee_alloc,
 
@@ -207,15 +198,12 @@ fact_source AS (
 
         CASE
             WHEN o.order_status = 'Cancelled' OR ret.order_item_id IS NULL THEN 0.00
-            ELSE LEAST(
-                ret.raw_returned_amount,
-                ROUND(pi.quantity * pi.unit_price - (pi.quantity * pi.unit_price * COALESCE(o.discount_pct, 0) / 100.0), 2)
-            )
+            ELSE LEAST(ret.raw_returned_amount, pi.net_amount)
         END AS returned_amount,
 
         CASE
             WHEN o.order_status = 'Cancelled' OR ret.order_item_id IS NULL THEN FALSE
-            WHEN ret.raw_returned_amount > ROUND(pi.quantity * pi.unit_price - (pi.quantity * pi.unit_price * COALESCE(o.discount_pct, 0) / 100.0), 2) THEN TRUE
+            WHEN ret.raw_returned_amount > pi.net_amount THEN TRUE
             ELSE FALSE
         END AS returned_amount_capped,
 
@@ -244,16 +232,16 @@ fact_source AS (
         o.order_status = 'Cancelled'                                   AS is_cancelled,
         COALESCE(shp.delivery_status, o.order_status) = 'In Transit'  AS is_in_transit,
 
-        -- On-Time Delivery SLA Verification (Metro <= 3 days, Tier-2 <= 5 days, Tier-3 <= 7 days)
+        -- On-Time Delivery SLA Verification (Metro <= 3 days, Tier-2 <= 4 days, Tier-3 <= 6 days)
         CASE
             WHEN COALESCE(shp.delivery_status, o.order_status) != 'Delivered'
                  OR shp.shipped_date IS NULL
                  OR shp.delivered_date IS NULL
             THEN NULL
             WHEN COALESCE(l.tier, 'Tier-2') = 'Metro'  THEN (shp.delivered_date - shp.shipped_date <= 3)
-            WHEN COALESCE(l.tier, 'Tier-2') = 'Tier-2' THEN (shp.delivered_date - shp.shipped_date <= 5)
-            WHEN COALESCE(l.tier, 'Tier-2') = 'Tier-3' THEN (shp.delivered_date - shp.shipped_date <= 7)
-            ELSE (shp.delivered_date - shp.shipped_date <= 5)
+            WHEN COALESCE(l.tier, 'Tier-2') = 'Tier-2' THEN (shp.delivered_date - shp.shipped_date <= 4)
+            WHEN COALESCE(l.tier, 'Tier-2') = 'Tier-3' THEN (shp.delivered_date - shp.shipped_date <= 6)
+            ELSE (shp.delivered_date - shp.shipped_date <= 4)
         END AS is_on_time,
 
         CASE

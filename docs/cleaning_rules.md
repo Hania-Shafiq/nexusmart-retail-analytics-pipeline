@@ -134,6 +134,12 @@ Whenever an invalid or anomalous attribute is detected, follow this strict, orde
      $$\text{discount\_amount} = \text{round}\left(\frac{\text{quantity} \times \text{unit\_price} \times \text{discount\_pct}}{100}, 2\right)$$
    * Set `discount_fixed = TRUE`.
 
+### (e) Shipping Fee Repair & Imputation
+1. Invalid fee: `NULL`, `<= 0`, or extreme outlier (`> 10 * median_tier_fee`).
+2. Resolution: Imputed with the arithmetic mean of valid fees within the same `(destination_tier, shipment_month)` cohort.
+3. Implemented in [`include/nexusmart/clean_shipping.py`](../include/nexusmart/clean_shipping.py) where destination tier is resolved by joining `orders.csv` (`ship_city_id`) and `locations.csv`.
+4. Lineage flag: Set `fee_imputed = TRUE`.
+
 ---
 
 ## 6. Orphan Referential Integrity & Unknown Member (-1) Standard
@@ -158,15 +164,15 @@ These benchmarks represent ground truth baselines from profiling. **If actual pi
 
 | Entity | Clean Expected | Reject / Quarantine Expected | Exact Duplicates Expected | Primary Rejection Reason Codes |
 |---|:---:|:---:|:---:|---|
-| **locations.csv** | 650 | 0 | 0 | N/A |
-| **sellers.csv** | 420 | 0 | 0 | N/A |
+| **locations.csv** | 650 | 0 | 0 | None |
+| **sellers.csv** | 420 | 0 | 0 | None |
 | **customers.csv** | 42,444 | 0 | 2,556 merged | Identity merges (phone/email duplicates) |
 | **products.csv** | 3,200 | 0 | 125 remapped | Multi-seller listings remapped to `master_product_id` |
-| **orders.csv** | ~159,900 | **~100** | **3,200** | `UNRECOVERABLE_ORDER_DATE` (~100), `DUPLICATE_ORDER_ROW` (3,200) |
-| **order_items.csv**| ~314,923 | **~220** | 0 | `ORPHAN_ORDER_ID` (~220) |
-| **payments.csv** | 164,815 | 0 | **3,296** | `DUPLICATE_PAYMENT_ROW` (3,296) |
-| **shipping.csv** | 151,228 | 0 | 0 | N/A (dates cross-repaired via SLA / timeline) |
-| **returns.csv** | ~15,909 | **~139** | 0 | `ORPHAN_ORDER_ITEM` (~139) |
+| **orders.csv** | 159,900 | **100** | **3,200** | `UNRECOVERABLE_ORDER_DATE` (100), `DUPLICATE_ORDER_ROW` (3,200) |
+| **order_items.csv**| 314,920 | **223** | 0 | `ORPHAN_ORDER_ID` (223) |
+| **payments.csv** | 163,992 | **4,119** | **3,296** | `DUPLICATE_PAYMENT_ROW` (3,296), `INVALID_PAYMENT_AMOUNT` (823) |
+| **shipping.csv** | 151,228 | 0 | 0 | None (dates cross-repaired via SLA / timeline, fees imputed) |
+| **returns.csv** | 15,906 | **142** | 0 | `ORPHAN_ORDER_ITEM` (142) |
 
 ---
 
@@ -190,3 +196,11 @@ These benchmarks represent ground truth baselines from profiling. **If actual pi
   $$\text{returned\_amount} = \min(\text{raw\_refund\_amount}, \text{line.net\_amount})$$
   Set `returned_amount_capped = TRUE` if raw refund exceeded line net value.
 * Cancelled orders: If `order_status = 'Cancelled'`, returns are invalidated (`is_returned = FALSE`, `returned_amount = 0.00`).
+
+### 8.4 Configurable On-Time SLA Delivery Thresholds
+* On-Time delivery SLA transit thresholds (days):
+  * **Metro**: 3 days (configured via `SLA_METRO_DAYS`, default: 3)
+  * **Tier-2**: 4 days (configured via `SLA_TIER2_DAYS`, default: 4)
+  * **Tier-3**: 6 days (configured via `SLA_TIER3_DAYS`, default: 6)
+* Evaluated as `transit_days <= sla_threshold` where `transit_days = delivery_date - shipped_date`.
+* Configurable dynamically via environment variables in `.env` and [`include/nexusmart/config.py`](../include/nexusmart/config.py).

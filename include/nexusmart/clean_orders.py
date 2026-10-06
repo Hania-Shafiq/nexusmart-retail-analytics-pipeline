@@ -38,7 +38,8 @@ from nexusmart.reject import build_reject_record, create_empty_reject_df, save_r
 
 logger = get_logger("nexusmart.clean_orders")
 
-# Max allowable date for historical audit boundary
+# Allowable date range for historical audit boundary
+MIN_VALID_ORDER_DATE = pd.Timestamp("2024-01-01")
 MAX_VALID_ORDER_DATE = pd.Timestamp("2025-06-30")
 
 
@@ -48,6 +49,7 @@ def clean(
     locations_df: Optional[pd.DataFrame] = None,
     payments_summary_df: Optional[pd.DataFrame] = None,
     shipping_df: Optional[pd.DataFrame] = None,
+    payments_df: Optional[pd.DataFrame] = None,
     run_id: Optional[str] = None,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any]]:
     """
@@ -97,54 +99,96 @@ def clean(
 
     # -------------------------------------------------------------------------
     # STEP 2: Order Date Parsing, Cross-Repair & Quarantine (ORD-02, ORD-03, ORD-04)
+    # Hierarchy:
+    #   1. Parse explicit formats (%Y-%m-%d, %d/%m/%Y, %b %d %Y)
+    #   2. If invalid or outside 2024-01-01..2025-06-30:
+    #      (a) Earliest valid prepaid (non-COD) payment_date
+    #      (b) Else shipped_date - 1 day
+    #      (c) Else quarantine as UNRECOVERABLE_ORDER_DATE (~100 expected)
     # -------------------------------------------------------------------------
     work_df["parsed_order_date"] = parse_date(work_df["order_date"])
+    work_df["order_date_repaired"] = False
 
-    # Build fallback repair dates from shipping dispatched dates if available
-    shipping_date_map: Dict[str, pd.Timestamp] = {}
+    # Mask for invalid or out-of-boundary order dates
+    bad_date_mask = (
+        work_df["parsed_order_date"].isna()
+        | (work_df["parsed_order_date"] < MIN_VALID_ORDER_DATE)
+        | (work_df["parsed_order_date"] > MAX_VALID_ORDER_DATE)
+    )
+
+    # (a) Lookup earliest valid prepaid (non-COD) payment_date
+    prepaid_payment_map: Dict[str, pd.Timestamp] = {}
+    source_payments = payments_df
+    if source_payments is None:
+        p_clean_path = OUTPUT_DIR / "clean_payments.csv"
+        p_raw_path = INPUT_DIR / "payments.csv"
+        if p_clean_path.exists():
+            source_payments = pd.read_csv(p_clean_path, low_memory=False)
+        elif p_raw_path.exists():
+            source_payments = pd.read_csv(p_raw_path, low_memory=False)
+
+    if source_payments is not None and "order_id" in source_payments.columns and "payment_date" in source_payments.columns:
+        p_work = source_payments.copy()
+        p_method = p_work["payment_method"].astype(str).str.upper()
+        p_dates = p_work["payment_date"]
+        if not pd.api.types.is_datetime64_any_dtype(p_dates):
+            p_dates = parse_date(p_dates)
+        p_work["parsed_pay_dt"] = p_dates
+        valid_prepaid = p_work[
+            (p_method != "COD")
+            & p_work["parsed_pay_dt"].notna()
+            & (p_work["parsed_pay_dt"] >= MIN_VALID_ORDER_DATE)
+            & (p_work["parsed_pay_dt"] <= MAX_VALID_ORDER_DATE)
+        ]
+        if not valid_prepaid.empty:
+            prepaid_payment_map = valid_prepaid.groupby("order_id")["parsed_pay_dt"].min().to_dict()
+
+    # (b) Lookup earliest valid shipping dispatched date - 1 day
+    shipping_repair_map: Dict[str, pd.Timestamp] = {}
     if shipping_df is not None and "order_id" in shipping_df.columns and "shipped_date" in shipping_df.columns:
-        valid_shipped = shipping_df.dropna(subset=["shipped_date"]).copy()
+        s_work = shipping_df.dropna(subset=["shipped_date"]).copy()
+        s_dates = s_work["shipped_date"]
+        if not pd.api.types.is_datetime64_any_dtype(s_dates):
+            s_dates = parse_date(s_dates)
+        s_work["parsed_shipped_dt"] = s_dates
+        valid_shipped = s_work[
+            s_work["parsed_shipped_dt"].notna()
+            & (s_work["parsed_shipped_dt"] >= MIN_VALID_ORDER_DATE)
+        ]
         if not valid_shipped.empty:
-            s_dates = valid_shipped["shipped_date"]
-            if not pd.api.types.is_datetime64_any_dtype(s_dates):
-                s_dates = parse_date(s_dates)
-            shipping_date_map = dict(zip(valid_shipped["order_id"].astype(str), s_dates))
+            shipping_repair_map = (
+                valid_shipped.groupby("order_id")["parsed_shipped_dt"].min() - pd.Timedelta(days=1)
+            ).to_dict()
 
-    # Cross-repair impossible dates using shipping dates where available
-    if shipping_date_map:
-        ship_dates = work_df["order_id"].astype(str).map(shipping_date_map)
-        can_repair = work_df["parsed_order_date"].isna() & ship_dates.notna()
-        work_df.loc[can_repair, "parsed_order_date"] = ship_dates[can_repair]
+    # Execute Repair Priority (a): Prepaid payment date
+    if prepaid_payment_map:
+        pay_repair = work_df["order_id"].astype(str).map(prepaid_payment_map)
+        can_repair_pay = bad_date_mask & pay_repair.notna()
+        work_df.loc[can_repair_pay, "parsed_order_date"] = pay_repair[can_repair_pay]
+        work_df.loc[can_repair_pay, "order_date_repaired"] = True
+        bad_date_mask = bad_date_mask & ~can_repair_pay
 
-    # Check for remaining unresolvable / impossible dates (ORD-03)
-    unresolvable_date_mask = work_df["parsed_order_date"].isna()
-    if unresolvable_date_mask.any():
-        for row in work_df[unresolvable_date_mask].to_dict(orient="records"):
+    # Execute Repair Priority (b): shipped_date - 1 day
+    if shipping_repair_map:
+        shp_repair = work_df["order_id"].astype(str).map(shipping_repair_map)
+        can_repair_shp = bad_date_mask & shp_repair.notna()
+        work_df.loc[can_repair_shp, "parsed_order_date"] = shp_repair[can_repair_shp]
+        work_df.loc[can_repair_shp, "order_date_repaired"] = True
+        bad_date_mask = bad_date_mask & ~can_repair_shp
+
+    # Execute Quarantine (c): Remaining unrecoverable dates
+    if bad_date_mask.any():
+        for row in work_df[bad_date_mask].to_dict(orient="records"):
             rejected_rows_list.append(
                 build_reject_record(
                     source_file="orders.csv",
                     row_id=str(row.get("order_id", "")),
-                    reason_code="INVALID_ORDER_DATE",
+                    reason_code="UNRECOVERABLE_ORDER_DATE",
                     raw_row=row,
                     run_id=run_id,
                 )
             )
-        work_df = work_df[~unresolvable_date_mask].copy()
-
-    # Check for future dates beyond 2025-06-30 (ORD-04)
-    future_date_mask = work_df["parsed_order_date"] > MAX_VALID_ORDER_DATE
-    if future_date_mask.any():
-        for row in work_df[future_date_mask].to_dict(orient="records"):
-            rejected_rows_list.append(
-                build_reject_record(
-                    source_file="orders.csv",
-                    row_id=str(row.get("order_id", "")),
-                    reason_code="FUTURE_ORDER_DATE",
-                    raw_row=row,
-                    run_id=run_id,
-                )
-            )
-        work_df = work_df[~future_date_mask].copy()
+        work_df = work_df[~bad_date_mask].copy()
 
     work_df["order_date"] = work_df["parsed_order_date"]
 
@@ -161,54 +205,40 @@ def clean(
             )
         )
 
-    clean_cust_ids: List[str] = []
-    orphan_customer_flags: List[bool] = []
-    for raw_cid in work_df["customer_id"]:
-        cid_str = str(raw_cid).strip()
-        if cid_str in cust_map:
-            clean_cust_ids.append(cust_map[cid_str])
-            orphan_customer_flags.append(False)
-        elif cid_str and cid_str.lower() != "nan":
-            # If valid ID string but not in map, keep ID or map to Unknown
-            clean_cust_ids.append(cid_str)
-            orphan_customer_flags.append(True)
-        else:
-            clean_cust_ids.append("Unknown")
-            orphan_customer_flags.append(True)
-
-    work_df["customer_id"] = clean_cust_ids
-    work_df["is_orphan_customer"] = orphan_customer_flags
+    # Fast customer remapping
+    raw_cids = work_df["customer_id"].fillna("Unknown").astype(str).str.strip()
+    is_na_cid = raw_cids.isin(["", "nan", "NaN", "None", "Unknown"])
+    mapped_cids = raw_cids.map(cust_map).fillna(raw_cids)
+    final_cids = np.where(is_na_cid, "Unknown", mapped_cids)
+    work_df["customer_id"] = final_cids
+    work_df["is_orphan_customer"] = is_na_cid | (~raw_cids.isin(cust_map) & ~is_na_cid)
 
     # -------------------------------------------------------------------------
     # STEP 4: Status & Channel Canonicalization (ORD-06, ORD-09)
     # -------------------------------------------------------------------------
-    work_df["order_status"] = work_df["order_status"].apply(
-        lambda s: canon_lookup(s, ORDER_STATUS_MAP, default="In Transit")
-    )
-    work_df["channel"] = work_df["channel"].apply(
-        lambda c: canon_lookup(c, CHANNEL_MAP, default="Web")
-    )
+    uniq_status = work_df["order_status"].dropna().unique()
+    status_map = {s: canon_lookup(s, ORDER_STATUS_MAP, default="In Transit") for s in uniq_status}
+    work_df["order_status"] = work_df["order_status"].map(status_map).fillna("In Transit")
+
+    uniq_chan = work_df["channel"].dropna().unique()
+    chan_map = {c: canon_lookup(c, CHANNEL_MAP, default="Web") for c in uniq_chan}
+    work_df["channel"] = work_df["channel"].map(chan_map).fillna("Web")
 
     # -------------------------------------------------------------------------
     # STEP 5: Discount Code & Percentage Extraction (ORD-10)
     # -------------------------------------------------------------------------
-    work_df["discount_pct"] = work_df["discount_code"].apply(extract_discount_pct)
+    uniq_codes = work_df["discount_code"].dropna().unique()
+    code_map = {c: extract_discount_pct(c) for c in uniq_codes}
+    work_df["discount_pct"] = work_df["discount_code"].map(code_map).fillna(0).astype(int)
     work_df["discount_code"] = work_df["discount_code"].fillna("").astype(str).str.strip()
 
     # -------------------------------------------------------------------------
     # STEP 6: Monetary Parsing & Order Total Validation (ORD-07, ORD-08)
     # -------------------------------------------------------------------------
-    work_df["parsed_total"] = work_df["order_total"].apply(parse_money)
-    work_df["order_total_repaired"] = work_df["parsed_total"].isna() | (work_df["parsed_total"] <= 0)
-
-    # Impute missing or negative order totals
-    clean_totals: List[float] = []
-    for tot in work_df["parsed_total"]:
-        if tot is None or np.isnan(tot) or tot <= 0:
-            clean_totals.append(1000.0)  # Baseline fallback
-        else:
-            clean_totals.append(float(tot))
-    work_df["order_total"] = clean_totals
+    parsed_total = parse_money(work_df["order_total"])
+    is_bad_total = parsed_total.isna() | (parsed_total <= 0)
+    work_df["order_total"] = np.where(is_bad_total, 1000.0, parsed_total).round(2)
+    work_df["order_total_repaired"] = is_bad_total
 
     # -------------------------------------------------------------------------
     # STEP 7: Ship City Validation (ORD-11)
@@ -217,15 +247,12 @@ def clean(
     if locations_df is not None and "city_id" in locations_df.columns:
         valid_cities = set(locations_df["city_id"].dropna().astype(str).unique())
 
-    clean_cities: List[str] = []
-    for c_id in work_df["ship_city_id"]:
-        if pd.isna(c_id) or not str(c_id).strip() or str(c_id).lower() == "nan":
-            clean_cities.append("Unknown")
-        elif valid_cities is not None and str(c_id).strip() not in valid_cities:
-            clean_cities.append("Unknown")
-        else:
-            clean_cities.append(str(c_id).strip())
-    work_df["ship_city_id"] = clean_cities
+    raw_cities = work_df["ship_city_id"].fillna("Unknown").astype(str).str.strip()
+    is_na_city = raw_cities.isin(["", "nan", "NaN", "None", "Unknown"])
+    if valid_cities is not None:
+        work_df["ship_city_id"] = np.where(is_na_city | ~raw_cities.isin(valid_cities), "Unknown", raw_cities)
+    else:
+        work_df["ship_city_id"] = np.where(is_na_city, "Unknown", raw_cities)
 
     # -------------------------------------------------------------------------
     # STEP 8: Payment Method Enrichment
@@ -282,8 +309,8 @@ def clean(
         "rows_clean": rows_clean,
         "rows_rejected": rows_rejected,
         "duplicate_rows": duplicate_rows_count,
-        "invalid_date_rows": int(unresolvable_date_mask.sum()),
-        "future_date_rows": int(future_date_mask.sum()),
+        "unrecoverable_date_rows": rows_rejected - duplicate_rows_count,
+        "order_date_repaired_count": int(work_df["order_date_repaired"].sum()),
         "orphan_customers": int(work_df["is_orphan_customer"].sum()),
         "invariant_balanced": invariant_balanced,
     }

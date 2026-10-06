@@ -1,6 +1,6 @@
 product_id,master_product_id,product_name,category,sub_category,brand,list_price,cost_price,weight_kg,seller_id,is_negative_margin_product,is_extreme_price,list_price_imputed,cost_imputed,weight_imputed,is_weight_outlier
 P00001,P00001,MobiPro USB-C Cable L740,Mobile & Accessories,Mobile Essentials,MobiPro,980.0,577.0,0.39,S0411,False,False,False,False,False,False
-P00002,P00002,NexusChoice Sneakers I796,Footwear,Footwear Basics,NexusChoice,6990.0,4162.49,0.98,S0130,False,False,False,True,False,False
+P00002,P00002,NexusChoice Sneakers I796,Footwear,Footwear Basics,NexusChoice,6990.0,4167.19,0.98,S0130,False,False,False,True,False,False
 P00003,P00003,Zeta Polo Shirt T44,Fashion,Fashion Premium,Zeta,1960.0,1122.0,1.0,S0322,False,False,False,False,False,False
 P00004,P00004,SporPro Cricket Bat T947,Sports & Outdoors,Sports Basics,SporPro,2090.0,1366.0,0.99,S0083,False,False,False,False,False,False
 P00005,P00005,AutoPro Tyre Inflator E655,Automotive,Automotive Basics,AutoPro,4500.0,3156.0,1.37,S0065,False,False,False,False,False,False
@@ -33,7 +33,7 @@ P00031,P00031,Generic Perfume 100ml S741,Beauty & Personal Care,Beauty Essential
 P00032,P00032,NexusChoice Polo Shirt X91,Fashion,Fashion Premium,NexusChoice,1110.0,497.0,0.51,S0286,False,False,False,False,False,False
 P00033,P00033,NexusChoice Face Wash B510,Beauty & Personal Care,Beauty Basics,NexusChoice,980.0,437.0,0.59,S0057,False,False,False,False,False,False
 P00034,P00034,Zeta Cotton Kurta J736,Fashion,Fashion Basics,Zeta,1190.0,631.0,0.48,S0175,False,False,False,False,True,False
-P00035,P00035,Zeta Face Wash F117,Beauty & Personal Care,Beauty Basics,Zeta,880.0,438.86,0.48,S0274,False,False,False,True,False,False
+P00035,P00035,Zeta Face Wash F117,Beauty & Personal Care,Beauty Basics,Zeta,880.0,438.83,0.48,S0274,False,False,False,True,False,False
 P00036,P00036,Orion Cricket Bat X766,Sports & Outdoors,Sports Basics,Orion,3160.0,1840.0,0.88,S0402,False,False,False,False,False,False
 P00037,P00037,NexusChoice Lipstick G728,Beauty & Personal Care,Beauty Essentials,NexusChoice,920.0,436.0,0.45,S0007,False,False,False,False,False,False
 P00038,P00038,NexusChoice Air Fryer U183,Electronics,Electronics Essentials,NexusChoice,8790.0,6914.0,1.91,S0287,False,False,False,False,False,False
@@ -105,7 +105,7 @@ P00103,P00103,Zeta Football P125,Sports & Outdoors,Sports Premium,Zeta,2950.0,18
 P00104,P00104,Orion Laptop Stand P89,Electronics,Electronics Essentials,Orion,5980.0,4868.0,1.91,S0049,False,False,False,False,False,False
 P00105,P00105,Zeta Polo Shirt M865,Fashion,Fashion Premium,Zeta,1600.0,884.0,1.06,S0205,False,False,False,False,False,False
 P00106,P00106,nexuschoice hoodie h150,Fashion,Fashion Basics,NexusChoice,2410.0,1309.0,0.23,S0407,False,False,False,False,False,False
-P00107,P00107,BeauPro Hair Dryer W116,Beauty & Personal Care,Beauty Premium,BeauPro,4090.0,2039.69,0.5,S0310,False,False,False,True,False,False
+P00107,P00107,BeauPro Hair Dryer W116,Beauty & Personal Care,Beauty Premium,BeauPro,4090.0,2039.55,0.5,S0310,False,False,False,True,False,False
 P00108,P00108,FashPro Denim Jeans V633,Fashion,Fashion Premium,FashPro,3490.0,1918.0,0.46,S0082,False,False,False,False,False,False
 P00109,P00109,Generic Lawn Suit 3pc M592,Fashion,Fashion Essentials,Generic,5020.0,2724.0,0.61,S0023,False,False,False,False,False,False
 P00110,P00110,HomePro Water Dispenser Q95,Home & Kitchen,Home Essentials,HomePro,1850.0,1308.0,3.13,S0116,False,False,False,False,True,False
@@ -325,7 +325,7 @@ P00323,P00323,NexusChoice Denim Jeans Y384,Fashion,Fashion Premium,NexusChoice,2
 P00324,P00324,NexusChoice Laptop Stand P966,Electronics,Electronics Premium,NexusChoice,25120.0,19975.0,2.58,S0048,False,False,False,False,True,False
 P00325,P00325,NexusChoice Face Wash Y643,Beauty & Personal Care,Beauty Basics,NexusChoice,2850.0,1266.0,0.38,S0308,False,False,False,False,False,False
 P00326,P00326,Generic Basmati Rice 5kg J806,Grocery,Grocery Basics,Generic,900.0,785.0,3.31,S0406,False,False,False,False,False,False
-P00327,P00327,Zeta Water Dispenser N285,Home & Kitchen,Home Essentials,Zeta,3170.0,2156.98,3.13,S0343,False,False,False,True,True,False
+P00327,P00327,Zeta Water Dispenser N285,Home & Kitchen,Home Essentials,Zeta,3170.0,2157.11,3.13,S0343,False,False,False,True,True,False
 P00328,P00328,Generic Polo Shirt T280,Fashion,Fashion Premium,Generic,2280.0,1334.0,0.19,S0077,False,False,False,False,False,False
 P00329,P00329,GrocPro Basmati Rice 5kg M354,Grocery,Grocery Basics,GrocPro,730.0,623.94,1.94,S0417,False,False,False,True,False,False
 P00330,P00330,Orion Running Shoes G726,Footwear,Footwear Essentials,Orion,3120.0,1932.0,1.45,S0147,False,False,False,False,False,False
@@ -352,7 +352,7 @@ P00350,P00350,Orion Formal Shoes C581,Footwear,Footwear Premium,Orion,4850.0,282
 P00351,P00351,Orion Phone Case C471,Mobile & Accessories,Mobile Basics,Orion,590.0,308.0,0.29,S0101,False,False,False,False,True,False
 P00352,P00352,Zeta Protein Powder O275,Health & Wellness,Health Basics,Zeta,560.0,294.0,0.58,S0083,False,False,False,False,False,False
 P00353,P00353,BeauPro Hair Dryer B620,Beauty & Personal Care,Beauty Essentials,BeauPro,2180.0,1137.0,0.43,S0133,False,False,False,False,False,False
-P00354,P00354,FootPro Formal Shoes N653,Footwear,Footwear Premium,FootPro,2910.0,1732.88,2.11,S0117,False,False,False,True,False,False
+P00354,P00354,FootPro Formal Shoes N653,Footwear,Footwear Premium,FootPro,2910.0,1734.84,2.11,S0117,False,False,False,True,False,False
 P00355,P00355,Zeta Power Bank F367,Mobile & Accessories,Mobile Premium,Zeta,300.0,163.0,0.22,S0164,False,False,False,False,False,False
 P00356,P00356,NexusChoice Air Fryer I132,Electronics,Electronics Essentials,NexusChoice,5110.0,4368.0,2.35,S0284,False,False,False,False,False,False
 P00357,P00357,FashPro Abaya C342,Fashion,Fashion Essentials,FashPro,1590.0,968.0,0.65,S0376,False,False,False,False,False,False
@@ -386,7 +386,7 @@ P00384,P00384,FashPro Cotton Kurta N685,Fashion,Fashion Basics,FashPro,1550.0,83
 P00385,P00385,Orion Bedsheet King S177,Home & Kitchen,Home Premium,Orion,4270.0,3059.0,2.78,S0152,False,False,False,False,False,False
 P00386,P00386,Orion Basmati Rice 5kg I634,Grocery,Grocery Basics,Orion,1250.0,1073.0,1.86,S0017,False,False,False,False,False,False
 P00387,P00387,Zeta Slides F23,Footwear,Footwear Essentials,Zeta,2060.0,1192.0,0.72,S0110,False,False,False,False,False,False
-P00388,P00388,Generic Hair Dryer I627,Beauty & Personal Care,Beauty Premium,Generic,1150.0,573.51,0.42,S0210,False,False,False,True,False,False
+P00388,P00388,Generic Hair Dryer I627,Beauty & Personal Care,Beauty Premium,Generic,1150.0,573.47,0.42,S0210,False,False,False,True,False,False
 P00389,P00389,Zeta USB-C Cable V596,Mobile & Accessories,Mobile Essentials,Zeta,780.0,444.0,0.28,S0209,False,False,False,False,False,False
 P00390,P00390,Generic Cooking Oil 5L M350,Grocery,Grocery Premium,Generic,360.0,302.0,2.19,S0406,False,False,False,False,False,False
 P00391,P00391,HealPro Thermometer Z907,Health & Wellness,Health Premium,HealPro,500.0,248.0,0.74,S0362,False,False,False,False,False,False
@@ -410,12 +410,12 @@ P00408,P00408,Orion Wireless Earbuds X595,Electronics,Electronics Premium,Orion,
 P00409,P00409,Orion Blender I91,Home & Kitchen,Home Essentials,Orion,4200.0,6300.0,5.18,S0339,True,False,False,False,False,False
 P00410,P00410,BookPro Study Guide O851,Books & Stationery,Books Basics,BookPro,350.0,272.0,0.44,S0148,False,False,False,False,False,False
 P00411,P00411,ToysPro RC Car G651,Toys & Games,Toys Premium,ToysPro,2740.0,1610.41,0.88,S0377,False,False,False,True,False,False
-P00412,P00412,NexusChoice Bedsheet King N776,Home & Kitchen,Home Premium,NexusChoice,18310.0,12458.76,2.88,S0062,False,False,False,True,False,False
+P00412,P00412,NexusChoice Bedsheet King N776,Home & Kitchen,Home Premium,NexusChoice,18310.0,12459.52,2.88,S0062,False,False,False,True,False,False
 P00413,P00413,Orion Spice Box W745,Grocery,Grocery Premium,Orion,480.0,369.0,1.92,S0304,False,False,False,False,True,False
 P00414,P00414,Generic Smart LED TV R327,Electronics,Electronics Basics,Generic,9890.0,8071.0,2.73,S0014,False,False,False,False,False,False
 P00415,P00415,SporPro Skipping Rope Y881,Sports & Outdoors,Sports Essentials,SporPro,5030.0,3253.0,1.85,S0185,False,False,False,False,False,False
 P00416,P00416,GENERIC DENIM JEANS D661,Fashion,Fashion Premium,Generic,720.0,406.0,0.35,S0246,False,False,False,False,False,False
-P00417,P00417,HomePro Water Dispenser P887,Home & Kitchen,Home Essentials,HomePro,5470.0,3721.98,5.65,S0001,False,False,False,True,False,False
+P00417,P00417,HomePro Water Dispenser P887,Home & Kitchen,Home Essentials,HomePro,5470.0,3722.2,5.65,S0001,False,False,False,True,False,False
 P00418,P00418,NexusChoice Trimmer U962,Beauty & Personal Care,Beauty Premium,NexusChoice,1580.0,774.0,0.44,S0260,False,False,False,False,False,False
 P00419,P00419,Generic Water Dispenser A908,Home & Kitchen,Home Essentials,Generic,2640.0,1821.0,4.91,S0201,False,False,False,False,False,False
 P00420,P00420,Zeta Non-stick Pan Set U434,Home & Kitchen,Home Basics,Zeta,2300.0,1716.0,4.3,S0236,False,False,False,False,False,False
@@ -527,7 +527,7 @@ P00525,P00525,NexusChoice Moisturizer F888,Beauty & Personal Care,Beauty Basics,
 P00526,P00526,Generic Face Wash O922,Beauty & Personal Care,Beauty Basics,Generic,660.0,304.0,0.4,S0012,False,False,False,False,True,False
 P00527,P00527,Generic Skipping Rope F608,Sports & Outdoors,Sports Essentials,Generic,1040.0,694.0,1.32,S0189,False,False,False,False,False,False
 P00528,P00528,Zeta Water Dispenser U192,Home & Kitchen,Home Essentials,Zeta,4160.0,2814.0,5.27,S0299,False,False,False,False,False,False
-P00529,P00529,Generic Face Wash X75,Beauty & Personal Care,Beauty Basics,Generic,1400.0,698.18,0.38,S0007,False,False,False,True,False,False
+P00529,P00529,Generic Face Wash X75,Beauty & Personal Care,Beauty Basics,Generic,1400.0,698.13,0.38,S0007,False,False,False,True,False,False
 P00530,P00530,Generic BP Monitor O303,Health & Wellness,Health Premium,Generic,1640.0,975.0,1.1,S0279,False,False,False,False,False,False
 P00531,P00531,BeauPro Trimmer P429,Beauty & Personal Care,Beauty Premium,BeauPro,530.0,248.0,0.25,S0144,False,False,False,False,False,False
 P00532,P00532,Orion Bluetooth Speaker H473,Electronics,Electronics Basics,Orion,3510.0,2738.0,2.19,S0351,False,False,False,False,False,False
@@ -561,10 +561,10 @@ P00559,P00559,Generic Laptop Stand T647,Electronics,Electronics Premium,Generic,
 P00560,P00560,FashPro Lawn Suit 3pc I99,Fashion,Fashion Essentials,FashPro,2250.0,3375.0,0.27,S0124,True,False,False,False,False,False
 P00561,P00561,Generic Dash Cam L64,Automotive,Automotive Essentials,Generic,2250.0,1535.0,0.94,S0155,False,False,False,False,False,False
 P00562,P00562,Generic Yoga Mat N114,Health & Wellness,Health Essentials,Generic,770.0,423.0,0.68,S0137,False,False,False,False,False,False
-P00563,P00563,Orion Slides L941,Footwear,Footwear Essentials,Orion,2380.0,1417.27,0.67,S0392,False,False,False,True,False,False
+P00563,P00563,Orion Slides L941,Footwear,Footwear Essentials,Orion,2380.0,1418.87,0.67,S0392,False,False,False,True,False,False
 P00564,P00564,NexusChoice Sketchbook V919,Books & Stationery,Books Essentials,NexusChoice,310.0,203.0,0.63,S0084,False,False,False,False,False,False
 P00565,P00565,NEXUSCHOICE SLIDES C224,Footwear,Footwear Essentials,NexusChoice,3570.0,2191.0,1.04,S0130,False,False,False,False,False,False
-P00566,P00566,Zeta Abaya V295,Fashion,Fashion Essentials,Zeta,1354.0,622.0,0.66,S0234,False,False,True,False,False,False
+P00566,P00566,Zeta Abaya V295,Fashion,Fashion Essentials,Zeta,2300.0,622.0,0.66,S0234,False,False,True,False,False,False
 P00567,P00567,NexusChoice Protein Powder L297,Health & Wellness,Health Basics,NexusChoice,2370.0,1311.0,0.64,S0212,False,False,False,False,False,False
 P00568,P00568,Generic Sandals P431,Footwear,Footwear Essentials,Generic,3550.0,2299.0,0.4,S0006,False,False,False,False,False,False
 P00569,P00569,Generic Wireless Earbuds Q691,Electronics,Electronics Premium,Generic,8330.0,7305.0,1.83,S0149,False,False,False,False,False,False
@@ -596,12 +596,12 @@ P00594,P00594,Zeta Face Wash M383,Beauty & Personal Care,Beauty Basics,Zeta,1340
 P00595,P00595,AutoPro Tyre Inflator X398,Automotive,Automotive Basics,AutoPro,1800.0,1260.0,1.55,S0226,False,False,False,False,False,False
 P00596,P00596,Zeta USB-C Cable S866,Mobile & Accessories,Mobile Essentials,Zeta,640.0,342.0,0.33,S0411,False,False,False,False,False,False
 P00597,P00597,Orion Bedsheet King N95,Home & Kitchen,Home Premium,Orion,4220.0,2922.0,3.13,S0001,False,False,False,False,False,False
-P00598,P00598,Generic Slides D641,Footwear,Footwear Essentials,Generic,1040.0,619.31,2.48,S0331,False,False,False,True,False,False
+P00598,P00598,Generic Slides D641,Footwear,Footwear Essentials,Generic,1040.0,620.01,2.48,S0331,False,False,False,True,False,False
 P00599,P00599,Orion Running Shoes N187,Footwear,Footwear Basics,Orion,2940.0,1835.0,0.97,S0132,False,False,False,False,False,False
 P00600,P00600,Zeta Bluetooth Speaker J35,Electronics,Electronics Basics,Zeta,35280.0,26819.0,3.09,S0251,False,False,False,False,False,False
 P00601,P00601,Generic Phone Case T642,Mobile & Accessories,Mobile Essentials,Generic,870.0,480.0,0.27,S0190,False,False,False,False,False,False
 P00602,P00602,Zeta Slides T421,Footwear,Footwear Essentials,Zeta,1950.0,1135.0,0.88,S0132,False,False,False,False,False,False
-P00603,P00603,FootPro Running Shoes P299,Footwear,Footwear Basics,FootPro,7920.0,4716.3,1.1,S0037,False,False,False,True,False,False
+P00603,P00603,FootPro Running Shoes P299,Footwear,Footwear Basics,FootPro,7920.0,4721.63,1.1,S0037,False,False,False,True,False,False
 P00604,P00604,NexusChoice Screen Protector U621,Mobile & Accessories,Mobile Basics,NexusChoice,1910.0,1115.0,0.66,S0295,False,False,False,False,False,False
 P00605,P00605,Zeta Perfume 100ml Y944,Beauty & Personal Care,Beauty Essentials,Zeta,1390.0,833.0,0.59,S0255,False,False,False,False,False,False
 P00606,P00606,AutoPro Seat Cover V229,Automotive,Automotive Basics,AutoPro,2880.0,1724.0,1.21,S0226,False,False,False,False,True,False
@@ -644,7 +644,7 @@ P00642,P00642,NexusChoice Wireless Earbuds K892,Electronics,Electronics Premium,
 P00643,P00643,NexusChoice Dinner Set I962,Home & Kitchen,Home Essentials,NexusChoice,4760.0,3331.0,2.65,S0228,False,False,False,False,False,False
 P00644,P00644,Generic Blender M249,Home & Kitchen,Home Essentials,Generic,3340.0,5010.0,5.68,S0326,True,False,False,False,False,False
 P00645,P00645,Zeta Abaya G353,Fashion,Fashion Essentials,Zeta,1490.0,720.0,0.44,S0294,False,False,False,False,False,False
-P00646,P00646,Orion Laptop Stand I568,Electronics,Electronics Premium,Orion,8911.5,7023.0,2.4,S0272,False,False,True,False,False,False
+P00646,P00646,Orion Laptop Stand I568,Electronics,Electronics Premium,Orion,9670.0,7023.0,2.4,S0272,False,False,True,False,False,False
 P00647,P00647,Generic Lipstick T393,Beauty & Personal Care,Beauty Essentials,Generic,9999999.0,209.0,0.64,S0005,False,True,False,False,False,False
 P00648,P00648,Generic Football S192,Sports & Outdoors,Sports Premium,Generic,750.0,495.0,1.24,S0001,False,False,False,False,False,False
 P00649,P00649,NexusChoice Dumbbell Set N210,Sports & Outdoors,Sports Essentials,NexusChoice,1260.0,836.0,1.08,S0163,False,False,False,False,False,False
@@ -722,7 +722,7 @@ P00720,P00720,Zeta Power Strip S362,Electronics,Electronics Essentials,Zeta,6130
 P00721,P00721,Generic Storage Box B893,Home & Kitchen,Home Premium,Generic,2040.0,1306.0,4.9,S0001,False,False,False,False,False,False
 P00722,P00722,BeauPro Face Wash Y619,Beauty & Personal Care,Beauty Basics,BeauPro,1280.0,661.0,0.59,S0260,False,False,False,False,False,False
 P00723,P00723,Generic Bedsheet King U364,Home & Kitchen,Home Premium,Generic,1470.0,1099.0,1.69,S0003,False,False,False,False,False,False
-P00724,P00724,NexusChoice Blender I714,Home & Kitchen,Home Essentials,NexusChoice,2190.0,1490.15,2.97,S0256,False,False,False,True,False,False
+P00724,P00724,NexusChoice Blender I714,Home & Kitchen,Home Essentials,NexusChoice,2190.0,1490.24,2.97,S0256,False,False,False,True,False,False
 P00725,P00725,GrocPro Spice Box D315,Grocery,Grocery Premium,GrocPro,1090.0,1635.0,2.26,S0268,True,False,False,False,False,False
 P00726,P00726,NexusChoice Smart LED TV A47,Electronics,Electronics Basics,NexusChoice,5750.0,4764.0,2.19,S0272,False,False,False,False,False,False
 P00727,P00727,Zeta Cotton Kurta D543,Fashion,Fashion Basics,Zeta,2280.0,1150.0,0.67,S0286,False,False,False,False,False,False
@@ -750,7 +750,7 @@ P00748,P00748,Zeta Dinner Set V26,Home & Kitchen,Home Basics,Zeta,4840.0,3385.0,
 P00749,P00749,NexusChoice Phone Case B742,Mobile & Accessories,Mobile Essentials,NexusChoice,640.0,359.0,0.24,S0288,False,False,False,False,False,False
 P00750,P00750,Zeta Power Bank G525,Mobile & Accessories,Mobile Premium,Zeta,650.0,320.0,0.53,S0387,False,False,False,False,False,False
 P00751,P00751,Zeta Lawn Suit 3pc N65,Fashion,Fashion Essentials,Zeta,1100.0,576.0,0.43,S0385,False,False,False,False,False,False
-P00752,P00752,FootPro Slides H836,Footwear,Footwear Essentials,FootPro,1850.0,1101.66,0.6,S0117,False,False,False,True,False,False
+P00752,P00752,FootPro Slides H836,Footwear,Footwear Essentials,FootPro,1850.0,1102.9,0.6,S0117,False,False,False,True,False,False
 P00753,P00753,NexusChoice Moisturizer D619,Beauty & Personal Care,Beauty Essentials,NexusChoice,630.0,345.0,0.32,S0280,False,False,False,False,False,False
 P00754,P00754,Orion Denim Jeans H341,Fashion,Fashion Premium,Orion,3040.0,1746.0,0.45,S0119,False,False,False,False,False,False
 P00755,P00755,Zeta Seat Cover G463,Automotive,Automotive Basics,Zeta,1510.0,967.0,1.33,S0100,False,False,False,False,False,False
@@ -785,7 +785,7 @@ P00783,P00783,Zeta Phone Case V89,Mobile & Accessories,Mobile Basics,Zeta,460.0,
 P00784,P00784,Zeta Selfie Stick A727,Mobile & Accessories,Mobile Essentials,Zeta,1900.0,1074.0,0.45,S0190,False,False,False,False,False,False
 P00785,P00785,NexusChoice Dash Cam U238,Automotive,Automotive Essentials,NexusChoice,2650.0,1841.0,0.92,S0065,False,False,False,False,False,False
 P00786,P00786,Generic Hoodie G537,Fashion,Fashion Basics,Generic,2850.0,1509.0,0.27,S0124,False,False,False,False,False,False
-P00787,P00787,FootPro Running Shoes E722,Footwear,Footwear Basics,FootPro,1810.0,1077.84,1.29,S0350,False,False,False,True,False,False
+P00787,P00787,FootPro Running Shoes E722,Footwear,Footwear Basics,FootPro,1810.0,1079.06,1.29,S0350,False,False,False,True,False,False
 P00788,P00788,NexusChoice Pulses Pack E173,Grocery,Grocery Basics,NexusChoice,720.0,615.39,3.15,S0406,False,False,False,True,False,False
 P00789,P00789,Orion Screen Protector G307,Mobile & Accessories,Mobile Essentials,Orion,300.0,165.0,0.23,S0399,False,False,False,False,False,False
 P00790,P00790,NexusChoice Storage Box K478,Home & Kitchen,Home Premium,NexusChoice,900.0,646.0,1.95,S0111,False,False,False,False,False,False
@@ -925,7 +925,7 @@ P00923,P00923,Orion Dumbbell Set X245,Sports & Outdoors,Sports Essentials,Orion,
 P00924,P00924,Orion Water Dispenser M542,Home & Kitchen,Home Essentials,Orion,2730.0,1787.0,2.62,S0111,False,False,False,False,False,False
 P00925,P00925,NexusChoice Bedsheet King M165,Home & Kitchen,Home Premium,NexusChoice,1530.0,1127.0,1.58,S0326,False,False,False,False,False,False
 P00926,P00926,NexusChoice Board Game Y162,Toys & Games,Toys Essentials,NexusChoice,1140.0,623.0,0.33,S0219,False,False,False,False,False,False
-P00927,P00927,Zeta Lipstick S164,Beauty & Personal Care,Beauty Essentials,Zeta,1200.0,598.44,0.5,S0100,False,False,False,True,False,False
+P00927,P00927,Zeta Lipstick S164,Beauty & Personal Care,Beauty Essentials,Zeta,1200.0,598.4,0.5,S0100,False,False,False,True,False,False
 P00928,P00928,MobiPro USB-C Cable B279,Mobile & Accessories,Mobile Essentials,MobiPro,1000.0,582.0,0.45,S0399,False,False,False,False,False,False
 P00929,P00929,Zeta Non-stick Pan Set S111,Home & Kitchen,Home Basics,Zeta,5080.0,3197.0,1.56,S0186,False,False,False,False,False,False
 P00930,P00930,Generic Skipping Rope I90,Sports & Outdoors,Sports Essentials,Generic,1250.0,808.0,1.31,S0254,False,False,False,False,False,False
@@ -1135,7 +1135,7 @@ P01133,P01133,Generic Laptop Stand X887,Electronics,Electronics Premium,Generic,
 P01134,P01134,GENERIC GEL PENS BOX G522,Books & Stationery,Books Essentials,Generic,490.0,328.0,0.59,S0184,False,False,False,False,False,False
 P01135,P01135,Zeta Bedsheet King I910,Home & Kitchen,Home Premium,Zeta,2060.0,1404.0,2.2,S0343,False,False,False,False,False,False
 P01136,P01136,Zeta Dinner Set H391,Home & Kitchen,Home Basics,Zeta,1260.0,783.0,2.05,S0328,False,False,False,False,False,False
-P01137,P01137,NexusChoice Lipstick I261,Beauty & Personal Care,Beauty Essentials,NexusChoice,830.0,413.92,0.35,S0280,False,False,False,True,False,False
+P01137,P01137,NexusChoice Lipstick I261,Beauty & Personal Care,Beauty Essentials,NexusChoice,830.0,413.89,0.35,S0280,False,False,False,True,False,False
 P01138,P01138,NexusChoice Storage Box I311,Home & Kitchen,Home Premium,NexusChoice,1980.0,1278.0,6.66,S0370,False,False,False,False,False,False
 P01139,P01139,FootPro Formal Shoes Z110,Footwear,Footwear Premium,FootPro,3810.0,2103.0,1.93,S0100,False,False,False,False,False,False
 P01140,P01140,Zeta Perfume 100ml L118,Beauty & Personal Care,Beauty Essentials,Zeta,1310.0,702.0,0.4,S0012,False,False,False,False,True,False
@@ -1279,7 +1279,7 @@ P01277,P01277,NexusChoice Camping Tent C770,Sports & Outdoors,Sports Essentials,
 P01278,P01278,Generic Perfume 100ml T429,Beauty & Personal Care,Beauty Essentials,Generic,880.0,424.0,0.23,S0015,False,False,False,False,False,False
 P01279,P01279,Orion Dinner Set X236,Home & Kitchen,Home Essentials,Orion,2570.0,1598.0,4.14,S0243,False,False,False,False,False,False
 P01280,P01280,Generic Spice Box C165,Grocery,Grocery Premium,Generic,1940.0,1741.0,1.23,S0417,False,False,False,False,False,False
-P01281,P01281,Orion Non-stick Pan Set J571,Home & Kitchen,Home Basics,Orion,1230.0,836.93,3.67,S0015,False,False,False,True,False,False
+P01281,P01281,Orion Non-stick Pan Set J571,Home & Kitchen,Home Basics,Orion,1230.0,836.99,3.67,S0015,False,False,False,True,False,False
 P01282,P01282,Zeta Bedsheet King A179,Home & Kitchen,Home Premium,Zeta,4100.0,2646.0,3.13,S0326,False,False,False,False,True,False
 P01283,P01283,SporPro Camping Tent H179,Sports & Outdoors,Sports Essentials,SporPro,3210.0,1920.0,1.88,S0185,False,False,False,False,False,False
 P01284,P01284,Orion Smart LED TV K497,Electronics,Electronics Basics,Orion,12030.0,10856.0,2.27,S0272,False,False,False,False,False,False
@@ -1382,7 +1382,7 @@ P01380,P01380,BeauPro Moisturizer X764,Beauty & Personal Care,Beauty Essentials,
 P01381,P01381,BookPro Novel K99,Books & Stationery,Books Premium,BookPro,330.0,249.0,0.52,S0141,False,False,False,False,False,False
 P01382,P01382,Orion Cotton Kurta R920,Fashion,Fashion Essentials,Orion,990.0,557.0,0.71,S0376,False,False,False,False,False,False
 P01383,P01383,NexusChoice Hoodie A381,Fashion,Fashion Basics,NexusChoice,2540.0,1465.0,0.48,S0220,False,False,False,False,True,False
-P01384,P01384,NexusChoice Moisturizer T314,Beauty & Personal Care,Beauty Basics,NexusChoice,667.0,345.0,0.42,S0280,False,False,True,False,False,False
+P01384,P01384,NexusChoice Moisturizer T314,Beauty & Personal Care,Beauty Basics,NexusChoice,1095.0,345.0,0.42,S0280,False,False,True,False,False,False
 P01385,P01385,Zeta Trimmer O162,Beauty & Personal Care,Beauty Premium,Zeta,810.0,483.0,0.26,S0007,False,False,False,False,False,False
 P01386,P01386,Orion Blender P453,Home & Kitchen,Home Essentials,Orion,3570.0,5355.0,3.13,S0158,True,False,False,False,True,False
 P01387,P01387,Orion BP Monitor R711,Health & Wellness,Health Essentials,Orion,2130.0,1085.0,0.78,S0092,False,False,False,False,False,False
@@ -1394,7 +1394,7 @@ P01392,P01392,NexusChoice Power Bank D236,Mobile & Accessories,Mobile Premium,Ne
 P01393,P01393,ORION ABAYA K330,Fashion,Fashion Essentials,Orion,780.0,458.0,0.49,S0294,False,False,False,False,False,False
 P01394,P01394,Orion Perfume 100ml W632,Beauty & Personal Care,Beauty Essentials,Orion,1110.0,540.0,0.39,S0383,False,False,False,False,False,False
 P01395,P01395,Orion Sneakers G679,Footwear,Footwear Basics,Orion,2570.0,1552.0,1.55,S0350,False,False,False,False,False,False
-P01396,P01396,Zeta Bedsheet King I118,Home & Kitchen,Home Premium,Zeta,3240.0,2204.61,1.89,S0122,False,False,False,True,False,False
+P01396,P01396,Zeta Bedsheet King I118,Home & Kitchen,Home Premium,Zeta,3240.0,2204.74,1.89,S0122,False,False,False,True,False,False
 P01397,P01397,Zeta Selfie Stick T802,Mobile & Accessories,Mobile Essentials,Zeta,570.0,289.0,0.41,S0336,False,False,False,False,False,False
 P01398,P01398,MobiPro USB-C Cable Z680,Mobile & Accessories,Mobile Essentials,MobiPro,320.0,200.0,0.34,S0295,False,False,False,False,False,False
 P01399,P01399,Generic Non-stick Pan Set C410,Home & Kitchen,Home Basics,Generic,1480.0,1022.0,2.3,S0256,False,False,False,False,False,False
@@ -1497,13 +1497,13 @@ P01495,P01495,SporPro Camping Tent X41,Sports & Outdoors,Sports Premium,SporPro,
 P01496,P01496,Zeta Building Blocks Q613,Toys & Games,Toys Basics,Zeta,1740.0,987.0,0.57,S0312,False,False,False,False,False,False
 P01497,P01497,Orion USB-C Cable T376,Mobile & Accessories,Mobile Essentials,Orion,610.0,353.0,0.18,S0256,False,False,False,False,False,False
 P01498,P01498,Generic Fast Charger C201,Mobile & Accessories,Mobile Premium,Generic,810.0,410.0,0.4,S0259,False,False,False,False,False,False
-P01499,P01499,BeauPro Trimmer U651,Beauty & Personal Care,Beauty Premium,BeauPro,810.0,403.95,0.56,S0255,False,False,False,True,False,False
+P01499,P01499,BeauPro Trimmer U651,Beauty & Personal Care,Beauty Premium,BeauPro,810.0,403.92,0.56,S0255,False,False,False,True,False,False
 P01500,P01500,FootPro Slides C70,Footwear,Footwear Essentials,FootPro,2810.0,1709.0,0.68,S0117,False,False,False,False,False,False
 P01501,P01501,Generic Planner G756,Books & Stationery,Books Premium,Generic,320.0,202.0,0.47,S0084,False,False,False,False,False,False
 P01502,P01502,NexusChoice Seat Cover V401,Automotive,Automotive Basics,NexusChoice,1460.0,963.0,1.74,S0218,False,False,False,False,False,False
 P01503,P01503,Orion Hair Dryer N681,Beauty & Personal Care,Beauty Premium,Orion,1070.0,565.0,0.44,S0080,False,False,False,False,False,False
 P01504,P01504,BeauPro Trimmer K317,Beauty & Personal Care,Beauty Premium,BeauPro,2240.0,1133.0,0.4,S0306,False,False,False,False,False,False
-P01505,P01505,HomePro Dinner Set S580,Home & Kitchen,Home Basics,HomePro,1560.0,1061.48,3.67,S0328,False,False,False,True,False,False
+P01505,P01505,HomePro Dinner Set S580,Home & Kitchen,Home Basics,HomePro,1560.0,1061.54,3.67,S0328,False,False,False,True,False,False
 P01506,P01506,Generic Wireless Earbuds O905,Electronics,Electronics Premium,Generic,2600.0,2249.82,2.99,S0351,False,False,False,True,False,False
 P01507,P01507,FashPro Abaya E271,Fashion,Fashion Essentials,FashPro,1750.0,1047.0,0.18,S0108,False,False,False,False,False,False
 P01508,P01508,Orion Bluetooth Speaker Z255,Electronics,Electronics Basics,Orion,27500.0,23772.0,3.69,S0357,False,False,False,False,False,False
@@ -1536,7 +1536,7 @@ P01534,P01534,Generic Screen Protector O916,Mobile & Accessories,Mobile Basics,G
 P01535,P01535,FootPro Sandals S985,Footwear,Footwear Essentials,FootPro,6140.0,3428.0,0.89,S0331,False,False,False,False,False,False
 P01536,P01536,Zeta Non-stick Pan Set Q25,Home & Kitchen,Home Basics,Zeta,3090.0,2188.0,3.05,S0001,False,False,False,False,False,False
 P01537,P01537,Orion Non-stick Pan Set I227,Home & Kitchen,Home Basics,Orion,3060.0,2028.0,3.13,S0272,False,False,False,False,True,False
-P01538,P01538,Zeta Water Dispenser L422,Home & Kitchen,Home Essentials,Zeta,700.0,476.3,1.32,S0256,False,False,False,True,False,False
+P01538,P01538,Zeta Water Dispenser L422,Home & Kitchen,Home Essentials,Zeta,700.0,476.33,1.32,S0256,False,False,False,True,False,False
 P01539,P01539,orion blender m146,Home & Kitchen,Home Essentials,Orion,990.0,769.0,4.44,S0182,False,False,False,False,False,False
 P01540,P01540,homepro blender e857,Home & Kitchen,Home Essentials,HomePro,5700.0,3658.0,1.35,S0371,False,False,False,False,False,False
 P01541,P01541,Zeta Power Bank C585,Mobile & Accessories,Mobile Premium,Zeta,880.0,501.0,0.45,S0078,False,False,False,False,False,False
@@ -1571,7 +1571,7 @@ P01569,P01569,Zeta Lawn Suit 3pc T43,Fashion,Fashion Essentials,Zeta,1450.0,711.
 P01570,P01570,MobiPro Screen Protector U918,Mobile & Accessories,Mobile Basics,MobiPro,1580.0,996.0,0.29,S0367,False,False,False,False,True,False
 P01571,P01571,ToysPro RC Car U425,Toys & Games,Toys Premium,ToysPro,1230.0,722.92,0.76,S0067,False,False,False,True,True,False
 P01572,P01572,GrocPro Cooking Oil 5L Q384,Grocery,Grocery Essentials,GrocPro,720.0,624.0,1.59,S0327,False,False,False,False,False,False
-P01573,P01573,NexusChoice Face Wash A928,Beauty & Personal Care,Beauty Basics,NexusChoice,610.0,304.21,0.88,S0069,False,False,False,True,False,False
+P01573,P01573,NexusChoice Face Wash A928,Beauty & Personal Care,Beauty Basics,NexusChoice,610.0,304.19,0.88,S0069,False,False,False,True,False,False
 P01574,P01574,Zeta Protein Powder B305,Health & Wellness,Health Basics,Zeta,1830.0,2745.0,0.59,S0282,True,False,False,False,False,False
 P01575,P01575,Orion Fast Charger F106,Mobile & Accessories,Mobile Premium,Orion,1800.0,1067.0,0.58,S0387,False,False,False,False,False,False
 P01576,P01576,FashPro Cotton Kurta B142,Fashion,Fashion Basics,FashPro,1010.0,668.0,0.52,S0035,False,False,False,False,False,False
@@ -1598,13 +1598,13 @@ P01596,P01596,BeauPro Moisturizer Z75,Beauty & Personal Care,Beauty Basics,BeauP
 P01597,P01597,Zeta Blender J346,Home & Kitchen,Home Essentials,Zeta,3680.0,2504.0,2.86,S0111,False,False,False,False,False,False
 P01598,P01598,Generic Lawn Suit 3pc H504,Fashion,Fashion Essentials,Generic,1280.0,730.0,0.28,S0175,False,False,False,False,False,False
 P01599,P01599,NexusChoice Storage Box P493,Home & Kitchen,Home Premium,NexusChoice,960.0,747.0,5.55,S0326,False,False,False,False,False,False
-P01600,P01600,Zeta Dinner Set R387,Home & Kitchen,Home Essentials,Zeta,1650.0,1122.72,1.81,S0152,False,False,False,True,False,False
+P01600,P01600,Zeta Dinner Set R387,Home & Kitchen,Home Essentials,Zeta,1650.0,1122.79,1.81,S0152,False,False,False,True,False,False
 P01601,P01601,NexusChoice Bedsheet King Z598,Home & Kitchen,Home Essentials,NexusChoice,5350.0,4142.0,2.64,S0343,False,False,False,False,False,False
 P01602,P01602,Zeta Smart LED TV B730,Electronics,Electronics Basics,Zeta,7720.0,6405.0,195.0,S0324,False,False,False,False,False,True
 P01603,P01603,Orion Cricket Bat Q841,Sports & Outdoors,Sports Basics,Orion,5430.0,3304.0,0.94,S0301,False,False,False,False,False,False
 P01604,P01604,BeauPro Moisturizer S380,Beauty & Personal Care,Beauty Basics,BeauPro,1350.0,614.0,0.36,S0144,False,False,False,False,False,False
 P01605,P01605,Zeta Power Bank H494,Mobile & Accessories,Mobile Premium,Zeta,1310.0,775.0,0.43,S0269,False,False,False,False,False,False
-P01606,P01606,Zeta Hair Dryer X332,Beauty & Personal Care,Beauty Premium,Zeta,770.0,384.0,0.53,S0018,False,False,False,True,False,False
+P01606,P01606,Zeta Hair Dryer X332,Beauty & Personal Care,Beauty Premium,Zeta,770.0,383.97,0.53,S0018,False,False,False,True,False,False
 P01607,P01607,Zeta USB-C Cable F770,Mobile & Accessories,Mobile Essentials,Zeta,920.0,535.0,0.22,S0283,False,False,False,False,False,False
 P01608,P01608,Orion Air Fryer B533,Electronics,Electronics Essentials,Orion,18790.0,17369.0,2.12,S0293,False,False,False,False,False,False
 P01609,P01609,Orion Moisturizer C193,Beauty & Personal Care,Beauty Basics,Orion,1700.0,899.0,0.18,S0326,False,False,False,False,False,False
@@ -1615,7 +1615,7 @@ P01613,P01613,Generic Vitamin C H399,Health & Wellness,Health Basics,Generic,740
 P01614,P01614,FashPro Denim Jeans X225,Fashion,Fashion Premium,FashPro,1770.0,1009.0,0.38,S0297,False,False,False,False,False,False
 P01615,P01615,MobiPro Phone Case W319,Mobile & Accessories,Mobile Basics,MobiPro,450.0,252.0,0.33,S0031,False,False,False,False,False,False
 P01616,P01616,Zeta Denim Jeans J36,Fashion,Fashion Premium,Zeta,1290.0,732.0,0.34,S0203,False,False,False,False,False,False
-P01617,P01617,NexusChoice Bedsheet King D512,Home & Kitchen,Home Essentials,NexusChoice,6290.0,4279.93,3.43,S0091,False,False,False,True,False,False
+P01617,P01617,NexusChoice Bedsheet King D512,Home & Kitchen,Home Essentials,NexusChoice,6290.0,4280.2,3.43,S0091,False,False,False,True,False,False
 P01618,P01618,Orion Selfie Stick S487,Mobile & Accessories,Mobile Essentials,Orion,1750.0,1108.0,0.29,S0164,False,False,False,False,True,False
 P01619,P01619,FashPro Lawn Suit 3pc J562,Fashion,Fashion Essentials,FashPro,1940.0,1003.0,0.76,S0203,False,False,False,False,False,False
 P01620,P01620,NexusChoice Slides I639,Footwear,Footwear Essentials,NexusChoice,4420.0,2489.0,1.44,S0324,False,False,False,False,False,False
@@ -1777,7 +1777,7 @@ P01775,P01775,Generic Cotton Kurta N362,Fashion,Fashion Basics,Generic,1630.0,10
 P01776,P01776,Orion Fast Charger P603,Mobile & Accessories,Mobile Premium,Orion,550.0,275.0,0.23,S0021,False,False,False,False,False,False
 P01777,P01777,AutoPro Phone Holder U73,Automotive,Automotive Essentials,AutoPro,720.0,503.0,1.21,S0241,False,False,False,False,True,False
 P01778,P01778,FashPro Polo Shirt S393,Fashion,Fashion Premium,FashPro,3220.0,1792.0,0.34,S0341,False,False,False,False,False,False
-P01779,P01779,Generic Sandals B457,Footwear,Footwear Essentials,Generic,5150.0,3066.79,1.5,S0350,False,False,False,True,False,False
+P01779,P01779,Generic Sandals B457,Footwear,Footwear Essentials,Generic,5150.0,3070.25,1.5,S0350,False,False,False,True,False,False
 P01780,P01780,Zeta Bluetooth Speaker W291,Electronics,Electronics Basics,Zeta,5740.0,4855.0,4.42,S0413,False,False,False,False,False,False
 P01781,P01781,NexusChoice Protein Powder U433,Health & Wellness,Health Basics,NexusChoice,1150.0,628.0,0.79,S0078,False,False,False,False,False,False
 P01782,P01782,ElecPro Power Strip J58,Electronics,Electronics Essentials,ElecPro,5300.0,4092.0,4.91,S0199,False,False,False,False,False,False
@@ -1790,7 +1790,7 @@ P01788,P01788,Zeta Spice Box T841,Grocery,Grocery Premium,Zeta,1300.0,1201.0,2.1
 P01789,P01789,NexusChoice Screen Protector K323,Mobile & Accessories,Mobile Essentials,NexusChoice,750.0,403.0,0.2,S0002,False,False,False,False,False,False
 P01790,P01790,Zeta Running Shoes V402,Footwear,Footwear Essentials,Zeta,11070.0,7592.0,0.94,S0079,False,False,False,False,False,False
 P01791,P01791,Orion Hoodie M648,Fashion,Fashion Basics,Orion,1700.0,967.0,0.46,S0310,False,False,False,False,False,False
-P01792,P01792,BeauPro Hair Dryer G313,Beauty & Personal Care,Beauty Premium,BeauPro,500.0,249.35,0.22,S0188,False,False,False,True,False,False
+P01792,P01792,BeauPro Hair Dryer G313,Beauty & Personal Care,Beauty Premium,BeauPro,500.0,249.33,0.22,S0188,False,False,False,True,False,False
 P01793,P01793,Zeta Bluetooth Speaker N367,Electronics,Electronics Basics,Zeta,8910.0,7203.0,1.33,S0275,False,False,False,False,False,False
 P01794,P01794,HomePro Water Dispenser T894,Home & Kitchen,Home Essentials,HomePro,4360.0,3001.0,1.64,S0001,False,False,False,False,False,False
 P01795,P01795,NexusChoice Non-stick Pan Set S800,Home & Kitchen,Home Basics,NexusChoice,2340.0,1440.0,629.0,S0256,False,False,False,False,False,True
@@ -1817,7 +1817,7 @@ P01815,P01815,NexusChoice Pulses Pack H529,Grocery,Grocery Basics,NexusChoice,46
 P01816,P01816,NexusChoice Lipstick R758,Beauty & Personal Care,Beauty Essentials,NexusChoice,3280.0,1660.0,0.52,S0068,False,False,False,False,False,False
 P01817,P01817,GENERIC NON-STICK PAN SET Q636,Home & Kitchen,Home Basics,Generic,1980.0,1457.0,1.21,S0380,False,False,False,False,False,False
 P01818,P01818,NexusChoice Gel Pens Box P431,Books & Stationery,Books Essentials,NexusChoice,240.0,187.0,0.5,S0028,False,False,False,False,False,False
-P01819,P01819,NexusChoice Dinner Set U994,Home & Kitchen,Home Basics,NexusChoice,1550.0,1054.67,2.28,S0152,False,False,False,True,False,False
+P01819,P01819,NexusChoice Dinner Set U994,Home & Kitchen,Home Basics,NexusChoice,1550.0,1054.74,2.28,S0152,False,False,False,True,False,False
 P01820,P01820,Orion Perfume 100ml N206,Beauty & Personal Care,Beauty Essentials,Orion,3890.0,1991.0,0.39,S0406,False,False,False,False,False,False
 P01821,P01821,ToysPro Puzzle 500pc T663,Toys & Games,Toys Premium,ToysPro,650.0,381.0,1.0,S0219,False,False,False,False,False,False
 P01822,P01822,Orion Spice Box N599,Grocery,Grocery Premium,Orion,570.0,480.0,2.08,S0324,False,False,False,False,False,False
@@ -1846,7 +1846,7 @@ P01844,P01844,HomePro Storage Box A250,Home & Kitchen,Home Premium,HomePro,3590.
 P01845,P01845,AutoPro Car Vacuum Z737,Automotive,Automotive Essentials,AutoPro,740.0,498.34,0.98,S0226,False,False,False,True,False,False
 P01846,P01846,SporPro Badminton Racket U131,Sports & Outdoors,Sports Basics,SporPro,900.0,556.01,1.53,S0189,False,False,False,True,False,False
 P01847,P01847,Generic Selfie Stick J393,Mobile & Accessories,Mobile Essentials,Generic,640.0,359.0,0.18,S0002,False,False,False,False,False,False
-P01848,P01848,NexusChoice Storage Box I644,Home & Kitchen,Home Premium,NexusChoice,2329.0,1634.0,3.13,S0228,False,False,True,False,True,False
+P01848,P01848,NexusChoice Storage Box I644,Home & Kitchen,Home Premium,NexusChoice,2280.0,1634.0,3.13,S0228,False,False,True,False,True,False
 P01849,P01849,Orion Lipstick G527,Beauty & Personal Care,Beauty Essentials,Orion,2410.0,1334.0,0.46,S0280,False,False,False,False,False,False
 P01850,P01850,Generic Seat Cover L452,Automotive,Automotive Basics,Generic,1020.0,674.0,1.49,S0221,False,False,False,False,False,False
 P01851,P01851,Generic Moisturizer P829,Beauty & Personal Care,Beauty Basics,Generic,650.0,975.0,0.18,S0090,True,False,False,False,False,False
@@ -1883,7 +1883,7 @@ P01881,P01881,NEXUSCHOICE BOARD GAME D774,Toys & Games,Toys Essentials,NexusChoi
 P01882,P01882,Zeta Storage Box H216,Home & Kitchen,Home Premium,Zeta,5470.0,8205.0,5.23,S0262,True,False,False,False,False,False
 P01883,P01883,MobiPro Selfie Stick A657,Mobile & Accessories,Mobile Essentials,MobiPro,720.0,411.0,0.25,S0002,False,False,False,False,False,False
 P01884,P01884,HomePro Bedsheet King S772,Home & Kitchen,Home Premium,HomePro,3390.0,2328.0,3.13,S0389,False,False,False,False,True,False
-P01885,P01885,Zeta Trimmer V928,Beauty & Personal Care,Beauty Essentials,Zeta,670.0,334.13,0.32,S0260,False,False,False,True,False,False
+P01885,P01885,Zeta Trimmer V928,Beauty & Personal Care,Beauty Essentials,Zeta,670.0,334.11,0.32,S0260,False,False,False,True,False,False
 P01886,P01886,Orion Pulses Pack M117,Grocery,Grocery Basics,Orion,450.0,363.0,2.52,S0304,False,False,False,False,False,False
 P01887,P01887,Zeta Notebook Pack K132,Books & Stationery,Books Basics,Zeta,170.0,122.0,0.65,S0206,False,False,False,False,False,False
 P01888,P01888,Generic Non-stick Pan Set X996,Home & Kitchen,Home Basics,Generic,8310.0,5798.0,5.68,S0201,False,False,False,False,False,False
@@ -2014,7 +2014,7 @@ P02012,P02012,Orion Polo Shirt R396,Fashion,Fashion Premium,Orion,1560.0,922.0,0
 P02013,P02013,Orion Yoga Mat U417,Health & Wellness,Health Essentials,Orion,2740.0,4110.0,0.35,S0136,True,False,False,False,False,False
 P02014,P02014,Generic Dates 1kg V94,Grocery,Grocery Essentials,Generic,1020.0,886.0,1.92,S0008,False,False,False,False,True,False
 P02015,P02015,Zeta Water Dispenser C426,Home & Kitchen,Home Essentials,Zeta,2440.0,1649.0,3.51,S0396,False,False,False,False,False,False
-P02016,P02016,BeauPro Moisturizer W487,Beauty & Personal Care,Beauty Basics,BeauPro,1520.0,758.03,0.29,S0057,False,False,False,True,False,False
+P02016,P02016,BeauPro Moisturizer W487,Beauty & Personal Care,Beauty Basics,BeauPro,1520.0,757.97,0.29,S0057,False,False,False,True,False,False
 P02017,P02017,FashPro Cotton Kurta U303,Fashion,Fashion Essentials,FashPro,1650.0,940.0,0.36,S0037,False,False,False,False,False,False
 P02018,P02018,Zeta Badminton Racket J427,Sports & Outdoors,Sports Basics,Zeta,3560.0,2329.0,1.71,S0163,False,False,False,False,False,False
 P02019,P02019,NexusChoice Sandals T937,Footwear,Footwear Essentials,NexusChoice,2160.0,1207.0,0.57,S0132,False,False,False,False,False,False
@@ -2044,7 +2044,7 @@ P02042,P02042,Generic Sketchbook S679,Books & Stationery,Books Essentials,Generi
 P02043,P02043,Zeta Air Fryer H897,Electronics,Electronics Essentials,Zeta,5600.0,5131.0,2.58,S0311,False,False,False,False,True,False
 P02044,P02044,Generic Yoga Mat K583,Health & Wellness,Health Essentials,Generic,1070.0,717.0,0.33,S0083,False,False,False,False,False,False
 P02045,P02045,Zeta Dinner Set T182,Home & Kitchen,Home Basics,Zeta,2240.0,3360.0,3.82,S0204,True,False,False,False,False,False
-P02046,P02046,Zeta Peshawari Chappal K887,Footwear,Footwear Essentials,Zeta,2340.0,1393.45,1.7,S0049,False,False,False,True,False,False
+P02046,P02046,Zeta Peshawari Chappal K887,Footwear,Footwear Essentials,Zeta,2340.0,1395.03,1.7,S0049,False,False,False,True,False,False
 P02047,P02047,Zeta Building Blocks F422,Toys & Games,Toys Basics,Zeta,380.0,215.0,0.69,S0071,False,False,False,False,False,False
 P02048,P02048,Generic Football G913,Sports & Outdoors,Sports Premium,Generic,2030.0,1300.0,1.72,S0189,False,False,False,False,False,False
 P02049,P02049,ElecPro Power Strip F902,Electronics,Electronics Essentials,ElecPro,13340.0,12532.0,2.76,S0351,False,False,False,False,False,False
@@ -2079,7 +2079,7 @@ P02077,P02077,Orion Power Strip X30,Electronics,Electronics Essentials,Orion,580
 P02078,P02078,FootPro Formal Shoes Y315,Footwear,Footwear Premium,FootPro,3210.0,2010.0,0.83,S0149,False,False,False,False,False,False
 P02079,P02079,Generic Moisturizer U676,Beauty & Personal Care,Beauty Basics,Generic,660.0,316.0,0.74,S0188,False,False,False,False,False,False
 P02080,P02080,FootPro Formal Shoes V962,Footwear,Footwear Premium,FootPro,1040.0,583.0,0.61,S0049,False,False,False,False,False,False
-P02081,P02081,NexusChoice Slides N56,Footwear,Footwear Essentials,NexusChoice,1320.0,786.05,2.24,S0095,False,False,False,True,False,False
+P02081,P02081,NexusChoice Slides N56,Footwear,Footwear Essentials,NexusChoice,1320.0,786.94,2.24,S0095,False,False,False,True,False,False
 P02082,P02082,Orion Hoodie Z118,Fashion,Fashion Basics,Orion,5750.0,2815.0,0.45,S0238,False,False,False,False,False,False
 P02083,P02083,Generic Non-stick Pan Set Y721,Home & Kitchen,Home Basics,Generic,2800.0,1939.0,4.63,S0256,False,False,False,False,False,False
 P02084,P02084,MobiPro Screen Protector M945,Mobile & Accessories,Mobile Basics,MobiPro,810.0,363.0,0.32,S0291,False,False,False,False,False,False
@@ -2105,10 +2105,10 @@ P02103,P02103,Zeta Polo Shirt P879,Fashion,Fashion Premium,Zeta,490.0,301.0,0.5,
 P02104,P02104,Zeta Football M354,Sports & Outdoors,Sports Premium,Zeta,930.0,581.0,1.44,S0185,False,False,False,False,True,False
 P02105,P02105,NexusChoice Massager G37,Health & Wellness,Health Essentials,NexusChoice,440.0,274.0,0.27,S0032,False,False,False,False,False,False
 P02106,P02106,NexusChoice Dumbbell Set A352,Sports & Outdoors,Sports Essentials,NexusChoice,3230.0,2257.0,1.44,S0046,False,False,False,False,True,False
-P02107,P02107,Generic Lawn Suit 3pc P902,Fashion,Fashion Essentials,Generic,3912.0,2281.0,0.92,S0310,False,False,True,False,False,False
+P02107,P02107,Generic Lawn Suit 3pc P902,Fashion,Fashion Essentials,Generic,3810.0,2281.0,0.92,S0310,False,False,True,False,False,False
 P02108,P02108,Orion Non-stick Pan Set S738,Home & Kitchen,Home Basics,Orion,2170.0,1503.0,6.95,S0001,False,False,False,False,False,False
 P02109,P02109,NexusChoice Notebook Pack B565,Books & Stationery,Books Basics,NexusChoice,340.0,264.0,0.57,S0088,False,False,False,False,False,False
-P02110,P02110,zeta face wash u101,Beauty & Personal Care,Beauty Basics,Zeta,1100.0,548.57,0.31,S0002,False,False,False,True,False,False
+P02110,P02110,zeta face wash u101,Beauty & Personal Care,Beauty Basics,Zeta,1100.0,548.53,0.31,S0002,False,False,False,True,False,False
 P02111,P02111,Generic Hoodie D27,Fashion,Fashion Basics,Generic,2420.0,1318.0,0.2,S0223,False,False,False,False,False,False
 P02112,P02112,NexusChoice Formal Shoes Q726,Footwear,Footwear Essentials,NexusChoice,3000.0,1924.0,1.12,S0049,False,False,False,False,False,False
 P02113,P02113,NexusChoice Art Kit I115,Toys & Games,Toys Essentials,NexusChoice,1910.0,1003.0,0.76,S0377,False,False,False,False,True,False
@@ -2159,7 +2159,7 @@ P02157,P02157,Generic Study Guide A786,Books & Stationery,Books Basics,Generic,4
 P02158,P02158,Zeta Phone Case Q814,Mobile & Accessories,Mobile Basics,Zeta,670.0,380.0,0.21,S0367,False,False,False,False,False,False
 P02159,P02159,Orion Perfume 100ml A476,Beauty & Personal Care,Beauty Essentials,Orion,1030.0,473.0,0.71,S0216,False,False,False,False,False,False
 P02160,P02160,Zeta Face Wash Z481,Beauty & Personal Care,Beauty Basics,Zeta,1600.0,990.0,0.4,S0291,False,False,False,False,False,False
-P02161,P02161,Generic Storage Box F214,Home & Kitchen,Home Premium,Generic,2050.0,1394.89,2.93,S0111,False,False,False,True,False,False
+P02161,P02161,Generic Storage Box F214,Home & Kitchen,Home Premium,Generic,2050.0,1394.98,2.93,S0111,False,False,False,True,False,False
 P02162,P02162,Zeta Peshawari Chappal I649,Footwear,Footwear Essentials,Zeta,2200.0,1380.0,1.43,S0322,False,False,False,False,False,False
 P02163,P02163,HomePro Storage Box K35,Home & Kitchen,Home Premium,HomePro,1050.0,698.0,2.77,S0001,False,False,False,False,False,False
 P02164,P02164,FashPro Cotton Kurta Z516,Fashion,Fashion Basics,FashPro,3380.0,1719.0,0.48,S0082,False,False,False,False,True,False
@@ -2249,7 +2249,7 @@ P02247,P02247,Orion Fast Charger J606,Mobile & Accessories,Mobile Premium,Orion,
 P02248,P02248,Generic Phone Case X927,Mobile & Accessories,Mobile Basics,Generic,360.0,183.0,0.28,S0391,False,False,False,False,False,False
 P02249,P02249,Orion Perfume 100ml C360,Beauty & Personal Care,Beauty Essentials,Orion,1160.0,530.0,0.77,S0035,False,False,False,False,False,False
 P02250,P02250,NexusChoice Screen Protector K490,Mobile & Accessories,Mobile Basics,NexusChoice,1290.0,685.0,0.25,S0190,False,False,False,False,False,False
-P02251,P02251,Generic Running Shoes H436,Footwear,Footwear Basics,Generic,5240.0,3120.38,0.71,S0095,False,False,False,True,False,False
+P02251,P02251,Generic Running Shoes H436,Footwear,Footwear Basics,Generic,5240.0,3123.9,0.71,S0095,False,False,False,True,False,False
 P02252,P02252,Zeta Car Vacuum F371,Automotive,Automotive Premium,Zeta,1900.0,1286.0,1.16,S0259,False,False,False,False,False,False
 P02253,P02253,NexusChoice Novel R587,Books & Stationery,Books Premium,NexusChoice,540.0,413.0,0.75,S0334,False,False,False,False,False,False
 P02254,P02254,Orion Screen Protector A817,Mobile & Accessories,Mobile Basics,Orion,1420.0,807.0,0.41,S0164,False,False,False,False,False,False
@@ -2273,7 +2273,7 @@ P02271,P02271,ToysPro Board Game Q281,Toys & Games,Toys Essentials,ToysPro,1200.
 P02272,P02272,NexusChoice Cricket Bat X541,Sports & Outdoors,Sports Basics,NexusChoice,1730.0,1054.0,1.37,S0104,False,False,False,False,False,False
 P02273,P02273,NexusChoice Dates 1kg S741,Grocery,Grocery Essentials,NexusChoice,1700.0,1453.0,3.29,S0084,False,False,False,False,False,False
 P02274,P02274,Zeta Gel Pens Box Z794,Books & Stationery,Books Essentials,Zeta,1000.0,783.0,0.74,S0088,False,False,False,False,False,False
-P02275,P02275,Generic Moisturizer R493,Beauty & Personal Care,Beauty Basics,Generic,990.0,493.71,0.35,S0012,False,False,False,True,False,False
+P02275,P02275,Generic Moisturizer R493,Beauty & Personal Care,Beauty Basics,Generic,990.0,493.68,0.35,S0012,False,False,False,True,False,False
 P02276,P02276,Generic Notebook Pack Y582,Books & Stationery,Books Basics,Generic,400.0,264.0,0.93,S0314,False,False,False,False,False,False
 P02277,P02277,GENERIC POWER BANK H492,Mobile & Accessories,Mobile Premium,Generic,850.0,393.0,0.14,S0295,False,False,False,False,False,False
 P02278,P02278,NexusChoice Screen Protector Q546,Mobile & Accessories,Mobile Basics,NexusChoice,970.0,500.0,0.24,S0318,False,False,False,False,False,False
@@ -2281,7 +2281,7 @@ P02279,P02279,Zeta Perfume 100ml U385,Beauty & Personal Care,Beauty Essentials,Z
 P02280,P02280,NexusChoice Abaya I178,Fashion,Fashion Essentials,NexusChoice,2740.0,1325.0,0.31,S0294,False,False,False,False,False,False
 P02281,P02281,Orion Seat Cover Z506,Automotive,Automotive Basics,Orion,2280.0,1559.0,1.46,S0221,False,False,False,False,False,False
 P02282,P02282,BeauPro Moisturizer Q629,Beauty & Personal Care,Beauty Basics,BeauPro,1170.0,443.0,0.64,S0193,False,False,False,False,False,False
-P02283,P02283,Zeta Storage Box K882,Home & Kitchen,Home Premium,Zeta,2870.0,1952.85,3.26,S0354,False,False,False,True,False,False
+P02283,P02283,Zeta Storage Box K882,Home & Kitchen,Home Premium,Zeta,2870.0,1952.97,3.26,S0354,False,False,False,True,False,False
 P02284,P02284,Generic Air Fryer E208,Electronics,Electronics Essentials,Generic,3400.0,3035.0,3.23,S0349,False,False,False,False,False,False
 P02285,P02285,AutoPro Car Perfume R243,Automotive,Automotive Essentials,AutoPro,4750.0,3508.0,1.21,S0413,False,False,False,False,False,False
 P02286,P02286,Orion Sneakers I673,Footwear,Footwear Essentials,Orion,2870.0,1637.0,1.18,S0037,False,False,False,False,False,False
@@ -2304,8 +2304,8 @@ P02302,P02302,Zeta Abaya W15,Fashion,Fashion Essentials,Zeta,4410.0,2410.0,0.58,
 P02303,P02303,Generic Planner Y976,Books & Stationery,Books Premium,Generic,1500.0,904.0,0.66,S0043,False,False,False,False,False,False
 P02304,P02304,NexusChoice Polo Shirt T257,Fashion,Fashion Essentials,NexusChoice,4020.0,2288.0,0.42,S0308,False,False,False,False,False,False
 P02305,P02305,Orion Phone Case C13,Mobile & Accessories,Mobile Basics,Orion,850.0,455.0,0.23,S0271,False,False,False,False,False,False
-P02306,P02306,Generic Sneakers X998,Footwear,Footwear Basics,Generic,1810.0,1077.84,1.74,S0350,False,False,False,True,False,False
-P02307,P02307,Zeta Bedsheet King F210,Home & Kitchen,Home Premium,Zeta,2346.0,1637.0,3.45,S0354,False,False,True,False,False,False
+P02306,P02306,Generic Sneakers X998,Footwear,Footwear Basics,Generic,1810.0,1079.06,1.74,S0350,False,False,False,True,False,False
+P02307,P02307,Zeta Bedsheet King F210,Home & Kitchen,Home Premium,Zeta,2260.0,1637.0,3.45,S0354,False,False,True,False,False,False
 P02308,P02308,Generic Wireless Earbuds S725,Electronics,Electronics Premium,Generic,19810.0,18055.0,1.08,S0375,False,False,False,False,False,False
 P02309,P02309,NexusChoice Pulses Pack K536,Grocery,Grocery Basics,NexusChoice,2910.0,2144.0,3.24,S0406,False,False,False,False,False,False
 P02310,P02310,Generic Hoodie G633,Fashion,Fashion Basics,Generic,540.0,299.0,0.41,S0308,False,False,False,False,False,False
@@ -2399,7 +2399,7 @@ P02397,P02397,NexusChoice RC Car O967,Toys & Games,Toys Premium,NexusChoice,720.
 P02398,P02398,MobiPro USB-C Cable D606,Mobile & Accessories,Mobile Essentials,MobiPro,910.0,566.0,0.24,S0002,False,False,False,False,False,False
 P02399,P02399,Orion Smart LED TV S890,Electronics,Electronics Essentials,Orion,10670.0,8859.0,2.18,S0320,False,False,False,False,False,False
 P02400,P02400,Zeta Power Bank T810,Mobile & Accessories,Mobile Essentials,Zeta,930.0,454.0,0.24,S0195,False,False,False,False,False,False
-P02401,P02401,Generic Hair Dryer U641,Beauty & Personal Care,Beauty Premium,Generic,830.0,413.92,0.34,S0012,False,False,False,True,False,False
+P02401,P02401,Generic Hair Dryer U641,Beauty & Personal Care,Beauty Premium,Generic,830.0,413.89,0.34,S0012,False,False,False,True,False,False
 P02402,P02402,Generic Gel Pens Box Q979,Books & Stationery,Books Essentials,Generic,1490.0,1055.0,0.58,S0131,False,False,False,False,False,False
 P02403,P02403,NEXUSCHOICE MOISTURIZER Y915,Beauty & Personal Care,Beauty Basics,NexusChoice,1890.0,832.0,0.22,S0007,False,False,False,False,False,False
 P02404,P02404,Zeta Phone Case T241,Mobile & Accessories,Mobile Essentials,Zeta,760.0,447.0,0.43,S0256,False,False,False,False,False,False
@@ -2514,7 +2514,7 @@ P02512,P02512,Zeta Denim Jeans N564,Fashion,Fashion Premium,Zeta,870.0,453.0,0.3
 P02513,P02513,fashpro cotton kurta n587,Fashion,Fashion Basics,FashPro,2590.0,1455.0,0.48,S0023,False,False,False,False,True,False
 P02514,P02514,ElecPro Air Fryer U260,Electronics,Electronics Essentials,ElecPro,18940.0,14991.0,3.23,S0357,False,False,False,False,False,False
 P02515,P02515,Orion Abaya Y106,Fashion,Fashion Essentials,Orion,4760.0,2472.0,0.31,S0109,False,False,False,False,False,False
-P02516,P02516,NexusChoice Peshawari Chappal N828,Footwear,Footwear Premium,NexusChoice,3894.0,2206.0,1.8,S0350,False,False,True,False,False,False
+P02516,P02516,NexusChoice Peshawari Chappal N828,Footwear,Footwear Premium,NexusChoice,2810.0,2206.0,1.8,S0350,False,False,True,False,False,False
 P02517,P02517,NexusChoice Polo Shirt E494,Fashion,Fashion Premium,NexusChoice,2520.0,3780.0,0.48,S0090,True,False,False,False,True,False
 P02518,P02518,Orion Polo Shirt X586,Fashion,Fashion Premium,Orion,3720.0,2044.4,0.56,S0194,False,False,False,True,False,False
 P02519,P02519,Generic Wireless Earbuds X140,Electronics,Electronics Premium,Generic,7760.0,7276.0,1.79,S0413,False,False,False,False,False,False
@@ -2601,7 +2601,7 @@ P02599,P02599,Orion Non-stick Pan Set F476,Home & Kitchen,Home Essentials,Orion,
 P02600,P02600,FootPro Peshawari Chappal T730,Footwear,Footwear Premium,FootPro,2530.0,1602.0,0.63,S0058,False,False,False,False,False,False
 P02601,P02601,NexusChoice Planner W379,Books & Stationery,Books Premium,NexusChoice,420.0,323.0,1.0,S0084,False,False,False,False,False,False
 P02602,P02602,Orion Spice Box H983,Grocery,Grocery Premium,Orion,1850.0,1712.0,2.29,S0417,False,False,False,False,False,False
-P02603,P02603,Zeta Slides K432,Footwear,Footwear Essentials,Zeta,2140.0,1274.35,1.85,S0300,False,False,False,True,False,False
+P02603,P02603,Zeta Slides K432,Footwear,Footwear Essentials,Zeta,2140.0,1275.79,1.85,S0300,False,False,False,True,False,False
 P02604,P02604,Generic Lipstick M247,Beauty & Personal Care,Beauty Essentials,Generic,860.0,386.0,0.38,S0133,False,False,False,False,False,False
 P02605,P02605,Generic Pulses Pack D700,Grocery,Grocery Basics,Generic,590.0,533.0,1.43,S0406,False,False,False,False,False,False
 P02606,P02606,Zeta Pulses Pack Q864,Grocery,Grocery Basics,Zeta,1180.0,1040.0,1.41,S0024,False,False,False,False,False,False
@@ -2609,7 +2609,7 @@ P02607,P02607,NexusChoice Phone Holder I898,Automotive,Automotive Essentials,Nex
 P02608,P02608,NexusChoice USB-C Cable U881,Mobile & Accessories,Mobile Essentials,NexusChoice,870.0,481.0,0.27,S0123,False,False,False,False,False,False
 P02609,P02609,Orion Blender D969,Home & Kitchen,Home Essentials,Orion,1950.0,1370.0,4.29,S0191,False,False,False,False,False,False
 P02610,P02610,Zeta Phone Case V84,Mobile & Accessories,Mobile Essentials,Zeta,890.0,521.0,0.35,S0271,False,False,False,False,False,False
-P02611,P02611,Generic Non-stick Pan Set U805,Home & Kitchen,Home Basics,Generic,2148.5,1429.0,3.33,S0115,False,False,True,False,False,False
+P02611,P02611,Generic Non-stick Pan Set U805,Home & Kitchen,Home Basics,Generic,2100.0,1429.0,3.33,S0115,False,False,True,False,False,False
 P02612,P02612,Zeta Dash Cam F409,Automotive,Automotive Essentials,Zeta,990.0,666.7,1.75,S0041,False,False,False,True,False,False
 P02613,P02613,Generic Perfume 100ml F487,Beauty & Personal Care,Beauty Essentials,Generic,1120.0,488.0,0.35,S0015,False,False,False,False,False,False
 P02614,P02614,NexusChoice Polo Shirt E990,Fashion,Fashion Essentials,NexusChoice,1480.0,749.0,1.01,S0246,False,False,False,False,False,False
@@ -2656,9 +2656,9 @@ P02654,P02654,Generic Abaya F833,Fashion,Fashion Essentials,Generic,2180.0,1404.
 P02655,P02655,HomePro Blender D444,Home & Kitchen,Home Essentials,HomePro,1040.0,659.0,3.13,S0158,False,False,False,False,True,False
 P02656,P02656,Zeta Dash Cam W958,Automotive,Automotive Essentials,Zeta,2060.0,1405.0,1.26,S0173,False,False,False,False,False,False
 P02657,P02657,NexusChoice Doll House W126,Toys & Games,Toys Basics,NexusChoice,2240.0,1322.0,0.78,S0219,False,False,False,False,False,False
-P02658,P02658,HomePro Bedsheet King P182,Home & Kitchen,Home Premium,HomePro,1440.0,979.83,3.39,S0364,False,False,False,True,False,False
+P02658,P02658,HomePro Bedsheet King P182,Home & Kitchen,Home Premium,HomePro,1440.0,979.89,3.39,S0364,False,False,False,True,False,False
 P02659,P02659,SporPro Badminton Racket N363,Sports & Outdoors,Sports Basics,SporPro,1800.0,1125.0,1.48,S0046,False,False,False,False,False,False
-P02660,P02660,BeauPro Hair Dryer H991,Beauty & Personal Care,Beauty Premium,BeauPro,630.0,314.18,0.37,S0045,False,False,False,True,False,False
+P02660,P02660,BeauPro Hair Dryer H991,Beauty & Personal Care,Beauty Premium,BeauPro,630.0,314.16,0.37,S0045,False,False,False,True,False,False
 P02661,P02661,Orion Bluetooth Speaker V510,Electronics,Electronics Basics,Orion,10030.0,8532.0,2.72,S0386,False,False,False,False,False,False
 P02662,P02662,NexusChoice Storage Box C653,Home & Kitchen,Home Premium,NexusChoice,610.0,426.0,2.42,S0091,False,False,False,False,False,False
 P02663,P02663,FootPro Running Shoes R158,Footwear,Footwear Basics,FootPro,7300.0,4564.0,1.05,S0110,False,False,False,False,False,False
@@ -2783,7 +2783,7 @@ P02781,P02781,Generic Screen Protector T247,Mobile & Accessories,Mobile Essentia
 P02782,P02782,NexusChoice Dates 1kg O406,Grocery,Grocery Essentials,NexusChoice,810.0,686.0,2.57,S0198,False,False,False,False,False,False
 P02783,P02783,Generic Phone Holder K780,Automotive,Automotive Essentials,Generic,590.0,346.0,0.86,S0404,False,False,False,False,False,False
 P02784,P02784,FootPro Slides Y980,Footwear,Footwear Essentials,FootPro,1720.0,1082.0,0.96,S0324,False,False,False,False,True,False
-P02785,P02785,HomePro Non-stick Pan Set X582,Home & Kitchen,Home Basics,HomePro,4440.0,3021.13,2.42,S0364,False,False,False,True,False,False
+P02785,P02785,HomePro Non-stick Pan Set X582,Home & Kitchen,Home Basics,HomePro,4440.0,3021.31,2.42,S0364,False,False,False,True,False,False
 P02786,P02786,NexusChoice Air Fryer P437,Electronics,Electronics Essentials,NexusChoice,5160.0,4291.0,1.47,S0357,False,False,False,False,False,False
 P02787,P02787,Generic Dash Cam W466,Automotive,Automotive Essentials,Generic,2260.0,1522.0,1.13,S0218,False,False,False,False,False,False
 P02788,P02788,Orion Sketchbook R498,Books & Stationery,Books Essentials,Orion,760.0,558.0,0.29,S0131,False,False,False,False,False,False
@@ -2814,11 +2814,11 @@ P02812,P02812,Orion Phone Case B769,Mobile & Accessories,Mobile Basics,Orion,600
 P02813,P02813,MobiPro Screen Protector R83,Mobile & Accessories,Mobile Basics,MobiPro,1290.0,624.0,0.28,S0336,False,False,False,False,False,False
 P02814,P02814,Orion Hoodie A196,Fashion,Fashion Basics,Orion,2140.0,1419.0,0.78,S0156,False,False,False,False,False,False
 P02815,P02815,FootPro Sandals D769,Footwear,Footwear Essentials,FootPro,3550.0,2035.0,1.28,S0079,False,False,False,False,False,False
-P02816,P02816,Orion Hair Dryer A335,Beauty & Personal Care,Beauty Essentials,Orion,1540.0,768.0,0.52,S0012,False,False,False,True,False,False
+P02816,P02816,Orion Hair Dryer A335,Beauty & Personal Care,Beauty Essentials,Orion,1540.0,767.95,0.52,S0012,False,False,False,True,False,False
 P02817,P02817,NexusChoice Water Dispenser H266,Home & Kitchen,Home Essentials,NexusChoice,3450.0,2313.0,4.28,S0111,False,False,False,False,False,False
 P02818,P02818,Orion Perfume 100ml M662,Beauty & Personal Care,Beauty Essentials,Orion,1090.0,580.0,0.44,S0397,False,False,False,False,False,False
 P02819,P02819,Orion Cotton Kurta J387,Fashion,Fashion Basics,Orion,1180.0,580.0,0.27,S0145,False,False,False,False,False,False
-P02820,P02820,Generic Non-stick Pan Set A956,Home & Kitchen,Home Basics,Generic,1030.0,700.85,6.45,S0158,False,False,False,True,False,False
+P02820,P02820,Generic Non-stick Pan Set A956,Home & Kitchen,Home Basics,Generic,1030.0,700.89,6.45,S0158,False,False,False,True,False,False
 P02821,P02821,zeta art kit a162,Toys & Games,Toys Essentials,Zeta,1480.0,800.0,0.76,S0322,False,False,False,False,False,False
 P02822,P02822,Generic Protein Powder X24,Health & Wellness,Health Essentials,Generic,1110.0,618.0,0.57,S0108,False,False,False,False,False,False
 P02823,P02823,Orion Planner W219,Books & Stationery,Books Premium,Orion,560.0,402.0,0.43,S0184,False,False,False,False,False,False
@@ -2830,7 +2830,7 @@ P02828,P02828,NexusChoice Phone Case N774,Mobile & Accessories,Mobile Basics,Nex
 P02829,P02829,ToysPro Building Blocks B764,Toys & Games,Toys Basics,ToysPro,1090.0,661.0,1.23,S0312,False,False,False,False,False,False
 P02830,P02830,NexusChoice Badminton Racket A583,Sports & Outdoors,Sports Basics,NexusChoice,1900.0,1290.0,1.44,S0270,False,False,False,False,True,False
 P02831,P02831,Generic Lipstick T502,Beauty & Personal Care,Beauty Essentials,Generic,860.0,414.0,0.59,S0187,False,False,False,False,False,False
-P02832,P02832,Orion Water Dispenser U346,Home & Kitchen,Home Essentials,Orion,1470.0,1000.24,3.59,S0122,False,False,False,True,False,False
+P02832,P02832,Orion Water Dispenser U346,Home & Kitchen,Home Essentials,Orion,1470.0,1000.3,3.59,S0122,False,False,False,True,False,False
 P02833,P02833,Orion Moisturizer J496,Beauty & Personal Care,Beauty Basics,Orion,1430.0,702.0,0.37,S0007,False,False,False,False,False,False
 P02834,P02834,ElecPro Wireless Earbuds F756,Electronics,Electronics Essentials,ElecPro,14730.0,12173.0,2.72,S0347,False,False,False,False,False,False
 P02835,P02835,Orion Building Blocks N561,Toys & Games,Toys Basics,Orion,1170.0,727.0,0.73,S0322,False,False,False,False,False,False
@@ -2972,7 +2972,7 @@ P02970,P02970,Generic Abaya J662,Fashion,Fashion Essentials,Generic,4200.0,1733.
 P02971,P02971,Orion Sketchbook B87,Books & Stationery,Books Essentials,Orion,360.0,262.5,0.4,S0184,False,False,False,True,False,False
 P02972,P02972,BeauPro Moisturizer Z197,Beauty & Personal Care,Beauty Basics,BeauPro,770.0,362.0,0.31,S0359,False,False,False,False,False,False
 P02973,P02973,Orion Sneakers T590,Footwear,Footwear Essentials,Orion,5020.0,3000.0,0.96,S0085,False,False,False,False,True,False
-P02974,P02974,Generic Slides T187,Footwear,Footwear Essentials,Generic,1540.0,917.06,1.11,S0049,False,False,False,True,False,False
+P02974,P02974,Generic Slides T187,Footwear,Footwear Essentials,Generic,1540.0,918.09,1.11,S0049,False,False,False,True,False,False
 P02975,P02975,Zeta Hoodie O571,Fashion,Fashion Basics,Zeta,3190.0,2068.0,0.33,S0300,False,False,False,False,False,False
 P02976,P02976,NexusChoice Peshawari Chappal D516,Footwear,Footwear Premium,NexusChoice,3490.0,1930.0,1.86,S0117,False,False,False,False,False,False
 P02977,P02977,ElecPro Power Strip W746,Electronics,Electronics Essentials,ElecPro,22700.0,18845.0,3.38,S0018,False,False,False,False,False,False
@@ -3116,7 +3116,7 @@ P03114,P02540,MobiPro Power Bank O689 - New,Mobile & Accessories,Mobile Premium,
 P03115,P01439,NexusChoice Bluetooth Speaker K940 Pro,Electronics,Electronics Basics,NexusChoice,8411.0,7174.0,2.77,S0413,False,False,False,False,False,False
 P03116,P02067,Orion Notebook Pack Z376 - New,Books & Stationery,Books Basics,Orion,609.0,414.0,0.64,S0141,False,False,False,False,False,False
 P03117,P02424,BookPro Planner E268 (2024),Books & Stationery,Books Premium,BookPro,514.0,376.0,0.46,S0239,False,False,False,False,False,False
-P03118,P03009,Generic Formal Shoes U202 Pro,Footwear,Footwear Premium,Generic,4482.0,2669.0,0.61,S0350,False,False,False,True,False,False
+P03118,P03009,Generic Formal Shoes U202 Pro,Footwear,Footwear Premium,Generic,4482.0,2672.01,0.61,S0350,False,False,False,True,False,False
 P03119,P02966,Zeta Puzzle 500pc D847 (2024),Toys & Games,Toys Premium,Zeta,610.0,337.0,0.59,S0374,False,False,False,False,False,False
 P03120,P02770,Orion Slides N354 (2024),Footwear,Footwear Essentials,Orion,5981.0,3911.0,0.93,S0332,False,False,False,False,False,False
 P03121,P02195,GrocPro Tea 950g V658 Original,Grocery,Grocery Essentials,GrocPro,700.0,565.0,1.6,S0213,False,False,False,False,False,False

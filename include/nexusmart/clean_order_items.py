@@ -91,27 +91,27 @@ def clean(
     work_df = df[~dup_mask].copy()
 
     # -------------------------------------------------------------------------
-    # STEP 2: Quantity Parsing & Negative/Zero Quarantine (OIT-01, OIT-02, OIT-03)
+    # STEP 2: Quantity Parsing & Repair (OIT-01, OIT-02, OIT-03)
+    # Rules:
+    #   - Words / '2.0' -> number
+    #   - Negative -> abs(qty)
+    #   - 0 or > 20 -> 1 + flag qty_fixed
     # -------------------------------------------------------------------------
-    work_df["parsed_qty"] = work_df["quantity"].apply(parse_quantity)
+    raw_q = work_df["quantity"].astype(str).str.strip()
+    numeric_q = pd.to_numeric(raw_q, errors="coerce")
+    words_mask = numeric_q.isna()
+    if words_mask.any():
+        word_parsed = work_df.loc[words_mask, "quantity"].apply(parse_quantity)
+        numeric_q.loc[words_mask] = word_parsed
 
-    # Quarantine invalid or non-positive quantities (OIT-02)
-    invalid_qty_mask = work_df["parsed_qty"].isna() | (work_df["parsed_qty"] <= 0)
-    if invalid_qty_mask.any():
-        for row in work_df[invalid_qty_mask].to_dict(orient="records"):
-            rejected_rows_list.append(
-                build_reject_record(
-                    source_file="order_items.csv",
-                    row_id=str(row.get("order_item_id", "")),
-                    reason_code="INVALID_QUANTITY_NEGATIVE",
-                    raw_row=row,
-                    run_id=run_id,
-                )
-            )
-        work_df = work_df[~invalid_qty_mask].copy()
-
-    work_df["quantity"] = work_df["parsed_qty"].astype(int)
-    work_df["is_bulk_quantity"] = work_df["quantity"] > 20
+    int_q = numeric_q.fillna(1).abs().astype(int)
+    out_of_bounds = (int_q == 0) | (int_q > 20)
+    clean_q = np.where(out_of_bounds, 1, int_q)
+    qty_fixed = out_of_bounds | words_mask | (numeric_q < 0) | (numeric_q != int_q)
+    
+    work_df["quantity"] = clean_q
+    work_df["qty_fixed"] = qty_fixed
+    work_df["is_bulk_quantity"] = (int_q > 20)
 
     # -------------------------------------------------------------------------
     # STEP 3: Parent Order Referential Integrity (OIT-09)
@@ -133,9 +133,14 @@ def clean(
             work_df = work_df[~orphan_order_mask].copy()
 
     # -------------------------------------------------------------------------
-    # STEP 4: Product SKU Remapping & Price Imputation (OIT-04, OIT-05, OIT-06)
+    # STEP 4: Product SKU Remapping & Reference Price Repair (OIT-04, OIT-05, OIT-06)
+    # Rules:
+    #   - Reference price = valid catalog list_price (50 - 500,000),
+    #     else median of that product's own valid line prices,
+    #     else category median, else overall dataset median (~1,000).
+    #   - Bad price = parse failure, <= 0, or ratio to reference outside [0.6, 1.6].
+    #   - Replace bad price with reference price, flag price_fixed = True.
     # -------------------------------------------------------------------------
-    # Build product mapping and catalog price lookups
     prod_map: Dict[str, str] = {}
     if product_mapping_df is not None:
         prod_map = dict(
@@ -145,26 +150,54 @@ def clean(
             )
         )
 
-    cat_price_map: Dict[str, float] = {}
-    if products_df is not None and "product_id" in products_df.columns and "list_price" in products_df.columns:
-        cat_price_map = dict(zip(products_df["product_id"].astype(str), products_df["list_price"].astype(float)))
-
-    # Parse raw unit price
-    work_df["parsed_price"] = work_df["unit_price"].apply(parse_money)
-
     raw_pids = work_df["product_id"].astype(str).str.strip()
     resolved_pids = raw_pids.map(prod_map).fillna(raw_pids)
-    
-    # Identify orphan products not in catalog
-    orphan_mask = ~resolved_pids.isin(cat_price_map) & (resolved_pids != "Unknown") & ~raw_pids.isin(cat_price_map)
+
+    # Catalog reference and category maps
+    prod_ref_list: Dict[str, float] = {}
+    prod_cat_map: Dict[str, str] = {}
+    if products_df is not None:
+        for r in products_df[["product_id", "category", "list_price"]].to_dict(orient="records"):
+            pid = str(r["product_id"]).strip()
+            cat = str(r["category"]).strip()
+            lp = float(r["list_price"]) if pd.notna(r["list_price"]) else 0.0
+            prod_cat_map[pid] = cat
+            if 50.0 <= lp <= 500000.0:
+                prod_ref_list[pid] = lp
+
+    orphan_mask = ~resolved_pids.isin(prod_cat_map) & (resolved_pids != "Unknown") & ~raw_pids.isin(prod_cat_map)
     work_df["product_id"] = np.where(orphan_mask, "Unknown", resolved_pids)
     work_df["is_orphan_product"] = orphan_mask
 
-    # Impute non-positive unit prices
-    impute_mask = work_df["parsed_price"].isna() | (work_df["parsed_price"] <= 0)
-    fallback_prices = work_df["product_id"].map(cat_price_map).fillna(1000.0)
-    work_df["unit_price"] = np.where(impute_mask, fallback_prices, work_df["parsed_price"]).astype(float)
-    work_df["price_imputed"] = impute_mask
+    # Parse raw unit price
+    parsed_prices = parse_money(work_df["unit_price"])
+    work_df["parsed_price"] = parsed_prices
+
+    # Compute reference price fallbacks
+    valid_price_mask = (parsed_prices >= 50.0) & (parsed_prices <= 500000.0)
+    valid_df = pd.DataFrame({
+        "product_id": work_df.loc[valid_price_mask, "product_id"].astype(str).str.strip(),
+        "price": parsed_prices[valid_price_mask],
+    })
+    prod_median_map = valid_df.groupby("product_id")["price"].median().to_dict()
+    valid_df["cat"] = valid_df["product_id"].map(prod_cat_map)
+    cat_median_map = valid_df.dropna(subset=["cat"]).groupby("cat")["price"].median().to_dict()
+    overall_median = float(valid_df["price"].median()) if not valid_df.empty else 1000.0
+
+    pids = work_df["product_id"].astype(str).str.strip()
+    cats = pids.map(prod_cat_map)
+    ref_prices = (
+        pids.map(prod_ref_list)
+        .fillna(pids.map(prod_median_map))
+        .fillna(cats.map(cat_median_map))
+        .fillna(overall_median)
+        .astype(float)
+    )
+
+    ratio = parsed_prices / ref_prices
+    bad_price_mask = parsed_prices.isna() | (parsed_prices <= 0) | (ratio < 0.6) | (ratio > 1.6)
+    work_df["unit_price"] = np.where(bad_price_mask, ref_prices, parsed_prices).round(2)
+    work_df["price_fixed"] = bad_price_mask
 
     # -------------------------------------------------------------------------
     # STEP 5: Seller Referential Validation (OIT-07)
@@ -177,26 +210,33 @@ def clean(
         work_df["seller_id"] = work_df["seller_id"].fillna("Unknown").astype(str).str.strip()
 
     # -------------------------------------------------------------------------
-    # STEP 6: Discount Calculation & Capping (OIT-08)
+    # STEP 6: Discount Calculation & Net Amount (OIT-08)
+    # Rules:
+    #   - Line value = quantity * unit_price
+    #   - discount_amount null or > line value -> round(qty * price * discount_pct / 100)
+    #   - net_amount = round(gross_amount - discount_amount, 2)
     # -------------------------------------------------------------------------
-    work_df["gross_amount"] = work_df["quantity"] * work_df["unit_price"]
+    gross_amount = (work_df["quantity"] * work_df["unit_price"]).round(2)
+    work_df["gross_amount"] = gross_amount
 
-    # Order discount percentage lookup
-    order_discount_map: Dict[str, int] = {}
+    order_discount_map: Dict[str, float] = {}
     if clean_orders_df is not None and "order_id" in clean_orders_df.columns and "discount_pct" in clean_orders_df.columns:
-        order_discount_map = dict(zip(clean_orders_df["order_id"].astype(str), clean_orders_df["discount_pct"].astype(int)))
+        order_discount_map = dict(
+            zip(
+                clean_orders_df["order_id"].astype(str),
+                clean_orders_df["discount_pct"].astype(float),
+            )
+        )
 
-    order_pcts = work_df["order_id"].astype(str).map(order_discount_map).fillna(0).astype(float)
-    work_df["parsed_discount"] = work_df["discount_amount"].apply(parse_money)
+    order_pcts = work_df["order_id"].astype(str).map(order_discount_map).fillna(0.0).astype(float)
+    parsed_discount = parse_money(work_df["discount_amount"])
+    computed_discount = (gross_amount * (order_pcts / 100.0)).round(2)
 
-    missing_disc = work_df["parsed_discount"].isna()
-    computed_disc = (work_df["gross_amount"] * (order_pcts / 100.0)).round(2)
-    base_disc = np.where(missing_disc, computed_disc, work_df["parsed_discount"])
-    
-    # Cap discount at gross amount and floor at 0.0
-    work_df["discount_capped"] = (~missing_disc) & (work_df["parsed_discount"] > work_df["gross_amount"])
-    work_df["discount_amount"] = np.clip(base_disc, 0.0, work_df["gross_amount"]).astype(float)
-    work_df["net_amount"] = (work_df["gross_amount"] - work_df["discount_amount"]).round(2)
+    bad_discount_mask = parsed_discount.isna() | (parsed_discount > gross_amount)
+    clean_discount = np.where(bad_discount_mask, computed_discount, parsed_discount).round(2)
+    work_df["discount_amount"] = np.clip(clean_discount, 0.0, gross_amount)
+    work_df["discount_fixed"] = bad_discount_mask
+    work_df["net_amount"] = (gross_amount - work_df["discount_amount"]).round(2)
 
     # Standardize string IDs
     work_df["order_item_id"] = work_df["order_item_id"].astype(str).str.strip()
@@ -226,8 +266,9 @@ def clean(
         "net_amount",
         "is_bulk_quantity",
         "is_orphan_product",
-        "price_imputed",
-        "discount_capped",
+        "price_fixed",
+        "qty_fixed",
+        "discount_fixed",
     ]
     clean_order_items_df = work_df[output_columns].copy()
 
@@ -242,10 +283,11 @@ def clean(
         "rows_clean": rows_clean,
         "rows_rejected": rows_rejected,
         "duplicate_rows": duplicate_rows_count,
-        "invalid_qty_rows": int(invalid_qty_mask.sum()),
-        "orphan_products": int(work_df["is_orphan_product"].sum()),
-        "price_imputed_count": int(work_df["price_imputed"].sum()),
-        "discount_capped_count": int(work_df["discount_capped"].sum()),
+        "price_fixed_count": int(work_df["price_fixed"].sum()),
+        "qty_fixed_count": int(work_df["qty_fixed"].sum()),
+        "discount_fixed_count": int(work_df["discount_fixed"].sum()),
+        "orphan_orders_count": rows_rejected,
+        "orphan_products_count": int(work_df["is_orphan_product"].sum()),
         "invariant_balanced": invariant_balanced,
     }
 

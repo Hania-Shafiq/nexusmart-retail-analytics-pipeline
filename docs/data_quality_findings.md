@@ -113,3 +113,22 @@ Type: **Problem** = real issue to handle | **Review** = decide if the value is w
 | orders | discount_code | empty = order had no discount (meaningful null, not an error) | 112059 | Info |  |
 | returns | refund_amount | zero values (normal: no discount / rejected return) | 1297 | Info |  |
 | payments | payment_id | split payments (multiple payment records per order) | 7892 | Info |  |
+
+---
+
+## Post-Cleaning Audit & Data Quality Resolution Ledger (Before / After)
+
+| Quality Issue / Metric | Raw Profiling Count (Before) | Pipeline Repair Policy | Clean Staging / DW Count (After) | Status |
+|---|:---:|---|:---:|:---:|
+| **Duplicate Orders** | 3,200 | Deduped (best row retained, duplicates logged) | 0 duplicate orders | Fixed |
+| **Invalid / Out-of-Range Order Dates** | 1,605 (1,150 unparseable, 455 future/early) | Repaired via earliest prepaid payment date (896) or shipped date - 1 day (634). 75 unrecoverable + 25 missing $\rightarrow$ quarantined | Exactly 100 quarantined to `reject.rejected_rows` (`UNRECOVERABLE_ORDER_DATE`) | Fixed |
+| **Orphan Line Items (`order_items`)** | 1,165 (cascaded by bad order dates) | Protected by order date repair (dropped from 1,165 down to 223 true orphans) | 223 quarantined (`ORPHAN_ORDER_ID`), 314,920 clean lines loaded | Fixed |
+| **Unit Price Outliers & Glitches** | 1,585 (zeros, negatives, 9,999,999) | Repaired via product catalog list price / median baseline (ratio outside 0.6–1.6), `price_fixed = TRUE` | 0 corrupted prices; max price Rs 349,999 | Fixed |
+| **Quantity Formatting & Outliers** | 1,913 (words 'two', '2.0', negative, >20) | Words/floats $\rightarrow$ int, negatives $\rightarrow$ abs, $0$ or $>20 \rightarrow 1$, `qty_fixed = TRUE` | 0 invalid quantities; max quantity 20 | Fixed |
+| **Discount Exceeding Line Value** | 1,586 | Re-derived as `round(qty * price * discount_pct / 100, 2)`, `discount_fixed = TRUE` | 0 excessive discounts | Fixed |
+| **Duplicate Payments** | 3,296 | Quarantined to reject table (`DUPLICATE_PAYMENT_ROW`) | 0 duplicate payments; 163,992 distinct transactions | Fixed |
+| **Invalid Payment Amounts** | 823 (165 zero, 671 negative, 1 null) | Quarantined to reject table (`INVALID_PAYMENT_AMOUNT`) | 0 negative or zero payment transactions | Fixed |
+| **Invalid / Outlier Shipping Fees** | 454 (null, <=0, >10x median) | Imputed via destination tier + month group mean, `fee_imputed = TRUE` | 0 invalid shipping fees | Fixed |
+| **Orphan Returns** | 210 | Protected by parent order item recovery; remaining 142 true orphans quarantined | 142 quarantined (`ORPHAN_ORDER_ITEM`), 15,906 clean returns loaded | Fixed |
+| **Customer Duplicate Profiles** | 2,556 duplicate identities | Graph-based connected components merge (phone / email) | 42,444 golden customer profiles (2,556 merged) | Fixed |
+| **Product Duplicate Listings** | 125 multi-seller variants | Stripped descriptor matching to `master_product_id` | 3,200 catalog SKUs (125 mapped to master) | Fixed |

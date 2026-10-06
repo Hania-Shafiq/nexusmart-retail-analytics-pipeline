@@ -202,9 +202,16 @@ def load_staging(run_id: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
             df_stg_cust = df_cust[[c for c in stg_cust_cols if c in df_cust.columns]].copy()
             # Standardize city_id string
             if "city_id" in df_stg_cust.columns:
-                df_stg_cust["city_id"] = df_stg_cust["city_id"].apply(
-                    lambda c: str(int(c)) if pd.notna(c) and str(c).replace(".0", "").isdigit() else "UNKNOWN"
-                )
+                def _fmt_city(c):
+                    if pd.isna(c):
+                        return "UNKNOWN"
+                    s = str(c).strip()
+                    try:
+                        return str(int(float(s)))
+                    except Exception:
+                        return s if s else "UNKNOWN"
+
+                df_stg_cust["city_id"] = df_stg_cust["city_id"].apply(_fmt_city)
 
             copy_upsert(df_stg_cust, "staging", "stg_customers", "customer_id", conn)
             log_pipeline_audit(conn, run_id, "load_stg_customers", rows_read, 0, rows_read, "SUCCESS", t0)
@@ -222,7 +229,7 @@ def load_staging(run_id: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
             logger.info("clean_locations.csv not in OUTPUT_DIR; extracting locations master from golden_customers.csv")
             df_gc = pd.read_csv(OUTPUT_DIR / "golden_customers.csv", low_memory=False)
             loc_subset = df_gc[["city_id", "home_city", "home_province", "home_region"]].dropna(subset=["city_id"]).drop_duplicates(subset=["city_id"]).copy()
-            loc_subset["city_id"] = loc_subset["city_id"].apply(lambda c: str(int(c)) if str(c).replace(".0", "").isdigit() else str(c).strip())
+            loc_subset["city_id"] = loc_subset["city_id"].apply(lambda c: str(int(float(c))) if str(c).replace(".0", "").isdigit() else str(c).strip())
             
             # Map population tiers
             metro_cities = {"Karachi", "Lahore", "Islamabad", "Faisalabad", "Rawalpindi"}

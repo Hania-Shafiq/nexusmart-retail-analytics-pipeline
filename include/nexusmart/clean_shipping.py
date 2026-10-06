@@ -26,7 +26,13 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 import pandas as pd
 import numpy as np
 
-from nexusmart.config import INPUT_DIR, OUTPUT_DIR
+from nexusmart.config import (
+    INPUT_DIR,
+    OUTPUT_DIR,
+    SLA_METRO_DAYS,
+    SLA_TIER2_DAYS,
+    SLA_TIER3_DAYS,
+)
 from nexusmart.logging_utils import get_logger, log_step_metrics, generate_run_id
 from nexusmart.parsing import parse_date, parse_money, norm_key
 from nexusmart.vocab import canon_lookup, COURIER_MAP, DELIVERY_STATUS_MAP
@@ -38,6 +44,7 @@ logger = get_logger("nexusmart.clean_shipping")
 def clean(
     df: pd.DataFrame,
     orders_df: Optional[pd.DataFrame] = None,
+    locations_df: Optional[pd.DataFrame] = None,
     run_id: Optional[str] = None,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any]]:
     """
@@ -86,42 +93,16 @@ def clean(
     # -------------------------------------------------------------------------
     # STEP 2: Courier & Delivery Status Canonicalization (SHP-01, SHP-02)
     # -------------------------------------------------------------------------
-    work_df["courier"] = work_df["courier"].apply(
-        lambda c: canon_lookup(c, COURIER_MAP, default="TCS")
-    )
-    work_df["delivery_status"] = work_df["delivery_status"].apply(
-        lambda s: canon_lookup(s, DELIVERY_STATUS_MAP, default="In Transit")
-    )
+    uniq_couriers = work_df["courier"].dropna().unique()
+    courier_map = {c: canon_lookup(c, COURIER_MAP, default="TCS") for c in uniq_couriers}
+    work_df["courier"] = work_df["courier"].map(courier_map).fillna("TCS")
+
+    uniq_deliv = work_df["delivery_status"].dropna().unique()
+    deliv_map = {s: canon_lookup(s, DELIVERY_STATUS_MAP, default="In Transit") for s in uniq_deliv}
+    work_df["delivery_status"] = work_df["delivery_status"].map(deliv_map).fillna("In Transit")
 
     # -------------------------------------------------------------------------
-    # STEP 3: Monetary Parsing & Shipping Fee Validation (SHP-06)
-    # -------------------------------------------------------------------------
-    work_df["parsed_fee"] = work_df["shipping_fee"].apply(parse_money)
-
-    # Median shipping fee baseline in Pakistan retail (~200 PKR)
-    median_fee = 200.0
-    valid_fees = work_df[(work_df["parsed_fee"] > 0) & (work_df["parsed_fee"] < 2000)]["parsed_fee"]
-    if not valid_fees.empty:
-        median_fee = float(valid_fees.median())
-
-    clean_fees: List[float] = []
-    fee_imputed_flags: List[bool] = []
-    fee_imputed_count = 0
-
-    for fee in work_df["parsed_fee"]:
-        if fee is None or np.isnan(fee) or fee < 0 or fee > 5000:
-            clean_fees.append(median_fee)
-            fee_imputed_flags.append(True)
-            fee_imputed_count += 1
-        else:
-            clean_fees.append(float(fee))
-            fee_imputed_flags.append(False)
-
-    work_df["shipping_fee"] = clean_fees
-    work_df["shipping_fee_imputed"] = fee_imputed_flags
-
-    # -------------------------------------------------------------------------
-    # STEP 4: Date Parsing & Timeline Realignment (SHP-03, SHP-04, SHP-05)
+    # STEP 3: Date Parsing & Timeline Realignment (SHP-03, SHP-04, SHP-05)
     # -------------------------------------------------------------------------
     work_df["shipped_date"] = parse_date(work_df["shipped_date"])
     work_df["delivered_date"] = parse_date(work_df["delivered_date"])
@@ -132,9 +113,12 @@ def clean(
 
     # Lookup order placement dates if orders_df is provided
     if orders_df is not None and "order_id" in orders_df.columns and "order_date" in orders_df.columns:
-        order_date_map = dict(zip(orders_df["order_id"].astype(str), parse_date(orders_df["order_date"])))
+        o_dates = orders_df["order_date"]
+        if not pd.api.types.is_datetime64_any_dtype(o_dates):
+            o_dates = parse_date(o_dates)
+        order_date_map = dict(zip(orders_df["order_id"].astype(str), o_dates))
         work_df["order_date_ref"] = work_df["order_id"].astype(str).map(order_date_map)
-        
+
         # SHP-03: Shipped before order date -> align shipped_date = order_date
         ship_early_mask = (
             work_df["order_date_ref"].notna()
@@ -165,19 +149,90 @@ def clean(
     work_df.loc[can_impute_mask, "delivered_date"] = base_dates[can_impute_mask] + pd.Timedelta(days=3)
     work_df["delivery_date_imputed"] = can_impute_mask
 
-    # Compute duration and SLA flags
+    # -------------------------------------------------------------------------
+    # STEP 4: Destination Tier Resolution & Shipping Fee Imputation (SHP-06)
+    # Rules:
+    #   - Invalid fee: null, <= 0, or > 10x median (~200 PKR * 10 = 2000)
+    #   - Impute with mean of valid fees for the same destination tier and month
+    #   - Flag fee_imputed = True
+    # -------------------------------------------------------------------------
+    order_to_tier_map: Dict[str, str] = {}
+    source_orders = orders_df
+    if source_orders is None:
+        o_clean_path = OUTPUT_DIR / "clean_orders.csv"
+        o_raw_path = INPUT_DIR / "orders.csv"
+        if o_clean_path.exists():
+            source_orders = pd.read_csv(o_clean_path, low_memory=False)
+        elif o_raw_path.exists():
+            source_orders = pd.read_csv(o_raw_path, low_memory=False)
+
+    source_locs = locations_df
+    if source_locs is None:
+        loc_path = INPUT_DIR / "locations.csv"
+        if loc_path.exists():
+            source_locs = pd.read_csv(loc_path, low_memory=False)
+
+    if source_orders is not None and source_locs is not None and "ship_city_id" in source_orders.columns:
+        tier_col = "population_tier" if "population_tier" in source_locs.columns else "tier"
+        city_to_tier = dict(zip(source_locs["city_id"].astype(str), source_locs[tier_col].astype(str)))
+        order_tier = source_orders["ship_city_id"].astype(str).map(city_to_tier).fillna("Tier-2")
+        order_to_tier_map = dict(zip(source_orders["order_id"].astype(str), order_tier))
+
+    dest_tier = work_df["order_id"].astype(str).map(order_to_tier_map).fillna("Tier-2")
+    work_df["destination_tier"] = dest_tier
+
+    # Month from shipped date or order date
+    shipped_dt = work_df["shipped_date"].fillna(work_df["order_date_ref"])
+    months = shipped_dt.dt.strftime("%Y-%m").fillna("Unknown")
+    work_df["shipping_month"] = months
+
+    # Parse raw fees
+    parsed_fee = parse_money(work_df["shipping_fee"])
+    overall_median = float(parsed_fee[parsed_fee > 0].median()) if (parsed_fee > 0).any() else 200.0
+
+    valid_fee_mask = parsed_fee.notna() & (parsed_fee > 0) & (parsed_fee <= 10.0 * overall_median)
+    valid_fees_df = pd.DataFrame({
+        "tier": dest_tier[valid_fee_mask],
+        "month": months[valid_fee_mask],
+        "fee": parsed_fee[valid_fee_mask],
+    })
+
+    group_means = valid_fees_df.groupby(["tier", "month"])["fee"].mean().to_dict()
+    tier_means = valid_fees_df.groupby("tier")["fee"].mean().to_dict()
+
+    tier_month_keys = list(zip(dest_tier, months))
+    imputed_from_group = [group_means.get(k, np.nan) for k in tier_month_keys]
+    imputed_from_tier = dest_tier.map(tier_means).fillna(overall_median)
+
+    imputed_series = pd.Series(imputed_from_group, index=work_df.index).fillna(imputed_from_tier).round(2)
+
+    invalid_fee_mask = ~valid_fee_mask
+    work_df["shipping_fee"] = np.where(invalid_fee_mask, imputed_series, parsed_fee).round(2)
+    work_df["fee_imputed"] = invalid_fee_mask
+    work_df["shipping_fee_imputed"] = invalid_fee_mask
+
+    # -------------------------------------------------------------------------
+    # STEP 5: Shipping Days & On-Time SLA Verification
+    # SLA thresholds: Metro <= 3, Tier-2 <= 4, Tier-3 <= 6 days (configurable)
+    # -------------------------------------------------------------------------
     s_dt = work_df["shipped_date"]
     d_dt = work_df["delivered_date"]
     work_df["shipping_days"] = np.where(
         s_dt.notna() & d_dt.notna(),
         (d_dt - s_dt).dt.days,
-        np.nan
+        np.nan,
     )
-    # Typical delivery SLA is 5 days
+
+    sla_days_map = {
+        "Metro": SLA_METRO_DAYS,
+        "Tier-2": SLA_TIER2_DAYS,
+        "Tier-3": SLA_TIER3_DAYS,
+    }
+    sla_threshold = dest_tier.map(sla_days_map).fillna(SLA_TIER2_DAYS)
     work_df["is_on_time"] = np.where(
         work_df["delivery_status"] == "Delivered",
-        work_df["shipping_days"] <= 5,
-        False
+        work_df["shipping_days"] <= sla_threshold,
+        False,
     )
 
     # Standardize string IDs (support both shipment_id and shipping_id alias)
@@ -227,7 +282,7 @@ def clean(
         "rows_clean": rows_clean,
         "rows_rejected": rows_rejected,
         "duplicate_rows": duplicate_rows_count,
-        "fee_imputed_count": fee_imputed_count,
+        "fee_imputed_count": int(work_df["fee_imputed"].sum()),
         "invariant_balanced": invariant_balanced,
     }
 
