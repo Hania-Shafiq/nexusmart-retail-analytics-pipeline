@@ -167,8 +167,8 @@ def clean(
 
     # Standardize string IDs
     work_df["return_id"] = work_df["return_id"].astype(str).str.strip()
-    work_df["order_id"] = work_df["order_id"].astype(str).str.strip()
     work_df["order_item_id"] = work_df["order_item_id"].astype(str).str.strip()
+    work_df["order_id"] = work_df["order_item_id"].map(item_order_id_map)
 
     # -------------------------------------------------------------------------
     # STEP 6: Assemble Quarantine Reject Table & Metrics
