@@ -1,0 +1,21 @@
+group_type,seller_rank,seller_id,seller_name,seller_quality_score,seller_quality_band,nmv,comp1_revenue_pts,return_rate_pct,comp2_return_pts,cancel_rate_pct,comp3_cancel_pts,on_time_rate_pct,comp4_ontime_pts
+Top 10,1,S0197,Prime Store 57,83.37,Excellent,7558512.80,27.54,1.05,23.68,8.20,11.80,76.97,19.24
+Top 10,2,S0375,Lahore Collection 67,81.72,Excellent,6680801.45,26.93,2.82,21.47,7.09,12.91,76.41,19.10
+Top 10,3,S0199,Crown Imports 33,81.43,Excellent,11735228.55,28.39,4.34,19.58,6.89,13.11,78.48,19.62
+Top 10,4,S0139,Pak Collection 91,81.14,Excellent,12427575.40,28.47,3.54,20.58,8.56,11.44,78.84,19.71
+Top 10,5,S0351,Zam Zam Solutions 80,80.96,Excellent,73522821.00,30.00,3.75,20.31,9.26,10.74,75.93,18.98
+Top 10,6,S0293,Pak Collection 75,80.83,Excellent,19010156.70,29.62,4.78,19.03,7.05,12.95,74.06,18.52
+Top 10,7,S0347,Urban Bazaar 86,80.51,Excellent,23275302.60,29.69,4.16,19.81,8.29,11.71,73.51,18.38
+Top 10,8,S0044,Prime Bazaar 67,80.44,Excellent,26736688.30,29.92,3.15,21.07,10.46,9.54,76.57,19.14
+Top 10,9,S0019,Prime Mart 22,80.41,Excellent,11081556.00,28.31,3.62,20.48,8.64,11.36,77.38,19.34
+Top 10,10,S0273,Crown Traders 94,80.39,Excellent,7930415.35,27.77,3.20,21.00,8.38,11.62,77.29,19.32
+Bottom 10,383,S0379,Star Solutions 68,48.65,Fair,106762.40,1.30,7.97,15.04,7.33,12.67,71.74,17.93
+Bottom 10,384,S0258,Habib Solutions 20,48.30,Fair,353740.05,4.83,10.75,11.56,7.92,12.08,74.19,18.55
+Bottom 10,385,S0194,Royal Imports 89,47.69,Fair,523781.35,6.98,9.50,13.13,12.23,7.77,74.50,18.63
+Bottom 10,386,S0403,Prime Solutions 26,47.29,Fair,133602.95,2.15,5.88,17.65,12.82,7.18,76.47,19.12
+Bottom 10,387,S0206,Smart Store 72,46.63,Fair,146239.70,2.30,2.90,21.38,16.27,3.73,74.64,18.66
+Bottom 10,388,S0042,Prime Imports 24,44.76,Fair,388815.00,5.14,11.02,11.22,12.33,7.67,80.31,20.08
+Bottom 10,389,S0198,Prime Brothers 64,44.57,Fair,80785.00,0.69,6.10,17.38,11.83,8.17,67.07,16.77
+Bottom 10,390,S0278,Karachi Brothers 75,42.89,Fair,130810.30,1.99,11.67,10.42,8.82,11.18,73.33,18.33
+Bottom 10,391,S0161,Prime Mart 53,42.88,Fair,101117.20,1.07,4.35,19.57,16.36,3.64,69.57,17.39
+Bottom 10,392,S0298,Habib Solutions 12,41.02,Fair,40826.00,0.23,9.09,13.64,10.81,9.19,69.70,17.42

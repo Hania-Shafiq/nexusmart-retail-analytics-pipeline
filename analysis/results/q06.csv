@@ -1,0 +1,5 @@
+home_region,total_customers,purchasing_customers,repeat_customers,repeat_purchase_rate_pct,avg_clv_purchasing_pkr,avg_clv_all_pkr,total_regional_clv_pkr
+Central,19946,14791,10657,72.05,35842.64,26579.19,530148461.14
+South,12704,9427,6707,71.15,36659.67,27203.30,345590692.71
+North,7816,5822,4238,72.79,35847.82,26702.41,208706003.58
+Unknown,1978,1447,1014,70.08,36396.07,26625.44,52665118.35

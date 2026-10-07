@@ -1,0 +1,27 @@
+section,entity_name,province,tier,nmv,share_pct,rank_order
+1. Province Summary,Punjab,Punjab,All Tiers,581638371.49,48.69,1
+1. Province Summary,Sindh,Sindh,All Tiers,336864426.56,28.20,2
+1. Province Summary,Khyber Pakhtunkhwa,Khyber Pakhtunkhwa,All Tiers,115702484.60,9.69,3
+1. Province Summary,Islamabad Capital Territory,Islamabad Capital Territory,All Tiers,87534159.63,7.33,4
+1. Province Summary,Balochistan,Balochistan,All Tiers,39371239.57,3.30,5
+1. Province Summary,Azad Kashmir,Azad Kashmir,All Tiers,14769563.10,1.24,6
+1. Province Summary,Unknown,Unknown,All Tiers,9472242.75,0.79,7
+1. Province Summary,Gilgit-Baltistan,Gilgit-Baltistan,All Tiers,9138283.45,0.77,8
+2. Population Tier Table,Metro,National,Metro,655543815.28,54.88,1
+2. Population Tier Table,Tier-3,National,Tier-3,356290578.93,29.83,2
+2. Population Tier Table,Tier-2,National,Tier-2,182656376.94,15.29,3
+3. Top 5 Cities,Karachi,Sindh,Metro,225534121.75,18.88,1
+3. Top 5 Cities,Lahore,Punjab,Metro,182861728.90,15.31,2
+3. Top 5 Cities,Islamabad,Islamabad Capital Territory,Metro,87534159.63,7.33,3
+3. Top 5 Cities,Rawalpindi,Punjab,Metro,60371630.70,5.05,4
+3. Top 5 Cities,Faisalabad,Punjab,Metro,56725488.40,4.75,5
+4. Bottom 10 Cities,Nagarchak,Khyber Pakhtunkhwa,Tier-3,17593.00,0.00,1
+4. Bottom 10 Cities,Garhgulpind,Punjab,Tier-3,55050.40,0.00,2
+4. Bottom 10 Cities,Rahgola,Sindh,Tier-3,55893.00,0.00,3
+4. Bottom 10 Cities,Jandrahrah,Sindh,Tier-3,56410.00,0.00,4
+4. Bottom 10 Cities,Maribhalchak,Punjab,Tier-3,56799.20,0.00,5
+4. Bottom 10 Cities,Kilabhal,Unknown,Tier-3,63141.80,0.01,6
+4. Bottom 10 Cities,Kotkalandhok,Punjab,Tier-3,66292.00,0.01,7
+4. Bottom 10 Cities,Nauthalmor,Sindh,Tier-3,70829.50,0.01,8
+4. Bottom 10 Cities,Tandosarai,Sindh,Tier-3,73301.05,0.01,9
+4. Bottom 10 Cities,Alikalan,Khyber Pakhtunkhwa,Tier-3,74945.30,0.01,10

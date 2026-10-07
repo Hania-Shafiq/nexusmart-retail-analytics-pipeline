@@ -1,0 +1,10 @@
+cohort_name,customer_count,customer_share_pct,net_revenue,revenue_share_pct
+Champions,6230,14.68,621236888.59,54.63
+Loyal,3300,7.77,160376427.80,14.10
+Potential Loyalist,4429,10.43,103847430.27,9.13
+Hibernating,9481,22.34,98596182.75,8.67
+Needs Attention,4423,10.42,81406289.82,7.16
+At Risk,2296,5.41,61019099.20,5.37
+New Customers,1328,3.13,10627957.35,0.93
+No Completed Orders,10957,25.82,0.00,0.00
+Concentration Benchmark: Top 15% Customers,4723,11.13,620685911.84,54.58
