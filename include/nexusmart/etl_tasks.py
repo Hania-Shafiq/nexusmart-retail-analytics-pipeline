@@ -154,36 +154,68 @@ def task_validate_raw_files(**context: Any) -> Dict[str, Any]:
     validation_summary: Dict[str, int] = {}
 
     try:
-        for fname, req_cols in required_schemas.items():
-            fpath = INPUT_DIR / fname
-            if not fpath.exists():
-                raise FileNotFoundError(f"Missing mandatory input file: {fpath}")
+        raw_files_exist = all((INPUT_DIR / fname).exists() for fname in required_schemas.keys())
+        if raw_files_exist:
+            for fname, req_cols in required_schemas.items():
+                fpath = INPUT_DIR / fname
+                df_sample = pd.read_csv(fpath, nrows=5)
+                if df_sample.empty:
+                    raise ValueError(f"Input file is completely empty: {fpath}")
 
-            df_sample = pd.read_csv(fpath, nrows=5)
-            if df_sample.empty:
-                raise ValueError(f"Input file is completely empty: {fpath}")
+                missing_cols = [c for c in req_cols if c not in df_sample.columns]
+                if missing_cols:
+                    if fname == "shipping.csv" and "shipment_id" in df_sample.columns:
+                        pass
+                    else:
+                        raise ValueError(f"File {fname} is missing required columns: {missing_cols}")
 
-            missing_cols = [c for c in req_cols if c not in df_sample.columns]
-            if missing_cols:
-                # Check for aliases (e.g. shipping_id vs shipment_id)
-                if fname == "shipping.csv" and "shipment_id" in df_sample.columns:
-                    pass
-                else:
-                    raise ValueError(f"File {fname} is missing required columns: {missing_cols}")
+                file_rows = 0
+                with open(fpath, "rb") as f:
+                    for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                        file_rows += chunk.count(b"\n")
+                file_rows = max(0, file_rows - 1)
 
-            # Count rows efficiently using chunked byte streaming (zero memory overhead)
-            file_rows = 0
-            with open(fpath, "rb") as f:
-                for chunk in iter(lambda: f.read(1024 * 1024), b""):
-                    file_rows += chunk.count(b"\n")
-            # Subtract 1 for header line
-            file_rows = max(0, file_rows - 1)
+                if file_rows == 0:
+                    raise ValueError(f"Input file contains 0 data rows: {fname}")
 
-            if file_rows == 0:
-                raise ValueError(f"Input file contains 0 data rows: {fname}")
+                validation_summary[fname] = file_rows
+                total_rows += file_rows
+        else:
+            logger.info("Raw input files absent in INPUT_DIR; validating pre-staged cleaned datasets in OUTPUT_DIR.")
+            clean_schemas: Dict[str, List[str]] = {
+                "clean_locations.csv": ["city_id", "city", "province", "region"],
+                "clean_sellers.csv": ["seller_id", "seller_name", "seller_tier"],
+                "golden_customers.csv": ["customer_id", "full_name", "registration_date"],
+                "customer_id_mapping.csv": ["customer_id_raw", "golden_customer_id", "is_primary"],
+                "clean_products.csv": ["product_id", "product_name", "category", "list_price"],
+                "product_id_mapping.csv": ["product_id_raw", "master_product_id", "is_master"],
+                "clean_payments.csv": ["payment_id", "order_id", "payment_date", "payment_method", "payment_status", "amount"],
+                "clean_shipping.csv": ["order_id", "courier", "shipped_date", "delivery_status", "shipping_fee"],
+                "clean_orders.csv": ["order_id", "customer_id", "order_date", "order_status", "order_total"],
+                "clean_order_items.csv": ["order_item_id", "order_id", "product_id", "seller_id", "quantity", "unit_price"],
+                "clean_returns.csv": ["return_id", "order_item_id", "return_date", "return_reason", "return_status", "refund_amount"],
+            }
+            for fname, req_cols in clean_schemas.items():
+                fpath = OUTPUT_DIR / fname
+                if not fpath.exists():
+                    raise FileNotFoundError(f"Missing mandatory cleaned output file: {fpath}")
 
-            validation_summary[fname] = file_rows
-            total_rows += file_rows
+                df_sample = pd.read_csv(fpath, nrows=5)
+                if df_sample.empty:
+                    raise ValueError(f"Cleaned output file is completely empty: {fpath}")
+
+                missing_cols = [c for c in req_cols if c not in df_sample.columns]
+                if missing_cols:
+                    raise ValueError(f"Cleaned file {fname} is missing required columns: {missing_cols}")
+
+                file_rows = 0
+                with open(fpath, "rb") as f:
+                    for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                        file_rows += chunk.count(b"\n")
+                file_rows = max(0, file_rows - 1)
+
+                validation_summary[fname] = file_rows
+                total_rows += file_rows
 
         log_pipeline_audit(
             conn=conn,
@@ -221,14 +253,27 @@ def task_clean_locations(**context: Any) -> None:
     run_id = _get_run_id(context)
     conn = get_connection()
     try:
-        df = pd.read_csv(INPUT_DIR / "locations.csv", low_memory=False)
-        clean_df, rej_df, stats = clean_locations_fn(df, run_id=run_id)
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        clean_df.to_csv(OUTPUT_DIR / "clean_locations.csv", index=False)
+        raw_path = INPUT_DIR / "locations.csv"
+        clean_path = OUTPUT_DIR / "clean_locations.csv"
+        if raw_path.exists():
+            df = pd.read_csv(raw_path, low_memory=False)
+            clean_df, rej_df, stats = clean_locations_fn(df, run_id=run_id)
+            OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+            clean_df.to_csv(clean_path, index=False)
+            rows_read, rows_rejected, rows_loaded = stats["rows_read"], stats["rows_rejected"], stats["rows_clean"]
+        elif clean_path.exists():
+            logger.info(f"Using pre-staged cleaned file: {clean_path}")
+            clean_df = pd.read_csv(clean_path, low_memory=False)
+            rows_read = len(clean_df)
+            rows_rejected = 0
+            rows_loaded = rows_read
+        else:
+            raise FileNotFoundError(f"Neither {raw_path} nor {clean_path} exists.")
+
         log_pipeline_audit(
             conn=conn, run_id=run_id, task_name="clean_locations",
-            rows_read=stats["rows_read"], rows_rejected=stats["rows_rejected"],
-            rows_loaded=stats["rows_clean"], status="SUCCESS", started_at=t0
+            rows_read=rows_read, rows_rejected=rows_rejected,
+            rows_loaded=rows_loaded, status="SUCCESS", started_at=t0
         )
     except Exception as exc:
         log_pipeline_audit(conn=conn, run_id=run_id, task_name="clean_locations", rows_read=0, rows_rejected=0, rows_loaded=0, status="FAILED", started_at=t0, error_message=str(exc))
@@ -242,14 +287,27 @@ def task_clean_sellers(**context: Any) -> None:
     run_id = _get_run_id(context)
     conn = get_connection()
     try:
-        df = pd.read_csv(INPUT_DIR / "sellers.csv", low_memory=False)
-        clean_df, rej_df, stats = clean_sellers_fn(df, run_id=run_id)
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        clean_df.to_csv(OUTPUT_DIR / "clean_sellers.csv", index=False)
+        raw_path = INPUT_DIR / "sellers.csv"
+        clean_path = OUTPUT_DIR / "clean_sellers.csv"
+        if raw_path.exists():
+            df = pd.read_csv(raw_path, low_memory=False)
+            clean_df, rej_df, stats = clean_sellers_fn(df, run_id=run_id)
+            OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+            clean_df.to_csv(clean_path, index=False)
+            rows_read, rows_rejected, rows_loaded = stats["rows_read"], stats["rows_rejected"], stats["rows_clean"]
+        elif clean_path.exists():
+            logger.info(f"Using pre-staged cleaned file: {clean_path}")
+            clean_df = pd.read_csv(clean_path, low_memory=False)
+            rows_read = len(clean_df)
+            rows_rejected = 0
+            rows_loaded = rows_read
+        else:
+            raise FileNotFoundError(f"Neither {raw_path} nor {clean_path} exists.")
+
         log_pipeline_audit(
             conn=conn, run_id=run_id, task_name="clean_sellers",
-            rows_read=stats["rows_read"], rows_rejected=stats["rows_rejected"],
-            rows_loaded=stats["rows_clean"], status="SUCCESS", started_at=t0
+            rows_read=rows_read, rows_rejected=rows_rejected,
+            rows_loaded=rows_loaded, status="SUCCESS", started_at=t0
         )
     except Exception as exc:
         log_pipeline_audit(conn=conn, run_id=run_id, task_name="clean_sellers", rows_read=0, rows_rejected=0, rows_loaded=0, status="FAILED", started_at=t0, error_message=str(exc))
@@ -263,16 +321,30 @@ def task_clean_customers(**context: Any) -> None:
     run_id = _get_run_id(context)
     conn = get_connection()
     try:
-        df = pd.read_csv(INPUT_DIR / "customers.csv", low_memory=False)
-        loc_df = pd.read_csv(OUTPUT_DIR / "clean_locations.csv", low_memory=False)
-        golden_df, map_df, rej_df, stats = clean_customers_fn(df, locations_df=loc_df, run_id=run_id)
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        golden_df.to_csv(OUTPUT_DIR / "golden_customers.csv", index=False)
-        map_df.to_csv(OUTPUT_DIR / "customer_id_mapping.csv", index=False)
+        raw_path = INPUT_DIR / "customers.csv"
+        clean_path = OUTPUT_DIR / "golden_customers.csv"
+        map_path = OUTPUT_DIR / "customer_id_mapping.csv"
+        if raw_path.exists():
+            df = pd.read_csv(raw_path, low_memory=False)
+            loc_df = pd.read_csv(OUTPUT_DIR / "clean_locations.csv", low_memory=False)
+            golden_df, map_df, rej_df, stats = clean_customers_fn(df, locations_df=loc_df, run_id=run_id)
+            OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+            golden_df.to_csv(clean_path, index=False)
+            map_df.to_csv(map_path, index=False)
+            rows_read, rows_rejected, rows_loaded = stats["rows_read"], stats["rows_rejected"], stats["rows_clean"]
+        elif clean_path.exists() and map_path.exists():
+            logger.info(f"Using pre-staged cleaned files: {clean_path}, {map_path}")
+            golden_df = pd.read_csv(clean_path, low_memory=False)
+            rows_read = len(golden_df)
+            rows_rejected = 0
+            rows_loaded = rows_read
+        else:
+            raise FileNotFoundError(f"Neither {raw_path} nor {clean_path} exists.")
+
         log_pipeline_audit(
             conn=conn, run_id=run_id, task_name="clean_customers",
-            rows_read=stats["rows_read"], rows_rejected=stats["rows_rejected"],
-            rows_loaded=stats["rows_clean"], status="SUCCESS", started_at=t0
+            rows_read=rows_read, rows_rejected=rows_rejected,
+            rows_loaded=rows_loaded, status="SUCCESS", started_at=t0
         )
     except Exception as exc:
         log_pipeline_audit(conn=conn, run_id=run_id, task_name="clean_customers", rows_read=0, rows_rejected=0, rows_loaded=0, status="FAILED", started_at=t0, error_message=str(exc))
@@ -286,15 +358,29 @@ def task_clean_products(**context: Any) -> None:
     run_id = _get_run_id(context)
     conn = get_connection()
     try:
-        df = pd.read_csv(INPUT_DIR / "products.csv", low_memory=False)
-        clean_df, map_df, rej_df, stats = clean_products_fn(df, run_id=run_id)
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        clean_df.to_csv(OUTPUT_DIR / "clean_products.csv", index=False)
-        map_df.to_csv(OUTPUT_DIR / "product_id_mapping.csv", index=False)
+        raw_path = INPUT_DIR / "products.csv"
+        clean_path = OUTPUT_DIR / "clean_products.csv"
+        map_path = OUTPUT_DIR / "product_id_mapping.csv"
+        if raw_path.exists():
+            df = pd.read_csv(raw_path, low_memory=False)
+            clean_df, map_df, rej_df, stats = clean_products_fn(df, run_id=run_id)
+            OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+            clean_df.to_csv(clean_path, index=False)
+            map_df.to_csv(map_path, index=False)
+            rows_read, rows_rejected, rows_loaded = stats["rows_read"], stats["rows_rejected"], stats["rows_clean"]
+        elif clean_path.exists() and map_path.exists():
+            logger.info(f"Using pre-staged cleaned files: {clean_path}, {map_path}")
+            clean_df = pd.read_csv(clean_path, low_memory=False)
+            rows_read = len(clean_df)
+            rows_rejected = 0
+            rows_loaded = rows_read
+        else:
+            raise FileNotFoundError(f"Neither {raw_path} nor {clean_path} exists.")
+
         log_pipeline_audit(
             conn=conn, run_id=run_id, task_name="clean_products",
-            rows_read=stats["rows_read"], rows_rejected=stats["rows_rejected"],
-            rows_loaded=stats["rows_clean"], status="SUCCESS", started_at=t0
+            rows_read=rows_read, rows_rejected=rows_rejected,
+            rows_loaded=rows_loaded, status="SUCCESS", started_at=t0
         )
     except Exception as exc:
         log_pipeline_audit(conn=conn, run_id=run_id, task_name="clean_products", rows_read=0, rows_rejected=0, rows_loaded=0, status="FAILED", started_at=t0, error_message=str(exc))
@@ -308,22 +394,34 @@ def task_clean_payments_shipping(**context: Any) -> None:
     run_id = _get_run_id(context)
     conn = get_connection()
     try:
-        # 1. Clean Payments
-        df_pay = pd.read_csv(INPUT_DIR / "payments.csv", low_memory=False)
-        clean_pay, rej_pay, stats_pay = clean_payments_fn(df_pay, run_id=run_id)
-        clean_pay.to_csv(OUTPUT_DIR / "clean_payments.csv", index=False)
+        raw_pay = INPUT_DIR / "payments.csv"
+        raw_shp = INPUT_DIR / "shipping.csv"
+        clean_pay = OUTPUT_DIR / "clean_payments.csv"
+        clean_shp = OUTPUT_DIR / "clean_shipping.csv"
+        if raw_pay.exists() and raw_shp.exists():
+            df_pay = pd.read_csv(raw_pay, low_memory=False)
+            clean_p, rej_p, stats_pay = clean_payments_fn(df_pay, run_id=run_id)
+            clean_p.to_csv(clean_pay, index=False)
 
-        # 2. Clean Shipping
-        df_shp = pd.read_csv(INPUT_DIR / "shipping.csv", low_memory=False)
-        loc_df = pd.read_csv(OUTPUT_DIR / "clean_locations.csv", low_memory=False)
-        ord_raw_path = INPUT_DIR / "orders.csv"
-        ord_df = pd.read_csv(ord_raw_path, low_memory=False) if ord_raw_path.exists() else None
-        clean_shp, rej_shp, stats_shp = clean_shipping_fn(df_shp, orders_df=ord_df, locations_df=loc_df, run_id=run_id)
-        clean_shp.to_csv(OUTPUT_DIR / "clean_shipping.csv", index=False)
+            df_shp = pd.read_csv(raw_shp, low_memory=False)
+            loc_df = pd.read_csv(OUTPUT_DIR / "clean_locations.csv", low_memory=False)
+            ord_raw_path = INPUT_DIR / "orders.csv"
+            ord_df = pd.read_csv(ord_raw_path, low_memory=False) if ord_raw_path.exists() else None
+            clean_s, rej_s, stats_shp = clean_shipping_fn(df_shp, orders_df=ord_df, locations_df=loc_df, run_id=run_id)
+            clean_s.to_csv(clean_shp, index=False)
 
-        tot_read = stats_pay["rows_read"] + stats_shp["rows_read"]
-        tot_rej = stats_pay["rows_rejected"] + stats_shp["rows_rejected"]
-        tot_clean = stats_pay["rows_clean"] + stats_shp["rows_clean"]
+            tot_read = stats_pay["rows_read"] + stats_shp["rows_read"]
+            tot_rej = stats_pay["rows_rejected"] + stats_shp["rows_rejected"]
+            tot_clean = stats_pay["rows_clean"] + stats_shp["rows_clean"]
+        elif clean_pay.exists() and clean_shp.exists():
+            logger.info(f"Using pre-staged cleaned files: {clean_pay}, {clean_shp}")
+            df_p = pd.read_csv(clean_pay, low_memory=False)
+            df_s = pd.read_csv(clean_shp, low_memory=False)
+            tot_read = len(df_p) + len(df_s)
+            tot_rej = 0
+            tot_clean = tot_read
+        else:
+            raise FileNotFoundError("Neither raw files nor cleaned payments/shipping files exist.")
 
         log_pipeline_audit(
             conn=conn, run_id=run_id, task_name="clean_payments_shipping",
@@ -342,29 +440,41 @@ def task_clean_orders(**context: Any) -> None:
     run_id = _get_run_id(context)
     conn = get_connection()
     try:
-        df_ord = pd.read_csv(INPUT_DIR / "orders.csv", low_memory=False)
-        cust_map = pd.read_csv(OUTPUT_DIR / "customer_id_mapping.csv", low_memory=False)
-        loc_df = pd.read_csv(OUTPUT_DIR / "clean_locations.csv", low_memory=False)
-        df_pay = pd.read_csv(OUTPUT_DIR / "clean_payments.csv", low_memory=False)
-        df_shp = pd.read_csv(OUTPUT_DIR / "clean_shipping.csv", low_memory=False)
+        raw_ord = INPUT_DIR / "orders.csv"
+        clean_ord = OUTPUT_DIR / "clean_orders.csv"
+        if raw_ord.exists():
+            df_ord = pd.read_csv(raw_ord, low_memory=False)
+            cust_map = pd.read_csv(OUTPUT_DIR / "customer_id_mapping.csv", low_memory=False)
+            loc_df = pd.read_csv(OUTPUT_DIR / "clean_locations.csv", low_memory=False)
+            df_pay = pd.read_csv(OUTPUT_DIR / "clean_payments.csv", low_memory=False)
+            df_shp = pd.read_csv(OUTPUT_DIR / "clean_shipping.csv", low_memory=False)
 
-        pay_summary = aggregate_payments_by_order(df_pay)
+            pay_summary = aggregate_payments_by_order(df_pay)
 
-        clean_ord, rej_ord, stats = clean_orders_fn(
-            df_ord,
-            customer_mapping_df=cust_map,
-            locations_df=loc_df,
-            payments_summary_df=pay_summary,
-            shipping_df=df_shp,
-            payments_df=df_pay,
-            run_id=run_id,
-        )
-        clean_ord.to_csv(OUTPUT_DIR / "clean_orders.csv", index=False)
+            clean_o, rej_ord, stats = clean_orders_fn(
+                df_ord,
+                customer_mapping_df=cust_map,
+                locations_df=loc_df,
+                payments_summary_df=pay_summary,
+                shipping_df=df_shp,
+                payments_df=df_pay,
+                run_id=run_id,
+            )
+            clean_o.to_csv(clean_ord, index=False)
+            rows_read, rows_rejected, rows_loaded = stats["rows_read"], stats["rows_rejected"], stats["rows_clean"]
+        elif clean_ord.exists():
+            logger.info(f"Using pre-staged cleaned file: {clean_ord}")
+            df_o = pd.read_csv(clean_ord, low_memory=False)
+            rows_read = len(df_o)
+            rows_rejected = 0
+            rows_loaded = rows_read
+        else:
+            raise FileNotFoundError(f"Neither {raw_ord} nor {clean_ord} exists.")
 
         log_pipeline_audit(
             conn=conn, run_id=run_id, task_name="clean_orders",
-            rows_read=stats["rows_read"], rows_rejected=stats["rows_rejected"],
-            rows_loaded=stats["rows_clean"], status="SUCCESS", started_at=t0
+            rows_read=rows_read, rows_rejected=rows_rejected,
+            rows_loaded=rows_loaded, status="SUCCESS", started_at=t0
         )
     except Exception as exc:
         log_pipeline_audit(conn=conn, run_id=run_id, task_name="clean_orders", rows_read=0, rows_rejected=0, rows_loaded=0, status="FAILED", started_at=t0, error_message=str(exc))
@@ -378,24 +488,36 @@ def task_clean_order_items(**context: Any) -> None:
     run_id = _get_run_id(context)
     conn = get_connection()
     try:
-        df_oit = pd.read_csv(INPUT_DIR / "order_items.csv", low_memory=False)
-        clean_ord = pd.read_csv(OUTPUT_DIR / "clean_orders.csv", low_memory=False)
-        clean_prod = pd.read_csv(OUTPUT_DIR / "clean_products.csv", low_memory=False)
-        clean_sel = pd.read_csv(OUTPUT_DIR / "clean_sellers.csv", low_memory=False)
+        raw_oit = INPUT_DIR / "order_items.csv"
+        clean_oit = OUTPUT_DIR / "clean_order_items.csv"
+        if raw_oit.exists():
+            df_oit = pd.read_csv(raw_oit, low_memory=False)
+            clean_ord = pd.read_csv(OUTPUT_DIR / "clean_orders.csv", low_memory=False)
+            clean_prod = pd.read_csv(OUTPUT_DIR / "clean_products.csv", low_memory=False)
+            clean_sel = pd.read_csv(OUTPUT_DIR / "clean_sellers.csv", low_memory=False)
 
-        clean_oit, rej_oit, stats = clean_order_items_fn(
-            df_oit,
-            clean_orders_df=clean_ord,
-            clean_products_df=clean_prod,
-            clean_sellers_df=clean_sel,
-            run_id=run_id,
-        )
-        clean_oit.to_csv(OUTPUT_DIR / "clean_order_items.csv", index=False)
+            clean_i, rej_oit, stats = clean_order_items_fn(
+                df_oit,
+                clean_orders_df=clean_ord,
+                clean_products_df=clean_prod,
+                clean_sellers_df=clean_sel,
+                run_id=run_id,
+            )
+            clean_i.to_csv(clean_oit, index=False)
+            rows_read, rows_rejected, rows_loaded = stats["rows_read"], stats["rows_rejected"], stats["rows_clean"]
+        elif clean_oit.exists():
+            logger.info(f"Using pre-staged cleaned file: {clean_oit}")
+            df_i = pd.read_csv(clean_oit, low_memory=False)
+            rows_read = len(df_i)
+            rows_rejected = 0
+            rows_loaded = rows_read
+        else:
+            raise FileNotFoundError(f"Neither {raw_oit} nor {clean_oit} exists.")
 
         log_pipeline_audit(
             conn=conn, run_id=run_id, task_name="clean_order_items",
-            rows_read=stats["rows_read"], rows_rejected=stats["rows_rejected"],
-            rows_loaded=stats["rows_clean"], status="SUCCESS", started_at=t0
+            rows_read=rows_read, rows_rejected=rows_rejected,
+            rows_loaded=rows_loaded, status="SUCCESS", started_at=t0
         )
     except Exception as exc:
         log_pipeline_audit(conn=conn, run_id=run_id, task_name="clean_order_items", rows_read=0, rows_rejected=0, rows_loaded=0, status="FAILED", started_at=t0, error_message=str(exc))
@@ -409,22 +531,34 @@ def task_clean_returns(**context: Any) -> None:
     run_id = _get_run_id(context)
     conn = get_connection()
     try:
-        df_ret = pd.read_csv(INPUT_DIR / "returns.csv", low_memory=False)
-        clean_oit = pd.read_csv(OUTPUT_DIR / "clean_order_items.csv", low_memory=False)
-        clean_ord = pd.read_csv(OUTPUT_DIR / "clean_orders.csv", low_memory=False)
+        raw_ret = INPUT_DIR / "returns.csv"
+        clean_ret = OUTPUT_DIR / "clean_returns.csv"
+        if raw_ret.exists():
+            df_ret = pd.read_csv(raw_ret, low_memory=False)
+            clean_oit = pd.read_csv(OUTPUT_DIR / "clean_order_items.csv", low_memory=False)
+            clean_ord = pd.read_csv(OUTPUT_DIR / "clean_orders.csv", low_memory=False)
 
-        clean_ret, rej_ret, stats = clean_returns_fn(
-            df_ret,
-            clean_order_items_df=clean_oit,
-            clean_orders_df=clean_ord,
-            run_id=run_id,
-        )
-        clean_ret.to_csv(OUTPUT_DIR / "clean_returns.csv", index=False)
+            clean_r, rej_ret, stats = clean_returns_fn(
+                df_ret,
+                clean_order_items_df=clean_oit,
+                clean_orders_df=clean_ord,
+                run_id=run_id,
+            )
+            clean_r.to_csv(clean_ret, index=False)
+            rows_read, rows_rejected, rows_loaded = stats["rows_read"], stats["rows_rejected"], stats["rows_clean"]
+        elif clean_ret.exists():
+            logger.info(f"Using pre-staged cleaned file: {clean_ret}")
+            df_r = pd.read_csv(clean_ret, low_memory=False)
+            rows_read = len(df_r)
+            rows_rejected = 0
+            rows_loaded = rows_read
+        else:
+            raise FileNotFoundError(f"Neither {raw_ret} nor {clean_ret} exists.")
 
         log_pipeline_audit(
             conn=conn, run_id=run_id, task_name="clean_returns",
-            rows_read=stats["rows_read"], rows_rejected=stats["rows_rejected"],
-            rows_loaded=stats["rows_clean"], status="SUCCESS", started_at=t0
+            rows_read=rows_read, rows_rejected=rows_rejected,
+            rows_loaded=rows_loaded, status="SUCCESS", started_at=t0
         )
     except Exception as exc:
         log_pipeline_audit(conn=conn, run_id=run_id, task_name="clean_returns", rows_read=0, rows_rejected=0, rows_loaded=0, status="FAILED", started_at=t0, error_message=str(exc))

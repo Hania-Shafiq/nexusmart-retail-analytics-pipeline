@@ -126,7 +126,10 @@ def ensure_auxiliary_staging_tables(conn: PgConnection) -> None:
     conn.commit()
 
 
-def load_staging(run_id: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
+def load_staging(
+    run_id: Optional[str] = None,
+    conn: Optional[PgConnection] = None,
+) -> Dict[str, Dict[str, Any]]:
     """
     Reads the existing cleaned files from OUTPUT_DIR and loads every staging table,
     both mapping tables (customer, product), and the reject frames.
@@ -135,6 +138,7 @@ def load_staging(run_id: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
 
     Args:
         run_id: Optional execution run identifier.
+        conn: Optional active database connection. Managed if None.
 
     Returns:
         Dict[str, Dict[str, Any]]: Summary of rows read, rejected, and loaded per table.
@@ -143,7 +147,10 @@ def load_staging(run_id: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
         run_id = generate_run_id()
 
     logger.info(f"--- STARTING STAGING LOAD (Run ID: {run_id}) ---")
-    conn = get_connection()
+    close_conn = False
+    if conn is None:
+        conn = get_connection()
+        close_conn = True
     ensure_auxiliary_staging_tables(conn)
 
     results: Dict[str, Dict[str, Any]] = {}
@@ -440,13 +447,17 @@ def load_staging(run_id: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
             results["rejected_rows"] = {"read": total_rej_read, "rejected": 0, "loaded": total_rej_loaded}
 
     finally:
-        conn.close()
+        if close_conn:
+            conn.close()
 
     logger.info(f"--- STAGING LOAD COMPLETED SUCCESSFULLY (Run ID: {run_id}) ---")
     return results
 
 
-def load_dimensions(run_id: Optional[str] = None) -> Dict[str, Any]:
+def load_dimensions(
+    run_id: Optional[str] = None,
+    conn: Optional[PgConnection] = None,
+) -> Dict[str, Any]:
     """
     Executes sql/06_load_dimensions.sql to populate all 5 dimensions idempotently.
 
@@ -454,6 +465,7 @@ def load_dimensions(run_id: Optional[str] = None) -> Dict[str, Any]:
 
     Args:
         run_id: Optional execution run identifier.
+        conn: Optional active database connection. Managed if None.
 
     Returns:
         Dict[str, Any]: Summary of dimension row counts and min/max surrogate keys.
@@ -462,7 +474,10 @@ def load_dimensions(run_id: Optional[str] = None) -> Dict[str, Any]:
         run_id = generate_run_id()
 
     logger.info(f"--- STARTING DIMENSION LOAD (Run ID: {run_id}) ---")
-    conn = get_connection()
+    close_conn = False
+    if conn is None:
+        conn = get_connection()
+        close_conn = True
     t0 = datetime.now(timezone.utc)
 
     try:
@@ -493,10 +508,14 @@ def load_dimensions(run_id: Optional[str] = None) -> Dict[str, Any]:
         logger.info(f"--- DIMENSION LOAD COMPLETED SUCCESSFULLY (Run ID: {run_id}) ---")
         return dim_summary
     finally:
-        conn.close()
+        if close_conn:
+            conn.close()
 
 
-def load_fact_sales(run_id: Optional[str] = None) -> Dict[str, Any]:
+def load_fact_sales(
+    run_id: Optional[str] = None,
+    conn: Optional[PgConnection] = None,
+) -> Dict[str, Any]:
     """
     Loads the central FactSales table in dw.fact_sales from staging tables.
 
@@ -506,6 +525,7 @@ def load_fact_sales(run_id: Optional[str] = None) -> Dict[str, Any]:
 
     Args:
         run_id: Optional execution run identifier.
+        conn: Optional active database connection. Managed if None.
 
     Returns:
         Dict[str, Any]: Reconciliation block containing row counts, financial KPIs,
@@ -515,7 +535,10 @@ def load_fact_sales(run_id: Optional[str] = None) -> Dict[str, Any]:
         run_id = generate_run_id()
 
     logger.info(f"--- STARTING FACT SALES LOAD (Run ID: {run_id}) ---")
-    conn = get_connection()
+    close_conn = False
+    if conn is None:
+        conn = get_connection()
+        close_conn = True
     t0 = datetime.now(timezone.utc)
 
     try:
@@ -589,7 +612,8 @@ def load_fact_sales(run_id: Optional[str] = None) -> Dict[str, Any]:
         logger.info(f"--- FACT SALES LOAD COMPLETED SUCCESSFULLY (Run ID: {run_id}) ---")
         return recon
     finally:
-        conn.close()
+        if close_conn:
+            conn.close()
 
 
 def build_marts(

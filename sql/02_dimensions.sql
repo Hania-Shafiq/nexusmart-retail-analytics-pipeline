@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS dw.dim_date (
     month_name        VARCHAR(16) NOT NULL,                -- Month name (e.g. 'March')
     year_month        VARCHAR(7) NOT NULL,                 -- Display format (e.g. '2024-03')
     week              INTEGER NOT NULL,                    -- ISO week number (1-53)
+    day               INTEGER NOT NULL DEFAULT 1,          -- Day of month (1-31)
     day_of_month      INTEGER NOT NULL,                    -- Day of the month (1-31)
     day_name          VARCHAR(16) NOT NULL,                -- Day name (e.g. 'Friday')
     is_weekend        BOOLEAN NOT NULL,                    -- TRUE for Saturday and Sunday
@@ -132,11 +133,11 @@ COMMENT ON COLUMN dw.dim_location.location_key IS 'Surrogate primary key; -1 rep
 -- DimDate Unknown Member (-1)
 INSERT INTO dw.dim_date (
     date_key, full_date, year, quarter, month, month_name, year_month,
-    week, day_of_month, day_name, is_weekend, is_holiday, holiday_name,
+    week, day, day_of_month, day_name, is_weekend, is_holiday, holiday_name,
     is_ramadan, is_pre_eid_week, shopping_event
 ) VALUES (
     -1, '1900-01-01'::DATE, 1900, 1, 1, 'Unknown', '1900-01',
-    1, 1, 'Unknown', FALSE, FALSE, NULL,
+    1, 1, 1, 'Unknown', FALSE, FALSE, NULL,
     FALSE, FALSE, 'None'
 )
 ON CONFLICT (date_key) DO NOTHING;
