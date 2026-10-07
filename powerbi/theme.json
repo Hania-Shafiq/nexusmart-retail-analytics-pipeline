@@ -1,0 +1,72 @@
+{
+  "name": "NexusMart Executive Theme",
+  "dataColors": [
+    "#1E3A8A",
+    "#10B981",
+    "#F59E0B",
+    "#EF4444",
+    "#6366F1",
+    "#06B6D4",
+    "#8B5CF6",
+    "#EC4899",
+    "#14B8A6",
+    "#F97316"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#1E3A8A",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "outspace": [{ "color": { "solid": { "color": "#F1F5F9" } } }],
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8F0" } }, "radius": 8 }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F8FAFC" } }, "transparency": 0 }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "fontSize": 20, "fontFamily": "Segoe UI Semibold", "color": { "solid": { "color": "#0F172A" } } }],
+        "categoryLabels": [{ "fontSize": 10, "fontFamily": "Segoe UI", "color": { "solid": { "color": "#64748B" } } }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#FFFFFF" } }, "backColor": { "solid": { "color": "#1E3A8A" } }, "fontSize": 11, "fontFamily": "Segoe UI Semibold" }],
+        "values": [{ "fontColorPrimary": { "solid": { "color": "#1E293B" } }, "fontSize": 10, "fontFamily": "Segoe UI" }]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#FFFFFF" } }, "backColor": { "solid": { "color": "#1E3A8A" } }, "fontSize": 11, "fontFamily": "Segoe UI Semibold" }],
+        "rowHeaders": [{ "fontColor": { "solid": { "color": "#0F172A" } }, "fontSize": 10, "fontFamily": "Segoe UI Semibold" }]
+      }
+    }
+  },
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFamily": "Segoe UI Semibold",
+      "color": "#0F172A"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFamily": "Segoe UI Semibold",
+      "color": "#1E293B"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFamily": "Segoe UI Semibold",
+      "color": "#475569"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFamily": "Segoe UI",
+      "color": "#64748B"
+    }
+  }
+}
