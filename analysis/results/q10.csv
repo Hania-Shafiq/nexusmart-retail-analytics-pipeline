@@ -1,0 +1,86 @@
+section,entity_type,entity_id,entity_name,category_or_tier,delivered_lines,returned_lines,return_rate_pct,nmv,share_of_all_returns_pct
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01382,Orion Cotton Kurta R920,Fashion,246,52,21.14,382257.70,0.36
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02877,Zeta Hoodie E731,Fashion,132,26,19.70,678323.00,0.18
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02304,NexusChoice Polo Shirt T257,Fashion,199,38,19.10,1260243.40,0.26
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02665,Orion Abaya K617,Fashion,133,24,18.05,565253.15,0.16
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01930,NexusChoice Polo Shirt B239,Fashion,96,17,17.71,581795.75,0.12
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02768,Zeta Lawn Suit 3pc R842,Fashion,130,23,17.69,454672.50,0.16
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02931,Zeta Lawn Suit 3pc F513,Fashion,210,37,17.62,905882.15,0.25
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02515,Orion Abaya Y106,Fashion,390,66,16.92,2830242.20,0.45
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01391,Generic Denim Jeans A188,Fashion,311,52,16.72,683258.35,0.36
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02871,Zeta Slides F586,Footwear,42,7,16.67,367673.90,0.05
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01747,Zeta Denim Jeans R975,Fashion,102,17,16.67,517945.35,0.12
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01410,FashPro Lawn Suit 3pc A190,Fashion,384,64,16.67,1994509.10,0.44
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02204,NexusChoice Cotton Kurta A671,Fashion,181,30,16.57,1052141.80,0.21
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00622,FashPro Cotton Kurta K606,Fashion,95,15,15.79,446291.20,0.10
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01554,NexusChoice Lawn Suit 3pc F908,Fashion,115,18,15.65,656834.60,0.12
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01669,Orion Abaya M382,Fashion,90,14,15.56,597049.20,0.10
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02732,Zeta Abaya N607,Fashion,324,50,15.43,1976294.90,0.34
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01291,Zeta Denim Jeans J794,Fashion,188,29,15.43,527689.35,0.20
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02465,Orion Cotton Kurta J932,Fashion,137,21,15.33,1081073.55,0.14
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00866,Zeta Denim Jeans A127,Fashion,250,38,15.20,496006.25,0.26
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01626,FashPro Lawn Suit 3pc G411,Fashion,74,11,14.86,458743.80,0.08
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00838,Generic Abaya A539,Fashion,266,39,14.66,772440.95,0.27
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02695,FashPro Abaya G370,Fashion,405,59,14.57,2614737.20,0.40
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02580,Zeta Cotton Kurta L938,Fashion,90,13,14.44,579413.95,0.09
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01676,FashPro Hoodie L219,Fashion,327,47,14.37,1916234.55,0.32
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00712,Zeta Abaya L431,Fashion,321,46,14.33,2161183.20,0.32
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01234,FashPro Lawn Suit 3pc N194,Fashion,211,30,14.22,523849.10,0.21
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01580,Orion Polo Shirt P447,Fashion,151,21,13.91,1026747.55,0.14
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01569,Zeta Lawn Suit 3pc T43,Fashion,223,31,13.90,541417.30,0.21
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00613,Orion Polo Shirt U417,Fashion,326,45,13.80,1099458.00,0.31
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01482,Orion Formal Shoes F89,Footwear,301,41,13.62,1143313.95,0.28
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00468,FashPro Cotton Kurta Y326,Fashion,111,15,13.51,788211.20,0.10
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02353,NexusChoice Polo Shirt S553,Fashion,335,45,13.43,1180997.60,0.31
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02717,ElecPro Smart LED TV S313,Electronics,45,6,13.33,379254.70,0.04
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02360,Generic Abaya V275,Fashion,226,30,13.27,676342.30,0.21
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00990,Orion Lawn Suit 3pc V812,Fashion,106,14,13.21,2042094.60,0.10
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02512,Zeta Denim Jeans N564,Fashion,698,92,13.18,900994.35,0.63
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01900,Generic Formal Shoes U364,Footwear,69,9,13.04,658445.95,0.06
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02440,Zeta Running Shoes M256,Footwear,100,13,13.00,1014859.90,0.09
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00493,Orion Cotton Kurta P133,Fashion,101,13,12.87,482173.40,0.09
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01739,Orion Abaya A820,Fashion,156,20,12.82,635706.60,0.14
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01191,FootPro Sneakers F595,Footwear,189,24,12.70,1976904.20,0.16
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00312,Generic Denim Jeans R608,Fashion,95,12,12.63,521377.50,0.08
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01749,Zeta Lawn Suit 3pc C818,Fashion,129,16,12.40,817329.30,0.11
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00003,Zeta Polo Shirt T44,Fashion,147,18,12.24,443602.95,0.12
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02513,fashpro cotton kurta n587,Fashion,188,23,12.23,751385.50,0.16
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02365,Orion Cotton Kurta D399,Fashion,172,21,12.21,372914.40,0.14
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00117,Generic Cotton Kurta H863,Fashion,214,26,12.15,3589133.90,0.18
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01078,FootPro Running Shoes G782,Footwear,66,8,12.12,392751.50,0.05
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01323,Generic Polo Shirt I342,Fashion,66,8,12.12,550776.40,0.05
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01139,FootPro Formal Shoes Z110,Footwear,58,7,12.07,417398.80,0.05
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00696,Orion Abaya J789,Fashion,220,26,11.82,1618506.05,0.18
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01239,Generic Lawn Suit 3pc N390,Fashion,120,14,11.67,375312.00,0.10
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00171,FashPro Polo Shirt L396,Fashion,86,10,11.63,421967.10,0.07
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00464,Orion Polo Shirt M503,Fashion,225,26,11.56,833748.30,0.18
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02115,Generic Lawn Suit 3pc K506,Fashion,156,18,11.54,1119044.60,0.12
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01786,NexusChoice Wireless Earbuds N948,Electronics,61,7,11.48,1145194.00,0.05
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01528,Orion Denim Jeans V248,Fashion,218,25,11.47,654616.40,0.17
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00633,Orion Denim Jeans L140,Fashion,253,29,11.46,2049314.60,0.20
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00091,orion sneakers j884,Footwear,106,12,11.32,768780.00,0.08
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01205,FashPro Lawn Suit 3pc N474,Fashion,80,9,11.25,422148.80,0.06
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02492,NexusChoice Lawn Suit 3pc F238,Fashion,107,12,11.21,502687.25,0.08
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02912,NexusChoice Cotton Kurta D130,Fashion,161,18,11.18,1430070.10,0.12
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00235,Generic Cotton Kurta V881,Fashion,170,19,11.18,657963.70,0.13
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02950,Orion Slides D108,Footwear,99,11,11.11,1116056.15,0.08
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02251,Generic Running Shoes H436,Footwear,91,10,10.99,737587.10,0.07
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02327,NexusChoice Polo Shirt Q297,Fashion,64,7,10.94,412601.30,0.05
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00971,FashPro Polo Shirt M684,Fashion,195,21,10.77,795032.25,0.14
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00275,Generic Denim Jeans K398,Fashion,56,6,10.71,428701.40,0.04
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02453,NexusChoice Hoodie C761,Fashion,159,17,10.69,602577.45,0.12
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00744,Zeta Abaya I301,Fashion,159,17,10.69,386840.70,0.12
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00617,Generic Abaya S638,Fashion,319,34,10.66,1636585.20,0.23
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P02517,NexusChoice Polo Shirt E494,Fashion,427,45,10.54,1586034.80,0.31
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00487,NexusChoice Polo Shirt P203,Fashion,133,14,10.53,365955.50,0.10
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01641,NexusChoice Lawn Suit 3pc N267,Fashion,134,14,10.45,624411.25,0.10
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00108,FashPro Denim Jeans V633,Fashion,549,57,10.38,3017067.90,0.39
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P01383,NexusChoice Hoodie A381,Fashion,87,9,10.34,365632.40,0.06
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00533,NexusChoice Hoodie J110,Fashion,58,6,10.34,381700.70,0.04
+1. Top-Quartile NMV Products (>2x Mkt Return Rate),Product,P00619,Generic Hoodie R155,Fashion,600,62,10.33,961646.40,0.42
+2. Outlier Sellers (Return Rate > 12%),Seller,S0308,Lahore Imports 66,Gold,2935,465,15.84,14607985.20,3.19
+2. Outlier Sellers (Return Rate > 12%),Seller,S0109,Pak Hub 77,Silver,1105,168,15.20,6518356.85,1.15
+2. Outlier Sellers (Return Rate > 12%),Seller,S0175,Crown Enterprises 11,Silver,935,142,15.19,3080248.20,0.97
+2. Outlier Sellers (Return Rate > 12%),Seller,S0376,Habib Store 43,Silver,2399,352,14.67,13637471.30,2.41
+2. Outlier Sellers (Return Rate > 12%),Seller,S0203,Rehman Traders 67,Gold,3996,576,14.41,14674112.58,3.95
+2. Outlier Sellers (Return Rate > 12%),Seller,S0331,Prime Brothers 98,Silver,720,89,12.36,3512177.50,0.61

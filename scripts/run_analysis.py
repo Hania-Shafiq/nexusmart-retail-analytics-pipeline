@@ -1,6 +1,6 @@
 """
 Module: scripts/run_analysis.py
-Purpose: Executes business analytics queries (q01 to q09), exports results to CSV
+Purpose: Executes business analytics queries (q01 to q15), exports results to CSV
          in analysis/results/, and prints formatted tables to stdout.
 Author: NexusMart Data Engineering Team
 Compliance: AGENT_RULES.md (Rule 2: Docstrings/Comments, Rule 3: Config, Rule 8: No Invented Numbers).
@@ -73,25 +73,55 @@ QUERIES: List[Tuple[str, str, str]] = [
         "q09.csv",
         "Q9: Logistics Transit SLAs & Delivery Delay Impact on Customer Returns",
     ),
+    (
+        "q10_top_nmv_high_return_products.sql",
+        "q10.csv",
+        "Q10: High-Return Products in Top NMV Quartile & Outlier Sellers (>12% Return Rate)",
+    ),
+    (
+        "q11_event_impact_cancellations.sql",
+        "q11.csv",
+        "Q11: Calendar Event Velocity & 14-Day Post-Campaign Cancellation Rates",
+    ),
+    (
+        "q12_discount_band_economics.sql",
+        "q12.csv",
+        "Q12: Discount Band Elasticity, Unit Economics & Gross Margin Destruction",
+    ),
+    (
+        "q13_destination_tier_logistics.sql",
+        "q13.csv",
+        "Q13: Destination Population Tier Logistics Velocity, On-Time & Friction Rates",
+    ),
+    (
+        "q14_payment_method_analysis.sql",
+        "q14.csv",
+        "Q14: Payment Method Cancellation & COD Deduplication Plausibility Verification",
+    ),
+    (
+        "q15_monthly_unit_economics.sql",
+        "q15.csv",
+        "Q15: Monthly Unit Economics Progression, Margin Compression & Strategic Recommendations",
+    ),
 ]
 
 
 def run_all_analyses() -> Dict[str, pd.DataFrame]:
     """
-    Executes all 9 SQL analysis scripts, exports CSV files to analysis/results/,
+    Executes all 15 SQL analysis scripts, exports CSV files to analysis/results/,
     and displays formatted output tables in the terminal.
 
     Returns:
-        Dict[str, pd.DataFrame]: Dictionary mapping question ID ('q01'..'q09')
+        Dict[str, pd.DataFrame]: Dictionary mapping question ID ('q01'..'q15')
                                  to its resulting DataFrame.
     """
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     conn = get_connection()
     results_map: Dict[str, pd.DataFrame] = {}
 
-    print("\n" + "=" * 110)
-    print("NEXUSMART WAREHOUSE BUSINESS ANALYTICS RUNNER (Q1 TO Q9)")
-    print("=" * 110)
+    print("\n" + "=" * 115)
+    print("NEXUSMART WAREHOUSE BUSINESS ANALYTICS RUNNER (Q1 TO Q15)")
+    print("=" * 115)
 
     try:
         for sql_filename, csv_filename, title in QUERIES:
@@ -123,13 +153,13 @@ def run_all_analyses() -> Dict[str, pd.DataFrame]:
             results_map[q_id] = df
 
             print(f"    Completed in {elapsed:.2f}s | Exported {len(df)} rows to: {csv_path.relative_to(PROJECT_ROOT)}")
-            print("-" * 110)
+            print("-" * 115)
             print(df.to_string(index=False))
-            print("-" * 110)
+            print("-" * 115)
 
-        print("\n" + "=" * 110)
-        print(f"ALL 9 ANALYSES EXECUTED SUCCESSFULLY. Results saved in: {RESULTS_DIR.relative_to(PROJECT_ROOT)}")
-        print("=" * 110 + "\n")
+        print("\n" + "=" * 115)
+        print(f"ALL 15 ANALYSES EXECUTED SUCCESSFULLY. Results saved in: {RESULTS_DIR.relative_to(PROJECT_ROOT)}")
+        print("=" * 115 + "\n")
         return results_map
 
     finally:

@@ -1,0 +1,11 @@
+section,payment_method,total_orders,cancelled_orders,cancellation_pct,delivered_lines,returned_lines,return_pct
+1. FactSales Payment Method Breakdown,COD,83678,11586,13.85,140580.0,7233.0,5.15
+1. FactSales Payment Method Breakdown,Card,25610,991,3.87,48243.0,2565.0,5.32
+1. FactSales Payment Method Breakdown,JazzCash,20564,849,4.13,38557.0,1932.0,5.01
+1. FactSales Payment Method Breakdown,EasyPaisa,19195,748,3.90,35857.0,1859.0,5.18
+1. FactSales Payment Method Breakdown,Bank Transfer,10853,428,3.94,20218.0,1006.0,4.98
+2. Staging Deduplication Robustness Test,COD,82904,11525,13.90,,,
+2. Staging Deduplication Robustness Test,Card,27603,1210,4.38,,,
+2. Staging Deduplication Robustness Test,JazzCash,20564,849,4.13,,,
+2. Staging Deduplication Robustness Test,EasyPaisa,19195,748,3.90,,,
+2. Staging Deduplication Robustness Test,Bank Transfer,10853,428,3.94,,,

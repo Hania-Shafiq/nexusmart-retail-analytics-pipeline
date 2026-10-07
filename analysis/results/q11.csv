@@ -1,0 +1,8 @@
+section,cohort_name,calendar_days,nmv_per_day,total_nmv,total_orders,cancellation_rate_pct,return_rate_pct
+1. Calendar Event Comparison,11.11 Mega Sale,1,6484422.25,6484422.25,784,8.55,5.15
+1. Calendar Event Comparison,Pre-Eid Week,28,4032115.77,112899241.58,15239,8.16,5.10
+1. Calendar Event Comparison,Blessed Friday (Black Friday),2,3533879.88,7067759.75,889,9.34,5.51
+1. Calendar Event Comparison,Ramadan,46,2450100.56,112704625.57,15225,8.68,5.35
+1. Calendar Event Comparison,Normal Days,470,2033568.26,955777079.95,127521,9.31,5.13
+2. 14 Days Post-Event Window vs Other Days,Other Days Benchmark,437,2220133.90,970198512.77,128641,8.53,5.20
+2. 14 Days Post-Event Window vs Other Days,14 Days Post-Eid / Major Sale Window,110,2043041.97,224734616.33,31017,11.65,4.94

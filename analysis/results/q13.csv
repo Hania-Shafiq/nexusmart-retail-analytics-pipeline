@@ -1,0 +1,4 @@
+tier,total_lines,total_orders,avg_shipping_days,on_time_pct,cancellation_pct,return_pct
+Metro,168097,85446,2.70,77.40,7.44,4.83
+Tier-2,48201,24412,3.60,72.99,9.36,5.27
+Tier-3,98021,49736,5.00,73.59,11.95,5.67
