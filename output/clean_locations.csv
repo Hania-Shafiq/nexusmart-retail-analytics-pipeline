@@ -1,0 +1,651 @@
+city_id,city,province,region,population_tier,latitude,longitude
+1,Purpurpur,Sindh,South,Tier-3,26.1297,68.2655
+2,Saraitandokot,Punjab,Central,Tier-3,31.3893,73.2073
+3,Walasaraibasti,Punjab,Central,Tier-3,31.808,71.8958
+4,Shahchakabad,Balochistan,South,Tier-3,28.282,66.0572
+5,Rahkila,Balochistan,South,Tier-3,26.6041,66.4652
+6,Alidera,Punjab,Central,Tier-3,32.2888,72.9269
+7,Kalanmian,Punjab,Central,Tier-3,31.0261,70.8921
+8,Saraijand,Khyber Pakhtunkhwa,North,Tier-3,32.4611,72.6381
+9,Bastipur,Sindh,South,Tier-3,24.5463,67.711
+10,Bastijand,Punjab,Central,Tier-3,33.4086,72.9438
+11,Khurdshahchak,Punjab,Central,Tier-3,29.5788,71.6881
+12,Thalshah,Punjab,Central,Tier-3,32.2368,71.61
+13,Gulgarhnagar,Punjab,Central,Tier-3,,72.521
+14,Bastikhurdmari,Khyber Pakhtunkhwa,North,Tier-3,31.865,73.6102
+15,Gulderakhan,Punjab,Central,Tier-3,32.5657,71.0176
+16,Tandokalan,Sindh,South,Tier-3,26.1398,67.3723
+17,Bhalmariali,Punjab,Central,Tier-3,31.1634,74.1129
+18,Dhoknau,Punjab,Central,Tier-3,31.3478,72.0572
+19,Garhmor,Khyber Pakhtunkhwa,North,Tier-3,33.2409,70.4242
+20,Abadgulnagar,Sindh,South,Tier-3,28.0088,68.0294
+21,Rahbasti,Sindh,South,Tier-3,27.5217,69.5007
+22,Abadrah,Punjab,Central,Tier-3,31.9056,70.5515
+23,Rahmianmian,Punjab,Central,Tier-3,31.5836,72.1675
+24,Khurdpind,Balochistan,South,Tier-3,29.8509,65.1631
+25,Miankalangul,Punjab,Central,Tier-3,30.283,74.8421
+26,Mianjandtando,Punjab,Central,Tier-3,30.9419,74.8084
+27,Khurdbhal,Sindh,South,Tier-3,25.3372,69.4071
+28,Kilawalanagar,Gilgit-Baltistan,North,Tier-3,37.8128,73.0901
+29,Pindwalajand,Punjab,Central,Tier-3,31.2665,73.0318
+30,Sahiwal,Punjab,Central,Tier-3,30.66,73.11
+31,Bahawalpur,Punjab,Central,Tier-2,29.4,71.68
+32,Rahlalkhurd,Balochistan,South,Tier-3,27.4875,64.1363
+33,Janddera,Punjab,Central,Tier-3,31.1239,71.7598
+34,Purali,Punjab,Central,Tier-3,31.7873,74.4185
+35,Purmarikalan,Sindh,South,Tier-3,24.9374,
+36,Mormiangola,Punjab,Central,Tier-3,31.0555,71.0075
+37,Purderapur,Gilgit-Baltistan,North,Tier-3,,
+38,Khanpind,Sindh,South,Tier-3,24.7886,67.0184
+39,Saraikhanrah,Khyber Pakhtunkhwa,North,Tier-3,32.9054,71.7117
+40,Alimorbhal,Punjab,Central,Tier-3,30.1907,75.0431
+41,Tandobhallal,Sindh,South,Tier-3,24.8734,68.71
+42,Bastinaukalan,Balochistan,South,Tier-3,28.8891,66.302
+43,Gulbastiwala,Balochistan,South,Tier-3,27.8004,66.844
+44,Morpind,Sindh,South,Tier-3,24.7149,68.8338
+45,Tandomorlal,Khyber Pakhtunkhwa,North,Tier-3,32.407,71.0797
+46,Mianpur,Punjab,Central,Tier-3,31.8705,73.6351
+47,Khurdlalgul,Punjab,Central,Tier-3,32.7239,72.4817
+48,Alibhal,Punjab,Central,Tier-3,31.8808,73.3222
+49,Marigulkila,Punjab,Central,Tier-3,31.2954,73.2441
+50,Thalmiangola,Azad Kashmir,North,Tier-3,32.069,72.6151
+51,Jandrahbasti,Unknown,Central,Tier-3,31.1875,75.3599
+52,Khankilarah,Azad Kashmir,North,Tier-3,32.2124,74.5711
+53,Walamari,Punjab,Central,Tier-3,30.3503,73.1248
+54,Bastijandkhurd,Punjab,Central,Tier-3,31.575,73.4336
+55,Gulbastilal,Punjab,Central,Tier-3,33.2258,71.968
+56,Kohat,Khyber Pakhtunkhwa,North,Tier-3,33.59,71.44
+57,Tandolal,Punjab,Central,Tier-3,32.1144,71.2946
+58,Thalnaugola,Punjab,Central,Tier-3,33.876,72.6928
+59,Thaltando,Punjab,Central,Tier-3,30.6836,72.7026
+60,Golakottando,Azad Kashmir,North,Tier-3,34.8815,73.4519
+61,Purtandodhok,Sindh,South,Tier-3,26.0976,68.8649
+62,Bhalderakhurd,Khyber Pakhtunkhwa,North,Tier-3,31.5571,72.8951
+63,Kalanbhalabad,Punjab,Central,Tier-3,32.626,74.161
+64,Nagardhoksarai,Sindh,South,Tier-3,25.4361,68.5068
+65,Pindkotnagar,Punjab,Central,Tier-3,31.3693,73.0792
+66,Thalwala,Sindh,South,Tier-3,24.9017,68.2866
+67,Thalbhalgul,Punjab,Central,Tier-3,29.8357,72.9442
+68,Tandonau,Khyber Pakhtunkhwa,North,Tier-3,34.7326,71.247
+69,Derawalagola,Balochistan,South,Tier-3,28.4449,66.3499
+70,Pinddhok,Punjab,Central,Tier-3,30.6196,71.2835
+71,Shahtando,Punjab,Central,Tier-3,29.9362,74.1923
+72,Aligulbasti,Sindh,South,Tier-3,25.1512,67.5986
+73,Kilamor,Sindh,South,Tier-3,26.3903,67.5
+74,Bastiabad,Sindh,South,Tier-3,26.3563,69.9215
+75,Kalanthalwala,Punjab,Central,Tier-3,32.633,72.585
+76,Nagarjand,Balochistan,South,Tier-3,28.7038,65.877
+77,Garhrah,Sindh,South,Tier-3,27.7624,
+78,Maribhalmari,Punjab,Central,Tier-3,31.0515,73.7659
+79,Khanrahgarh,Punjab,Central,Tier-3,28.7588,71.8914
+80,Golaabad,Punjab,Central,Tier-3,31.3398,73.6646
+81,Garhnagar,Unknown,North,Tier-3,34.3235,70.1364
+82,Morgola,Unknown,North,Tier-3,31.7528,71.8385
+83,Chakbhalpur,Sindh,South,Tier-3,27.0778,68.5645
+84,Golashahsarai,Khyber Pakhtunkhwa,North,Tier-3,32.4838,71.4223
+85,Garhthalkalan,Sindh,South,Tier-3,25.2959,69.43
+86,Peshawar,Khyber Pakhtunkhwa,North,Metro,34.01,71.58
+87,Jandrahrah,Sindh,South,Tier-3,26.7316,67.9137
+88,Naukhan,Unknown,Central,Tier-3,29.6107,70.8638
+89,Alimian,Sindh,South,Tier-3,27.3039,68.7901
+90,Khangulgul,Punjab,Central,Tier-3,32.1002,71.874
+91,Khanrahali,Punjab,Central,Tier-3,30.4857,71.1927
+92,Dhokalimari,Punjab,Central,Tier-3,29.4532,71.9529
+93,Kotwala,Sindh,South,Tier-3,26.4715,71.052
+94,Lalabad,Azad Kashmir,North,Tier-3,34.2313,70.9208
+95,Gulmari,Punjab,Central,Tier-3,29.0844,73.3564
+96,Bastinaujand,Khyber Pakhtunkhwa,North,Tier-3,34.1379,71.4565
+97,Chaknau,Khyber Pakhtunkhwa,North,Tier-3,32.7626,71.8865
+98,Saraitandosarai,Punjab,Central,Tier-3,30.4464,71.909
+99,Kalannau,Sindh,South,Tier-3,27.5178,67.024
+100,Lalsaraimari,Azad Kashmir,North,Tier-3,35.2058,74.7108
+101,Khanshah,Punjab,Central,Tier-3,31.8045,
+102,Bastipurbasti,Punjab,Central,Tier-3,30.0191,70.5577
+103,Gwadar,Balochistan,South,Tier-3,25.12,62.33
+104,Kotkot,Punjab,Central,Tier-3,,73.0728
+105,Kotchak,Balochistan,South,Tier-3,27.6452,65.9251
+106,Pindkalanpind,Punjab,Central,Tier-3,31.6327,74.083
+107,Chakpur,Punjab,Central,Tier-3,30.6633,
+108,Alichakali,Khyber Pakhtunkhwa,North,Tier-3,34.4554,70.5584
+109,Jacobabad,Sindh,South,Tier-3,28.28,68.44
+110,Garhthalwala,Sindh,South,Tier-3,,68.8283
+111,Golarah,Punjab,Central,Tier-3,28.8036,71.9299
+112,Garhnaukalan,Punjab,Central,Tier-3,30.9535,75.4157
+113,Purpind,Punjab,Central,Tier-3,31.356,73.2535
+114,Sarailalbasti,Punjab,Central,Tier-3,30.7748,70.7749
+115,Deragola,Sindh,South,Tier-3,25.4133,68.7459
+116,Abbottabad,Khyber Pakhtunkhwa,North,Tier-2,34.15,73.21
+117,Naumari,Unknown,Central,Tier-3,31.0974,73.0931
+118,Shahgarhdera,Punjab,Central,Tier-3,30.8284,73.8677
+119,Naugola,Punjab,Central,Tier-3,30.9304,72.7155
+120,Chakgul,Punjab,Central,Tier-3,,74.0336
+121,Morkalan,Unknown,South,Tier-3,25.7894,70.4803
+122,Khurdkhurd,Khyber Pakhtunkhwa,North,Tier-3,32.6544,73.5062
+123,Dhoktando,Sindh,South,Tier-3,25.3402,69.9373
+124,Kalandera,Punjab,Central,Tier-3,31.8014,74.4381
+125,Kalanpindgarh,Punjab,Central,Tier-3,30.1433,75.971
+126,Pindrah,Sindh,South,Tier-3,26.4056,67.7943
+127,Dhokabad,Khyber Pakhtunkhwa,North,Tier-3,36.2294,70.5775
+128,Lalpinddera,Punjab,Central,Tier-3,31.2628,
+129,Dhokpindchak,Sindh,South,Tier-3,24.6012,69.919
+130,Kilatando,Punjab,Central,Tier-3,32.0714,73.3593
+131,Bastigarhgola,Punjab,Central,Tier-3,29.6087,71.5341
+132,Nausaraishah,Sindh,South,Tier-3,24.8139,66.8848
+133,Walathaldera,Punjab,Central,Tier-3,29.5551,72.678
+134,Nagarshahbasti,Sindh,South,Tier-3,24.1171,68.8405
+135,Khurdkalan,Punjab,Central,Tier-3,,71.0909
+136,Bhalkot,Punjab,Central,Tier-3,27.195,72.7773
+137,Marikalan,Sindh,South,Tier-3,23.7699,66.8053
+138,Bhaltando,Sindh,South,Tier-3,27.2668,70.5264
+139,Dhokderadera,Punjab,Central,Tier-3,29.0933,72.7199
+140,Marigul,Punjab,Central,Tier-3,30.8485,73.4392
+141,Gulthalkalan,Punjab,Central,Tier-3,32.4394,73.1842
+142,Morali,Khyber Pakhtunkhwa,North,Tier-3,34.0282,72.3875
+143,Morshahali,Punjab,Central,Tier-3,31.8747,72.2357
+144,Marilal,Punjab,Central,Tier-3,31.7718,
+145,Jhang,Punjab,Central,Tier-3,31.27,72.32
+146,Nagargarh,Sindh,South,Tier-3,26.2393,67.2143
+147,Thalshahpind,Balochistan,South,Tier-3,29.0107,66.5391
+148,Garhmarimian,Punjab,Central,Tier-3,,70.6304
+149,Rahaligul,Punjab,Central,Tier-3,30.2949,72.1228
+150,Chakbasti,Khyber Pakhtunkhwa,North,Tier-3,34.6503,71.2149
+151,Mordhok,Sindh,South,Tier-3,24.9493,69.1641
+152,Kotdhokrah,Punjab,Central,Tier-3,30.3732,
+153,Nagarkila,Punjab,Central,Tier-3,32.1246,73.174
+154,Kotgulmari,Sindh,South,Tier-3,24.9427,68.0522
+155,Shahjand,Balochistan,South,Tier-3,28.6663,65.7136
+156,Naupindgarh,Sindh,South,Tier-3,,69.2974
+157,Abadali,Sindh,South,Tier-3,28.1584,65.8573
+158,Garhmari,Sindh,South,Tier-3,25.5815,68.0324
+159,Nauali,Punjab,Central,Tier-3,30.3669,72.1088
+160,Khurdkalanthal,Balochistan,South,Tier-3,30.2085,66.8318
+161,Naubhalkhan,Balochistan,South,Tier-3,30.0018,
+162,Dhoknaubhal,Punjab,Central,Tier-3,31.0191,70.7638
+163,Kilagarhpind,Punjab,Central,Tier-3,32.7549,74.6648
+164,Naukalanpind,Balochistan,South,Tier-3,28.8479,64.8484
+165,Morkhanmor,Sindh,South,Tier-3,25.7741,67.4773
+166,Marigola,Sindh,South,Tier-3,25.4907,68.5801
+167,Shahkot,Punjab,Central,Tier-3,32.5049,72.9565
+168,Mordera,Sindh,South,Tier-3,26.6443,70.151
+169,Pindabad,Punjab,Central,Tier-3,30.0175,70.6414
+170,Kilabastilal,Khyber Pakhtunkhwa,North,Tier-3,34.4556,70.5583
+171,Kilachakkila,Sindh,South,Tier-3,,68.6995
+172,Nagarkhan,Punjab,Central,Tier-3,32.4884,71.1213
+173,Gulshahabad,Balochistan,South,Tier-3,,66.8451
+174,Chakmian,Sindh,South,Tier-3,23.8871,68.1418
+175,Walawala,Balochistan,South,Tier-3,28.8768,61.9669
+176,Shahbastigola,Balochistan,South,Tier-3,28.1969,62.9866
+177,Kalankot,Punjab,Central,Tier-3,29.797,73.6973
+178,Gujrat,Punjab,Central,Tier-3,32.57,74.08
+179,Khurdgulgul,Sindh,South,Tier-3,25.3335,66.7535
+180,Khantandowala,Punjab,Central,Tier-3,29.7644,73.4515
+181,Mianjand,Azad Kashmir,North,Tier-3,35.5822,74.5413
+182,Tandonagar,Punjab,Central,Tier-3,,71.6402
+183,Kalandhok,Khyber Pakhtunkhwa,North,Tier-3,34.2505,72.0669
+184,Nagarbasti,Unknown,Central,Tier-3,32.6465,73.2381
+185,Khanmian,Punjab,Central,Tier-3,30.5738,73.2528
+186,Lalpindmian,Punjab,Central,Tier-3,29.355,72.1601
+187,Purdera,Punjab,Central,Tier-3,32.9833,72.0087
+188,Nagarthalnau,Azad Kashmir,North,Tier-3,36.0482,75.0807
+189,Derakalanjand,Punjab,Central,Tier-3,31.7694,71.119
+190,Thalnausarai,Punjab,Central,Tier-3,29.6436,73.7771
+191,Khurdkilamor,Punjab,Central,Tier-3,31.6776,72.4299
+192,Mianalijand,Sindh,South,Tier-3,24.9759,
+193,Kalanderakhurd,Punjab,Central,Tier-3,30.0252,
+194,Jandjandbhal,Punjab,Central,Tier-3,28.1103,73.7192
+195,Garhali,Punjab,Central,Tier-3,31.0274,71.1434
+196,Lalchakgola,Khyber Pakhtunkhwa,North,Tier-3,33.1427,71.9292
+197,Maridhoklal,Punjab,Central,Tier-3,30.8917,73.48
+198,Sheikhupura,Punjab,Central,Tier-3,31.71,73.98
+199,Purtando,Khyber Pakhtunkhwa,North,Tier-3,35.522,71.3817
+200,Chakthalpind,Khyber Pakhtunkhwa,North,Tier-3,34.2745,70.6305
+201,Chakpindmor,Sindh,South,Tier-3,24.5833,67.6176
+202,Derapurjand,Balochistan,South,Tier-3,27.1531,64.1556
+203,Walabastichak,Punjab,Central,Tier-3,32.3355,70.8943
+204,Derabhal,Sindh,South,Tier-3,,68.8932
+205,Miannagardhok,Punjab,Central,Tier-3,31.3108,72.8089
+206,Maribhalchak,Punjab,Central,Tier-3,32.4987,72.5256
+207,Khanali,Punjab,Central,Tier-3,29.7454,71.9472
+208,Garhpursarai,Punjab,Central,Tier-3,30.7696,70.507
+209,Rahnagarnau,Punjab,Central,Tier-3,32.228,73.7344
+210,Jandkila,Punjab,Central,Tier-3,29.4675,74.5928
+211,Bhalgola,Punjab,Central,Tier-3,29.0723,72.1161
+212,Shahsarai,Sindh,South,Tier-3,24.9671,68.7755
+213,Morkhurd,Punjab,Central,Tier-3,32.4468,73.7644
+214,Tandothal,Khyber Pakhtunkhwa,North,Tier-3,,71.2598
+215,Naugarhthal,Punjab,Central,Tier-3,31.8822,72.9616
+216,Naupurkalan,Khyber Pakhtunkhwa,North,Tier-3,36.5005,71.9008
+217,Laldera,Punjab,Central,Tier-3,30.0349,74.2589
+218,Kotpindpind,Sindh,South,Tier-3,27.0257,69.7994
+219,Jandbhal,Punjab,Central,Tier-3,31.2932,72.2865
+220,Jandchakgarh,Punjab,Central,Tier-3,32.1465,73.7918
+221,Thalpur,Punjab,Central,Tier-3,30.2288,
+222,Goladhok,Punjab,Central,Tier-3,32.8757,73.1374
+223,Pindderalal,Sindh,South,Tier-3,26.3769,69.5037
+224,Derakhurdkila,Sindh,South,Tier-3,25.5615,67.2276
+225,Garhabadtando,Balochistan,South,Tier-3,28.5804,64.7726
+226,Golashahbasti,Khyber Pakhtunkhwa,North,Tier-3,34.2089,71.3008
+227,Alikhan,Punjab,Central,Tier-3,31.9637,73.0265
+228,Marialirah,Unknown,North,Tier-3,35.1336,70.8299
+229,Mornagar,Khyber Pakhtunkhwa,North,Tier-3,33.7967,74.8361
+230,Lalmari,Punjab,Central,Tier-3,29.8803,72.0736
+231,Guldera,Punjab,Central,Tier-3,31.4615,72.6691
+232,Morgul,Khyber Pakhtunkhwa,North,Tier-3,33.5035,71.7749
+233,Mormor,Punjab,Central,Tier-3,31.6105,74.5687
+234,Walachak,Punjab,Central,Tier-3,33.1223,72.3153
+235,Dhokkhanlal,Khyber Pakhtunkhwa,North,Tier-3,33.8052,71.7095
+236,Khanlal,Sindh,South,Tier-3,24.7061,70.7342
+237,Rahlalrah,Punjab,Central,Tier-3,31.0434,71.2507
+238,Maripurabad,Balochistan,South,Tier-3,,65.464
+239,Bhalpur,Punjab,Central,Tier-3,30.3043,72.0917
+240,Deralalkhurd,Khyber Pakhtunkhwa,North,Tier-3,33.0081,72.9886
+241,Purchakdera,Khyber Pakhtunkhwa,North,Tier-3,34.9771,72.9856
+242,Dhokgulmian,Punjab,Central,Tier-3,32.0135,70.3955
+243,Thalmian,Balochistan,South,Tier-3,26.0277,66.363
+244,Chakgarh,Khyber Pakhtunkhwa,North,Tier-3,33.9122,
+245,Shahkhurd,Sindh,South,Tier-3,27.1294,68.6451
+246,Nagarchak,Khyber Pakhtunkhwa,North,Tier-3,33.4664,73.2212
+247,Garhtando,Punjab,Central,Tier-3,30.2064,71.5097
+248,Thalsaraidhok,Punjab,Central,Tier-3,,73.3172
+249,Nauthaltando,Gilgit-Baltistan,North,Tier-3,34.8017,75.7053
+250,Marimiankhurd,Punjab,Central,Tier-3,30.4185,73.2399
+251,Bastigola,Punjab,Central,Tier-3,31.5498,72.0073
+252,Thalkhurd,Khyber Pakhtunkhwa,North,Tier-3,32.9191,71.8071
+253,Dhokkhanmian,Punjab,Central,Tier-3,31.7635,73.5595
+254,Kotthalgola,Punjab,Central,Tier-3,30.5945,72.9058
+255,Golalalshah,Punjab,Central,Tier-3,29.15,
+256,Turbat,Balochistan,South,Tier-3,26.0,63.05
+257,Khurdali,Punjab,Central,Tier-3,30.196,72.7916
+258,Derabastipur,Punjab,Central,Tier-3,31.8776,73.5257
+259,Chakkalannagar,Sindh,South,Tier-3,26.3287,69.0735
+260,Derawala,Balochistan,South,Tier-3,28.1272,
+261,Jandbhalwala,Punjab,Central,Tier-3,33.1924,74.4456
+262,Walaabad,Punjab,Central,Tier-3,31.9951,72.2121
+263,Walamorkila,Punjab,Central,Tier-3,33.6142,72.2032
+264,Golaabadnagar,Punjab,Central,Tier-3,31.3425,71.6945
+265,Dhokmian,Punjab,Central,Tier-3,32.5319,73.8065
+266,Abadjanddera,Sindh,South,Tier-3,27.6543,69.2298
+267,Walakot,Punjab,Central,Tier-3,30.305,72.9242
+268,Mianaliwala,Sindh,South,Tier-3,23.7049,69.2911
+269,Kilapur,Unknown,South,Tier-3,25.6959,67.7296
+270,Golatando,Punjab,Central,Tier-3,30.0288,72.7278
+271,Nauthalmor,Sindh,South,Tier-3,25.7962,67.8579
+272,Kalantando,Balochistan,South,Tier-3,27.6892,64.2854
+273,Walabastipind,Punjab,Central,Tier-3,31.8948,
+274,Bastimianpur,Khyber Pakhtunkhwa,North,Tier-3,34.798,72.7518
+275,Khangarhkalan,Khyber Pakhtunkhwa,North,Tier-3,35.7342,72.4449
+276,Alithalshah,Khyber Pakhtunkhwa,North,Tier-3,33.7775,72.1129
+277,Dhokgarh,Sindh,South,Tier-3,25.9099,68.7388
+278,Kalankilamari,Punjab,Central,Tier-3,30.8535,71.3763
+279,Kilaalikhan,Khyber Pakhtunkhwa,North,Tier-3,33.9079,71.3836
+280,Garhgulpind,Punjab,Central,Tier-3,30.0271,72.0946
+281,Rawalpindi,Punjab,Central,Metro,33.6,73.04
+282,Kilabhal,Unknown,Central,Tier-3,31.0963,73.0656
+283,Muzaffarabad,Azad Kashmir,North,Tier-3,,73.47
+284,Rahnagargola,Gilgit-Baltistan,North,Tier-3,35.5872,73.8289
+285,Pindderanau,Khyber Pakhtunkhwa,North,Tier-3,36.29,
+286,Naulal,Sindh,South,Tier-3,25.0072,69.3544
+287,Walalalabad,Punjab,Central,Tier-3,31.5008,69.9583
+288,Marimian,Khyber Pakhtunkhwa,North,Tier-3,34.9974,71.9874
+289,Kalanjandkot,Punjab,Central,Tier-3,32.659,73.688
+290,Rahdhokdera,Sindh,South,Tier-3,27.5201,68.3946
+291,Dera Ismail Khan,Khyber Pakhtunkhwa,North,Tier-3,31.83,70.9
+292,Abadbasti,Punjab,Central,Tier-3,30.5412,73.4551
+293,Shahalimor,Khyber Pakhtunkhwa,North,Tier-3,33.4218,70.8887
+294,Gulkilamari,Unknown,Central,Tier-3,33.0508,74.3579
+295,Mormorchak,Punjab,Central,Tier-3,30.1277,72.4499
+296,Rahbhalshah,Unknown,North,Tier-3,32.1288,70.9635
+297,Khanbhal,Sindh,South,Tier-3,24.5536,68.9963
+298,Garhbhal,Khyber Pakhtunkhwa,North,Tier-3,33.2688,72.3546
+299,Tandosarai,Sindh,South,Tier-3,25.5532,67.6738
+300,Pindpindjand,Sindh,South,Tier-3,26.9275,69.5501
+301,Bhalrah,Unknown,South,Tier-3,31.5086,64.6509
+302,Dhoklalbasti,Punjab,Central,Tier-3,31.1628,72.0806
+303,Marigarhkot,Punjab,Central,Tier-3,32.8857,73.2399
+304,Laljand,Khyber Pakhtunkhwa,North,Tier-3,32.3426,74.0675
+305,Bastimaribhal,Punjab,Central,Tier-3,31.335,72.3449
+306,Nagargarhkhan,Punjab,Central,Tier-3,31.9945,72.353
+307,Aligoladhok,Gilgit-Baltistan,North,Tier-3,34.2485,74.3861
+308,Purbhalrah,Punjab,Central,Tier-3,31.1242,72.6807
+309,Shahrah,Punjab,Central,Tier-3,31.7077,73.1692
+310,Bhalmariabad,Sindh,South,Tier-3,25.7955,65.0307
+311,Khanwala,Balochistan,South,Tier-3,,65.285
+312,Chakkhurdgul,Punjab,Central,Tier-3,31.5008,70.6479
+313,Thalbastiwala,Punjab,Central,Tier-3,31.6766,72.9737
+314,Chaksaraimari,Khyber Pakhtunkhwa,North,Tier-3,,71.5576
+315,Lalbasti,Sindh,South,Tier-3,25.3627,69.1809
+316,Bastithal,Punjab,Central,Tier-3,34.1172,73.0102
+317,Garhkotrah,Punjab,Central,Tier-3,32.8749,73.666
+318,Thalgarh,Balochistan,South,Tier-3,27.7031,65.2648
+319,Thalkot,Sindh,South,Tier-3,25.8702,68.6648
+320,Lalrah,Balochistan,South,Tier-3,27.3038,66.3644
+321,Deradhok,Punjab,Central,Tier-3,31.511,72.414
+322,Bhalchakjand,Balochistan,South,Tier-3,30.1552,65.2856
+323,Bastishahrah,Punjab,Central,Tier-3,29.6185,74.108
+324,Rahdhok,Punjab,Central,Tier-3,32.2695,74.5572
+325,Garhshah,Sindh,South,Tier-3,25.4896,69.56
+326,Dhokkhurd,Punjab,Central,Tier-3,32.0343,71.6859
+327,Purgarhmari,Sindh,South,Tier-3,26.1873,66.9349
+328,Khankotrah,Khyber Pakhtunkhwa,North,Tier-3,32.9811,74.1811
+329,Bannu,Khyber Pakhtunkhwa,North,Tier-3,32.99,70.6
+330,Rahgola,Sindh,South,Tier-3,25.7519,67.4894
+331,Thalali,Punjab,Central,Tier-3,32.7568,71.7883
+332,Purkila,Punjab,Central,Tier-3,29.8794,70.3477
+333,Dhokbhalmian,Khyber Pakhtunkhwa,North,Tier-3,34.1046,72.9468
+334,Khurdpurtando,Punjab,Central,Tier-3,30.6688,72.874
+335,Garhkalankot,Sindh,South,Tier-3,25.7594,70.086
+336,Khansarai,Khyber Pakhtunkhwa,North,Tier-3,34.6412,72.8194
+337,Deratandomari,Punjab,Central,Tier-3,30.9749,72.0253
+338,Chakmorkalan,Punjab,Central,Tier-3,32.6983,74.9756
+339,Morshahkhurd,Sindh,South,Tier-3,27.6129,70.5053
+340,Rahpur,Punjab,Central,Tier-3,31.4169,74.4966
+341,Deragul,Khyber Pakhtunkhwa,North,Tier-3,33.8275,72.4811
+342,Nagargola,Punjab,Central,Tier-3,32.4419,72.5607
+343,Kilagola,Sindh,South,Tier-3,24.9519,68.2216
+344,Gulpurjand,Sindh,South,Tier-3,23.8802,68.4212
+345,Golabastipind,Punjab,Central,Tier-3,33.2751,71.9742
+346,Rahim Yar Khan,Punjab,Central,Tier-3,28.42,70.3
+347,Islamabad,Islamabad Capital Territory,North,Metro,33.68,73.05
+348,Abadpindsarai,Punjab,Central,Tier-3,31.6426,71.13
+349,Deraderadhok,Punjab,Central,Tier-3,29.5111,74.1487
+350,Marirahbasti,Khyber Pakhtunkhwa,North,Tier-3,34.6055,70.2925
+351,Bastikhurdnagar,Sindh,South,Tier-3,25.3654,67.8705
+352,Mariwala,Khyber Pakhtunkhwa,North,Tier-3,36.2188,70.2588
+353,Sarailalpur,Punjab,Central,Tier-3,27.6785,72.3036
+354,Walajand,Khyber Pakhtunkhwa,North,Tier-3,,
+355,Lallalali,Punjab,Central,Tier-3,31.1788,73.599
+356,Kotgarh,Punjab,Central,Tier-3,30.4787,72.1805
+357,Naugolarah,Sindh,South,Tier-3,24.4519,68.7276
+358,Pindgarhgarh,Sindh,South,Tier-3,26.1482,
+359,Lalchakkhan,Sindh,South,Tier-3,,68.7076
+360,Chakmari,Punjab,Central,Tier-3,32.3717,73.1596
+361,Gulgarh,Sindh,South,Tier-3,24.2854,68.2846
+362,Marichakgul,Punjab,Central,Tier-3,31.4828,74.232
+363,Purdhok,Sindh,South,Tier-3,26.2523,69.7294
+364,Dhokkhan,Unknown,Central,Tier-3,30.173,71.3468
+365,Garhnagartando,Balochistan,South,Tier-3,29.935,65.3811
+366,Kotbhal,Khyber Pakhtunkhwa,North,Tier-3,33.265,71.7981
+367,Rahmarisarai,Punjab,Central,Tier-3,31.16,73.1175
+368,Dhokdhokali,Sindh,South,Tier-3,24.6286,67.6304
+369,Thalkalan,Sindh,South,Tier-3,25.0861,69.5746
+370,Kalanpur,Punjab,Central,Tier-3,31.7455,73.0508
+371,Gilgit,Gilgit-Baltistan,North,Tier-3,35.92,74.31
+372,Tandolallal,Sindh,South,Tier-3,25.9981,67.8911
+373,Thalmianmian,Khyber Pakhtunkhwa,North,Tier-3,34.8474,70.5848
+374,Alijand,Punjab,Central,Tier-3,32.7083,73.4423
+375,Purderashah,Sindh,South,Tier-3,24.3417,67.5638
+376,Mianabad,Balochistan,South,Tier-3,28.9255,66.1851
+377,Chiniot,Punjab,Central,Tier-3,31.72,72.98
+378,Abadkot,Sindh,South,Tier-3,25.5735,69.0897
+379,Mingora,Khyber Pakhtunkhwa,North,Tier-3,34.77,72.36
+380,Purlal,Punjab,Central,Tier-3,30.1569,72.1882
+381,Gulsarai,Khyber Pakhtunkhwa,North,Tier-3,32.5397,72.1036
+382,Nausarai,Khyber Pakhtunkhwa,North,Tier-3,33.775,70.9598
+383,Golakilamian,Punjab,Central,Tier-3,31.8408,71.3052
+384,Shahmianabad,Sindh,South,Tier-3,27.2011,70.4228
+385,Walarah,Punjab,Central,Tier-3,,74.3025
+386,Shahthalmor,Balochistan,South,Tier-3,28.0528,67.1354
+387,Kalandhokgul,Balochistan,South,Tier-3,27.4941,64.9788
+388,Gulkhurdmari,Balochistan,South,Tier-3,28.4502,65.6031
+389,Marikhandhok,Punjab,Central,Tier-3,30.9063,74.0529
+390,Purthalmian,Khyber Pakhtunkhwa,North,Tier-3,33.3138,71.1797
+391,Sibi,Balochistan,South,Tier-3,29.54,67.88
+392,Mirpur,Azad Kashmir,North,Tier-3,33.15,73.75
+393,Nagarmian,Unknown,North,Tier-3,32.9735,69.682
+394,Attock,Punjab,Central,Tier-3,33.77,72.36
+395,Skardu,Gilgit-Baltistan,North,Tier-3,,75.63
+396,Naushahgarh,Azad Kashmir,North,Tier-3,33.4081,72.9543
+397,Dhokpindmor,Sindh,South,Tier-3,27.0286,69.2663
+398,Miankhurd,Punjab,Central,Tier-3,,75.5202
+399,Kotalinau,Sindh,South,Tier-3,25.1145,69.0948
+400,Sarainagarkalan,Unknown,North,Tier-3,36.8743,75.2974
+401,Kasur,Punjab,Central,Tier-3,31.12,74.45
+402,Thalthalnau,Punjab,Central,Tier-3,29.5703,72.1686
+403,Alipur,Punjab,Central,Tier-3,30.708,72.3768
+404,Bhalwala,Balochistan,South,Tier-3,,66.5291
+405,Walaali,Sindh,South,Tier-3,27.2846,70.114
+406,Rahchak,Sindh,South,Tier-3,25.4799,67.8174
+407,Nagarkotkila,Punjab,Central,Tier-3,29.5488,72.9922
+408,Derakalankhan,Khyber Pakhtunkhwa,North,Tier-3,32.2197,70.1488
+409,Sukkur,Sindh,South,Tier-2,27.7,68.86
+410,Nagarnaubhal,Sindh,South,Tier-3,26.9496,68.0914
+411,Khurddhok,Sindh,South,Tier-3,28.3951,67.0395
+412,Abaddhokkila,Khyber Pakhtunkhwa,North,Tier-3,32.5977,71.9273
+413,Dhokmor,Punjab,Central,Tier-3,30.8637,72.495
+414,Thalthalthal,Gilgit-Baltistan,North,Tier-3,36.9653,79.0002
+415,Alichaknau,Punjab,Central,Tier-3,29.7121,73.0034
+416,Golagulbasti,Khyber Pakhtunkhwa,North,Tier-3,32.1967,70.2465
+417,Gulwala,Sindh,South,Tier-3,25.5043,71.2966
+418,Kalannagar,Sindh,South,Tier-3,25.7749,67.7991
+419,Purmarijand,Balochistan,South,Tier-3,25.4607,64.6717
+420,Mianthal,Sindh,South,Tier-3,26.2329,67.9561
+421,Saraiwala,Sindh,South,Tier-3,25.0714,69.0034
+422,Alikot,Balochistan,South,Tier-3,28.2312,66.4501
+423,Kotpurkot,Sindh,South,Tier-3,26.3019,66.3603
+424,Mianmor,Khyber Pakhtunkhwa,North,Tier-3,34.3895,73.2988
+425,Gulgul,Punjab,Central,Tier-3,31.0824,72.8603
+426,Hyderabad,Sindh,South,Tier-2,25.39,68.37
+427,Bhalrahbhal,Punjab,Central,Tier-3,31.2823,72.2258
+428,Jandchak,Balochistan,South,Tier-3,29.1681,65.5918
+429,Golamaribhal,Punjab,Central,Tier-3,31.5694,
+430,Rahgul,Punjab,Central,Tier-3,31.9861,73.8232
+431,Chaktando,Gilgit-Baltistan,North,Tier-3,34.4948,73.6704
+432,Garhshahpur,Punjab,Central,Tier-3,28.489,72.8614
+433,Walashah,Balochistan,South,Tier-3,29.406,66.3049
+434,Sargodha,Punjab,Central,Tier-2,32.08,72.67
+435,Kalankhurdkalan,Azad Kashmir,North,Tier-3,34.942,74.3092
+436,Nagarnagar,Punjab,Central,Tier-3,29.1625,73.1131
+437,Morlalnau,Punjab,Central,Tier-3,32.9681,72.0247
+438,Aliwalalal,Punjab,Central,Tier-3,31.2088,72.2405
+439,Khanmarithal,Sindh,South,Tier-3,,68.2289
+440,Thalkotabad,Khyber Pakhtunkhwa,North,Tier-3,33.7729,71.6364
+441,Nagarmari,Punjab,Central,Tier-3,32.5429,74.094
+442,Tandojand,Unknown,Central,Tier-3,32.1836,74.7336
+443,Khanrah,Khyber Pakhtunkhwa,North,Tier-3,31.9665,72.7077
+444,Pindgola,Sindh,South,Tier-3,27.0948,69.3501
+445,Chaksaraibasti,Sindh,South,Tier-3,23.5417,67.4193
+446,Pindnau,Punjab,Central,Tier-3,30.9646,
+447,Rahpindjand,Sindh,South,Tier-3,24.889,68.6362
+448,Thalpurpind,Punjab,Central,Tier-3,29.7883,71.1693
+449,Waladhok,Punjab,Central,Tier-3,31.4461,73.1576
+450,Lahore,Punjab,Central,Metro,31.52,74.36
+451,Tandoderagul,Punjab,Central,Tier-3,31.2512,74.0833
+452,Bhalchak,Punjab,Central,Tier-3,31.4176,74.1221
+453,Khuzdar,Balochistan,South,Tier-3,27.81,66.62
+454,Alisarailal,Balochistan,South,Tier-3,27.3875,67.4431
+455,Pindguldera,Punjab,Central,Tier-3,29.8461,71.9754
+456,Quetta,Balochistan,South,Tier-2,30.18,66.99
+457,Kilanau,Khyber Pakhtunkhwa,North,Tier-3,35.8281,71.4929
+458,Bastichak,Sindh,South,Tier-3,26.9626,68.0393
+459,Bastimor,Punjab,Central,Tier-3,31.7374,72.7689
+460,Chakwala,Sindh,South,Tier-3,,68.3716
+461,Deraabad,Unknown,South,Tier-3,30.5469,66.5004
+462,Nagartando,Punjab,Central,Tier-3,30.1716,74.9043
+463,Pindlal,Punjab,Central,Tier-3,31.9363,72.424
+464,Jhelum,Punjab,Central,Tier-3,32.93,73.73
+465,Garhkhan,Punjab,Central,Tier-3,32.1981,
+466,Purgulgul,Punjab,Central,Tier-3,29.6927,72.6036
+467,Saraigola,Punjab,Central,Tier-3,33.1091,71.6769
+468,Purabad,Balochistan,South,Tier-3,27.6514,66.5727
+469,Thalkhan,Punjab,Central,Tier-3,31.1071,72.6167
+470,Aligul,Punjab,Central,Tier-3,30.3463,72.4733
+471,Mirpur Khas,Sindh,South,Tier-3,25.53,69.01
+472,Garhlalthal,Sindh,South,Tier-3,25.8178,67.86
+473,Rahkalan,Balochistan,South,Tier-3,28.5056,65.4626
+474,Kilawala,Punjab,Central,Tier-3,31.2688,74.204
+475,Golakhan,Punjab,Central,Tier-3,30.5772,72.3511
+476,Kotkalandhok,Punjab,Central,Tier-3,31.3774,72.7719
+477,Nagarbastigarh,Sindh,South,Tier-3,26.4333,66.234
+478,Shahmorbhal,Punjab,Central,Tier-3,32.9045,70.3345
+479,Chakpind,Punjab,Central,Tier-3,31.649,72.1159
+480,Gullal,Punjab,Central,Tier-3,31.8069,71.6122
+481,Tandochakjand,Punjab,Central,Tier-3,30.6306,73.935
+482,Pindchakchak,Punjab,Central,Tier-3,31.1178,73.287
+483,Morabad,Khyber Pakhtunkhwa,North,Tier-3,31.4629,
+484,Abadrahjand,Sindh,South,Tier-3,25.3795,67.8487
+485,Garhdera,Sindh,South,Tier-3,26.4738,70.5067
+486,Thalkhurdmari,Khyber Pakhtunkhwa,North,Tier-3,35.7028,72.0295
+487,Pindpurmor,Azad Kashmir,North,Tier-3,,74.3546
+488,Golagarh,Khyber Pakhtunkhwa,North,Tier-3,33.7528,73.7453
+489,Walachakkhan,Punjab,Central,Tier-3,31.7124,71.3692
+490,Kotkhurddera,Khyber Pakhtunkhwa,North,Tier-3,33.1225,71.7733
+491,Garhthalgola,Khyber Pakhtunkhwa,North,Tier-3,33.1569,70.8177
+492,Tandoabadkalan,Punjab,Central,Tier-3,30.3953,73.1947
+493,Tandokalanchak,Punjab,Central,Tier-3,31.1402,73.3955
+494,Saraipur,Sindh,South,Tier-3,28.9853,68.703
+495,Gultandodhok,Khyber Pakhtunkhwa,North,Tier-3,33.8726,
+496,Alikilakalan,Gilgit-Baltistan,North,Tier-3,37.2503,77.033
+497,Golanaudhok,Sindh,South,Tier-3,24.0515,69.9174
+498,Walalal,Unknown,Central,Tier-3,28.1139,72.7854
+499,Marikhurdgarh,Khyber Pakhtunkhwa,North,Tier-3,32.8852,71.8037
+500,Jandgola,Khyber Pakhtunkhwa,North,Tier-3,34.7357,70.854
+501,Naualigarh,Punjab,Central,Tier-3,33.3416,73.1391
+502,Khurdchak,Khyber Pakhtunkhwa,North,Tier-3,34.1495,71.7088
+503,Mianwali,Punjab,Central,Tier-3,32.58,71.54
+504,Gulkhurdali,Punjab,Central,Tier-3,,73.0981
+505,Dhokkotpur,Khyber Pakhtunkhwa,North,Tier-3,34.6314,72.4399
+506,Bhalkalan,Khyber Pakhtunkhwa,North,Tier-3,35.0583,69.4164
+507,Derakotthal,Sindh,South,Tier-3,24.0478,66.8627
+508,Walathal,Khyber Pakhtunkhwa,North,Tier-3,32.7525,73.4346
+509,Dhokmiandera,Punjab,Central,Tier-3,33.0104,73.4383
+510,Mariabad,Unknown,North,Tier-3,34.7317,72.7371
+511,Dhokbhalmor,Sindh,South,Tier-3,27.2737,68.0609
+512,Deragolagul,Balochistan,South,Tier-3,29.5466,65.0387
+513,Khurdalirah,Sindh,South,Tier-3,25.8398,67.5714
+514,Alikotgul,Punjab,Central,Tier-3,29.5872,70.7071
+515,Alinagargola,Khyber Pakhtunkhwa,North,Tier-3,34.564,73.3821
+516,Bastilalgul,Khyber Pakhtunkhwa,North,Tier-3,35.3638,
+517,Garhpindali,Punjab,Central,Tier-3,31.4089,73.8227
+518,Jandshahrah,Punjab,Central,Tier-3,30.7581,74.0869
+519,Alikalan,Khyber Pakhtunkhwa,North,Tier-3,32.6104,71.3886
+520,Khangulnau,Sindh,South,Tier-3,27.6018,69.3089
+521,Derachak,Punjab,Central,Tier-3,31.2211,73.2614
+522,Saraimiankhan,Punjab,Central,Tier-3,30.161,73.1787
+523,Rahwala,Khyber Pakhtunkhwa,North,Tier-3,33.6548,71.6015
+524,Nagarkot,Azad Kashmir,North,Tier-3,32.8101,70.748
+525,Saraikalanbhal,Punjab,Central,Tier-3,,
+526,Purbhal,Punjab,Central,Tier-3,30.2521,73.4925
+527,Laltando,Khyber Pakhtunkhwa,North,Tier-3,32.5017,69.7314
+528,Shahkhurdkila,Balochistan,South,Tier-3,29.4651,65.8214
+529,Rahderalal,Khyber Pakhtunkhwa,North,Tier-3,34.7286,71.1556
+530,Dhokwalapind,Khyber Pakhtunkhwa,North,Tier-3,32.9266,70.3908
+531,Dhokchak,Punjab,Central,Tier-3,31.7657,71.7054
+532,Waladera,Punjab,Central,Tier-3,32.9727,72.9429
+533,Khurdnagarabad,Balochistan,South,Tier-3,28.5249,64.7963
+534,Lalkalan,Sindh,South,Tier-3,26.9243,70.1498
+535,Faisalabad,Punjab,Central,Metro,31.42,73.08
+536,Sialkot,Punjab,Central,Tier-2,32.49,74.53
+537,Pindshah,Punjab,Central,Tier-3,30.9213,72.7215
+538,Abadpurpur,Gilgit-Baltistan,North,Tier-3,37.1971,75.977
+539,Rahbhal,Sindh,South,Tier-3,26.0091,
+540,Saraidera,Sindh,South,Tier-3,23.3951,66.9773
+541,Pindsaraikhan,Khyber Pakhtunkhwa,North,Tier-3,35.0503,73.1753
+542,Pinddera,Punjab,Central,Tier-3,32.1372,73.1921
+543,Golasarai,Punjab,Central,Tier-3,31.0003,72.8105
+544,Gulshah,Punjab,Central,Tier-3,33.0408,72.3769
+545,Mianchaknagar,Punjab,Central,Tier-3,30.2885,73.3253
+546,Dhoknagarchak,Sindh,South,Tier-3,23.3071,69.1729
+547,Purkalan,Unknown,North,Tier-3,35.4295,71.2656
+548,Mardan,Khyber Pakhtunkhwa,North,Tier-2,34.2,72.04
+549,Kilatandodhok,Azad Kashmir,North,Tier-3,35.392,73.4959
+550,Mianbasti,Sindh,South,Tier-3,25.0491,67.4894
+551,Derarah,Punjab,Central,Tier-3,31.859,72.413
+552,Nagarkhurdbasti,Sindh,South,Tier-3,27.2774,
+553,Alimianbhal,Punjab,Central,Tier-3,,75.005
+554,Maribhalbasti,Punjab,Central,Tier-3,31.7865,73.5906
+555,Mianshahrah,Punjab,Central,Tier-3,29.6338,69.9157
+556,Purjand,Punjab,Central,Tier-3,29.7165,72.7325
+557,Derabasti,Unknown,South,Tier-3,27.6497,65.1887
+558,Saraimor,Punjab,Central,Tier-3,30.4805,71.9798
+559,Bhalbasti,Gilgit-Baltistan,North,Tier-3,35.5052,76.2217
+560,Bastikalan,Sindh,South,Tier-3,25.3559,65.7965
+561,Khanshahali,Sindh,South,Tier-3,26.0437,68.7223
+562,Janddhok,Punjab,Central,Tier-3,30.1259,
+563,Alideralal,Sindh,South,Tier-3,28.3398,68.0412
+564,Garhabad,Sindh,South,Tier-3,24.7648,68.6277
+565,Dhokpur,Sindh,South,Tier-3,26.5617,68.4646
+566,Kalangul,Balochistan,South,Tier-3,27.6417,66.2334
+567,Purkilabasti,Punjab,Central,Tier-3,30.1998,72.0774
+568,Tandonaulal,Khyber Pakhtunkhwa,North,Tier-3,34.5257,70.7511
+569,Purkhan,Punjab,Central,Tier-3,28.1264,73.2401
+570,Larkana,Sindh,South,Tier-3,27.56,68.21
+571,Kotkhan,Balochistan,South,Tier-3,27.9962,65.236
+572,Okara,Punjab,Central,Tier-3,30.81,73.45
+573,Maripindkalan,Balochistan,South,Tier-3,28.2568,63.7472
+574,Gulnagartando,Punjab,Central,Tier-3,31.2758,74.5864
+575,Jandpurmor,Khyber Pakhtunkhwa,North,Tier-3,32.9045,73.4519
+576,Golapind,Sindh,South,Tier-3,27.6975,67.4169
+577,Naubasti,Balochistan,South,Tier-3,28.8792,69.3835
+578,Alijandkalan,Punjab,Central,Tier-3,29.4809,71.4756
+579,Abadbastigola,Gilgit-Baltistan,North,Tier-3,35.3686,76.0263
+580,Garhmianmari,Punjab,Central,Tier-3,31.2586,76.4606
+581,Purpurthal,Unknown,South,Tier-3,30.9279,65.0814
+582,Bastinagartando,Punjab,Central,Tier-3,32.7443,72.6871
+583,Gulabadali,Sindh,South,Tier-3,24.3047,68.5176
+584,Saraigarhgarh,Sindh,South,Tier-3,26.1534,69.7035
+585,Kotlal,Sindh,South,Tier-3,26.6642,
+586,Khandhokpind,Sindh,South,Tier-3,26.4529,
+587,Purkhurdbhal,Punjab,Central,Tier-3,30.473,73.7388
+588,Marichakwala,Punjab,Central,Tier-3,33.1801,73.1217
+589,Naunaulal,Sindh,South,Tier-3,27.4322,67.3611
+590,Kilakilapind,Sindh,South,Tier-3,28.5207,69.6913
+591,Khankila,Punjab,Central,Tier-3,30.5333,71.7175
+592,Kalankhurdkhan,Punjab,Central,Tier-3,30.6977,71.3503
+593,Saraisarairah,Sindh,South,Tier-3,24.9413,70.0414
+594,Gulkilapind,Sindh,South,Tier-3,26.7422,68.4339
+595,Chakgola,Punjab,Central,Tier-3,31.1674,74.8972
+596,Chakmianshah,Sindh,South,Tier-3,27.4758,71.5149
+597,Gujranwala,Punjab,Central,Tier-2,32.16,74.19
+598,Naunagarkot,Balochistan,South,Tier-3,28.8037,65.7037
+599,Garhkiladhok,Punjab,Central,Tier-3,30.4001,71.3237
+600,Thalgola,Punjab,Central,Tier-3,29.8272,74.6179
+601,Multan,Punjab,Central,Tier-2,30.16,71.52
+602,Lalwalanagar,Khyber Pakhtunkhwa,North,Tier-3,33.787,71.2279
+603,Morrahkhan,Punjab,Central,Tier-3,31.9491,72.0524
+604,Chaksaraidhok,Gilgit-Baltistan,North,Tier-3,,74.9751
+605,Shahali,Khyber Pakhtunkhwa,North,Tier-3,35.1747,72.1067
+606,Nauwala,Balochistan,South,Tier-3,28.5777,64.7066
+607,Rahkhurdjand,Sindh,South,Tier-3,25.8081,67.3935
+608,Miannau,Punjab,Central,Tier-3,32.5302,74.8505
+609,Tandowala,Sindh,South,Tier-3,24.1724,69.4293
+610,Gulgarhdhok,Punjab,Central,Tier-3,29.7719,72.492
+611,Tandomian,Khyber Pakhtunkhwa,North,Tier-3,34.0344,72.3703
+612,Thalpindgarh,Khyber Pakhtunkhwa,North,Tier-3,35.1753,70.5555
+613,Tandogul,Azad Kashmir,North,Tier-3,36.112,72.0422
+614,Karachi,Sindh,South,Metro,24.86,67.01
+615,Pindthaljand,Punjab,Central,Tier-3,29.4421,72.3572
+616,Naupind,Punjab,Central,Tier-3,31.0512,73.332
+617,Dera Ghazi Khan,Punjab,Central,Tier-3,30.05,70.64
+618,Derajand,Punjab,Central,Tier-3,,72.866
+619,Walawalatando,Sindh,South,Tier-3,25.4694,69.6541
+620,Gulgola,Punjab,Central,Tier-3,30.7013,72.9261
+621,Jandbasti,Punjab,Central,Tier-3,30.8403,75.3432
+622,Kalankotkhurd,Khyber Pakhtunkhwa,North,Tier-3,34.4742,70.6874
+623,Purmian,Sindh,South,Tier-3,29.4017,69.6277
+624,Nagarsaraiwala,Punjab,Central,Tier-3,30.8689,73.4224
+625,Jandkhan,Sindh,South,Tier-3,26.4039,66.525
+626,Dhokkalan,Balochistan,South,Tier-3,,65.2328
+627,Deradera,Punjab,Central,Tier-3,34.7572,74.665
+628,Abadkhankhan,Khyber Pakhtunkhwa,North,Tier-3,34.0827,71.8466
+629,Gulgolakhurd,Punjab,Central,Tier-3,30.4428,72.9688
+630,Nagarpurmari,Punjab,Central,Tier-3,30.9181,74.0109
+631,Naukotrah,Punjab,Central,Tier-3,32.1983,72.2513
+632,Pindmorpur,Punjab,Central,Tier-3,32.5747,73.5063
+633,Khurdpur,Balochistan,South,Tier-3,27.8065,65.7736
+634,Alirahdhok,Gilgit-Baltistan,North,Tier-3,34.5146,75.663
+635,Abadshahgul,Sindh,South,Tier-3,24.9857,67.5613
+636,Purmarimor,Punjab,Central,Tier-3,29.5938,73.1604
+637,Kilasarai,Punjab,Central,Tier-3,30.017,72.9076
+638,Garhkila,Khyber Pakhtunkhwa,North,Tier-3,33.0713,72.9356
+639,Thatta,Sindh,South,Tier-3,24.75,67.92
+640,Khurdbastigola,Gilgit-Baltistan,North,Tier-3,35.614,75.1837
+641,Mansehra,Khyber Pakhtunkhwa,North,Tier-3,34.33,73.2
+642,Walakila,Punjab,Central,Tier-3,30.2839,72.6388
+643,Nawabshah,Sindh,South,Tier-3,26.25,68.41
+644,Nagartandorah,Sindh,South,Tier-3,26.2881,68.6657
+645,Rahdera,Sindh,South,Tier-3,26.219,69.3033
+646,Alikilagul,Punjab,Central,Tier-3,32.3267,72.5229
+647,Deraali,Punjab,Central,Tier-3,31.9504,72.2453
+648,Garhdhok,Khyber Pakhtunkhwa,North,Tier-3,34.9987,71.7371
+649,Walanagar,Sindh,South,Tier-3,27.5591,68.1782
+650,Miankilathal,Punjab,Central,Tier-3,30.7896,72.954
