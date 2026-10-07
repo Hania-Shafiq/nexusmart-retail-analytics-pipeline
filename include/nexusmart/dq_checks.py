@@ -281,6 +281,29 @@ def run_dq_gate(
                 "rule": f"nmv_diff_pct <= {max_nmv_diff}%",
                 "eval": lambda obs: obs is not None and obs <= max_nmv_diff,
             },
+            # 14. No customer with NULL rfm_segment except the Unknown row
+            {
+                "check_name": "no_customer_null_rfm_segment",
+                "sql": """
+                    SELECT COUNT(*) AS null_rfm_count
+                    FROM dw.dim_customer
+                    WHERE customer_key != -1 AND rfm_segment IS NULL;
+                """,
+                "rule": "null_rfm_count == 0 (no customer with NULL rfm_segment except Unknown row)",
+                "eval": lambda obs: obs == 0,
+            },
+            # 15. Quality score between 0 and 100
+            {
+                "check_name": "seller_quality_score_bounds",
+                "sql": """
+                    SELECT COUNT(*) AS invalid_score_count
+                    FROM dw.dim_seller
+                    WHERE seller_quality_score IS NOT NULL
+                      AND (seller_quality_score < 0.0 OR seller_quality_score > 100.0);
+                """,
+                "rule": "invalid_score_count == 0 (all seller_quality_score between 0 and 100)",
+                "eval": lambda obs: obs == 0,
+            },
         ]
 
         results: List[Dict[str, Any]] = []

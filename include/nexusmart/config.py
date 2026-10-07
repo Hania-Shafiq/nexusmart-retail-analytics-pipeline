@@ -147,4 +147,20 @@ DQ_MAX_REJECT_RATE_ORDER_ITEMS_PCT: float = float(os.getenv("DQ_MAX_REJECT_RATE_
 DQ_MAX_REJECT_RATE_RETURNS_PCT: float = float(os.getenv("DQ_MAX_REJECT_RATE_RETURNS_PCT", "3.0"))
 DQ_MAX_NMV_DIFF_PCT: float = float(os.getenv("DQ_MAX_NMV_DIFF_PCT", "5.0"))
 
+# -----------------------------------------------------------------------------
+# 6. Seller Quality Scorecard Weights & Parameters
+# -----------------------------------------------------------------------------
+# Minimum order lines required for seller eligibility (otherwise NULL / Insufficient data)
+SELLER_MIN_LINES_THRESHOLD: int = int(os.getenv("SELLER_MIN_LINES_THRESHOLD", "30"))
+
+# Score component weights (Sum = 1.00 / 100%)
+SELLER_WEIGHT_REVENUE: float = float(os.getenv("SELLER_WEIGHT_REVENUE", "0.30"))  # 30% revenue percentile
+SELLER_WEIGHT_RETURN: float = float(os.getenv("SELLER_WEIGHT_RETURN", "0.25"))    # 25% return resilience
+SELLER_WEIGHT_CANCEL: float = float(os.getenv("SELLER_WEIGHT_CANCEL", "0.20"))    # 20% fulfilment reliability
+SELLER_WEIGHT_ON_TIME: float = float(os.getenv("SELLER_WEIGHT_ON_TIME", "0.25"))  # 25% on-time delivery rate
+
+# Benchmark ceiling caps for return and cancellation rates
+SELLER_RETURN_RATE_CAP: float = float(os.getenv("SELLER_RETURN_RATE_CAP", "0.20"))  # 20% cap
+SELLER_CANCEL_RATE_CAP: float = float(os.getenv("SELLER_CANCEL_RATE_CAP", "0.20"))  # 20% cap
+
 

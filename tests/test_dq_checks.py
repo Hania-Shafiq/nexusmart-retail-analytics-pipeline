@@ -48,7 +48,7 @@ class TestDataQualityChecks(unittest.TestCase):
         run_id = f"test_run_success_{generate_run_id()}"
         results = run_dq_gate(run_id=run_id, conn=self.conn)
 
-        self.assertGreaterEqual(len(results), 13, "Expected at least 13 DQ checks to run.")
+        self.assertGreaterEqual(len(results), 15, "Expected at least 15 DQ checks to run.")
 
         check_names = {r["check_name"] for r in results}
         expected_checks = {
@@ -65,6 +65,8 @@ class TestDataQualityChecks(unittest.TestCase):
             "reject_rate_order_items",
             "reject_rate_returns",
             "nmv_reconciliation",
+            "no_customer_null_rfm_segment",
+            "seller_quality_score_bounds",
         }
         self.assertTrue(expected_checks.issubset(check_names), f"Missing checks: {expected_checks - check_names}")
 
@@ -86,7 +88,7 @@ class TestDataQualityChecks(unittest.TestCase):
             )
             rows = cur.fetchall()
 
-        self.assertGreaterEqual(len(rows), 13, "Persisted results count should match checks run.")
+        self.assertGreaterEqual(len(rows), 15, "Persisted results count should match checks run.")
         for row in rows:
             check_name, observed, rule, passed = row
             self.assertTrue(passed, f"Persisted check {check_name} should be marked passed.")

@@ -21,6 +21,7 @@ from nexusmart.load_warehouse import (
     load_staging,
     load_dimensions,
     load_fact_sales,
+    build_marts,
     log_pipeline_audit,
 )
 from nexusmart.dq_checks import run_dq_gate, DataQualityGateError
@@ -488,6 +489,29 @@ def task_load_fact_sales(**context: Any) -> None:
         )
     except Exception as exc:
         log_pipeline_audit(conn=conn, run_id=run_id, task_name="load_fact_sales", rows_read=0, rows_rejected=0, rows_loaded=0, status="FAILED", started_at=t0, error_message=str(exc))
+        raise
+    finally:
+        conn.close()
+
+
+def task_build_marts(**context: Any) -> None:
+    t0 = datetime.now(timezone.utc)
+    run_id = _get_run_id(context)
+    conn = get_connection()
+    try:
+        summary = build_marts(run_id=run_id, conn=conn)
+        tot = summary["total_customers"] + summary["total_sellers"]
+        log_pipeline_audit(
+            conn=conn, run_id=run_id, task_name="build_marts",
+            rows_read=tot, rows_rejected=0,
+            rows_loaded=tot, status="SUCCESS", started_at=t0
+        )
+    except Exception as exc:
+        log_pipeline_audit(
+            conn=conn, run_id=run_id, task_name="build_marts",
+            rows_read=0, rows_rejected=0, rows_loaded=0,
+            status="FAILED", started_at=t0, error_message=str(exc)
+        )
         raise
     finally:
         conn.close()

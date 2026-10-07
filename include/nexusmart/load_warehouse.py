@@ -591,3 +591,127 @@ def load_fact_sales(run_id: Optional[str] = None) -> Dict[str, Any]:
     finally:
         conn.close()
 
+
+def build_marts(
+    run_id: Optional[str] = None,
+    conn: Optional[PgConnection] = None,
+) -> Dict[str, Any]:
+    """
+    Executes analytical business marts transformation (sql/08_marts.sql):
+    1. Enriches dw.dim_customer with first/last order dates, cohort month,
+       lifetime orders, lifetime value, and RFM scores/segments.
+    2. Enriches dw.dim_seller with composite quality scores (0-100) and
+       performance quality bands.
+    3. Logs task execution metrics to audit.pipeline_run_log.
+
+    Args:
+        run_id: Optional execution UUID. Generated if None.
+        conn: Optional active database connection. Managed if None.
+
+    Returns:
+        Dict[str, Any]: Summary metrics for enriched customer and seller dimensions.
+    """
+    if run_id is None:
+        run_id = generate_run_id()
+
+    t0 = datetime.now(timezone.utc)
+    logger.info(f"--- STARTING BUILD MARTS TRANSFORMATION (Run ID: {run_id}) ---")
+
+    close_conn = False
+    if conn is None:
+        conn = get_connection()
+        close_conn = True
+
+    try:
+        sql_file = PROJECT_ROOT / "sql" / "08_marts.sql"
+        run_sql_file(sql_file, conn=conn)
+
+        with conn.cursor() as cur:
+            # Query Customer RFM counts
+            cur.execute(
+                """
+                SELECT 
+                    COUNT(*),
+                    COUNT(*) FILTER (WHERE rfm_segment = 'Champions'),
+                    COUNT(*) FILTER (WHERE rfm_segment = 'Loyal'),
+                    COUNT(*) FILTER (WHERE rfm_segment = 'Potential Loyalist'),
+                    COUNT(*) FILTER (WHERE rfm_segment = 'New Customers'),
+                    COUNT(*) FILTER (WHERE rfm_segment = 'At Risk'),
+                    COUNT(*) FILTER (WHERE rfm_segment = 'Hibernating'),
+                    COUNT(*) FILTER (WHERE rfm_segment = 'Needs Attention'),
+                    COUNT(*) FILTER (WHERE rfm_segment = 'No Completed Orders')
+                FROM dw.dim_customer
+                WHERE customer_key != -1;
+                """
+            )
+            cust_row = cur.fetchone()
+
+            # Query Seller Quality metrics
+            cur.execute(
+                """
+                SELECT
+                    COUNT(*),
+                    COUNT(*) FILTER (WHERE seller_quality_score IS NOT NULL),
+                    COUNT(*) FILTER (WHERE seller_quality_band = 'Excellent'),
+                    COUNT(*) FILTER (WHERE seller_quality_band = 'Good'),
+                    COUNT(*) FILTER (WHERE seller_quality_band = 'Fair'),
+                    COUNT(*) FILTER (WHERE seller_quality_band = 'At risk'),
+                    COUNT(*) FILTER (WHERE seller_quality_band = 'Insufficient data')
+                FROM dw.dim_seller
+                WHERE seller_key != -1;
+                """
+            )
+            seller_row = cur.fetchone()
+
+        summary: Dict[str, Any] = {
+            "total_customers": cust_row[0],
+            "champions": cust_row[1],
+            "loyal": cust_row[2],
+            "potential_loyalist": cust_row[3],
+            "new_customers": cust_row[4],
+            "at_risk": cust_row[5],
+            "hibernating": cust_row[6],
+            "needs_attention": cust_row[7],
+            "no_completed_orders": cust_row[8],
+            "total_sellers": seller_row[0],
+            "scored_sellers": seller_row[1],
+            "excellent_sellers": seller_row[2],
+            "good_sellers": seller_row[3],
+            "fair_sellers": seller_row[4],
+            "at_risk_sellers": seller_row[5],
+            "insufficient_data_sellers": seller_row[6],
+        }
+
+        total_rows_enriched = cust_row[0] + seller_row[0]
+
+        log_pipeline_audit(
+            conn=conn,
+            run_id=run_id,
+            task_name="build_marts",
+            rows_read=total_rows_enriched,
+            rows_rejected=0,
+            rows_loaded=total_rows_enriched,
+            status="SUCCESS",
+            started_at=t0,
+        )
+
+        logger.info(f"--- BUILD MARTS COMPLETED SUCCESSFULLY (Run ID: {run_id}) ---")
+        return summary
+    except Exception as exc:
+        log_pipeline_audit(
+            conn=conn,
+            run_id=run_id,
+            task_name="build_marts",
+            rows_read=0,
+            rows_rejected=0,
+            rows_loaded=0,
+            status="FAILED",
+            started_at=t0,
+            error_message=str(exc),
+        )
+        logger.error(f"Build marts failed: {exc}")
+        raise
+    finally:
+        if close_conn and conn is not None and not conn.closed:
+            conn.close()
+

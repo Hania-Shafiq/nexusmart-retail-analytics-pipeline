@@ -21,7 +21,8 @@ sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT / "include"))
 
 from nexusmart.db import get_connection
-from nexusmart.load_warehouse import load_dimensions, load_fact_sales, load_staging
+from nexusmart.load_warehouse import build_marts, load_dimensions, load_fact_sales, load_staging
+from nexusmart.dq_checks import run_dq_gate
 
 
 def get_warehouse_metrics() -> Dict[str, Dict[str, Any]]:
@@ -86,26 +87,30 @@ def main():
     print("=" * 115)
 
     # -------------------------------------------------------------------------
-    # PASS 1: Initial Staging, Dimension & Fact Load
+    # PASS 1: Initial Staging, Dimension, Fact, Marts & DQ Gate Load
     # -------------------------------------------------------------------------
     run_1_id = f"run_load_pass_1_{int(time.time())}"
-    print(f"\n>>> [PASS 1/2] Executing load_staging, load_dimensions & load_fact_sales (Run ID: {run_1_id})...")
+    print(f"\n>>> [PASS 1/2] Executing load_staging, load_dimensions, load_fact_sales, build_marts & run_dq_gate (Run ID: {run_1_id})...")
     load_staging(run_id=run_1_id)
     load_dimensions(run_id=run_1_id)
     recon_1 = load_fact_sales(run_id=run_1_id)
+    marts_1 = build_marts(run_id=run_1_id)
+    dq_1 = run_dq_gate(run_id=run_1_id)
     metrics_run_1 = get_warehouse_metrics()
-    print(">>> [PASS 1/2] Completed successfully.")
+    print(">>> [PASS 1/2] Completed successfully (all 15 DQ checks passed).")
 
     # -------------------------------------------------------------------------
     # PASS 2: Repeated Load to verify complete Idempotency (Zero Row Duplication)
     # -------------------------------------------------------------------------
     run_2_id = f"run_load_pass_2_{int(time.time())}"
-    print(f"\n>>> [PASS 2/2] Re-executing load_staging, load_dimensions & load_fact_sales (Run ID: {run_2_id})...")
+    print(f"\n>>> [PASS 2/2] Re-executing load_staging, load_dimensions, load_fact_sales, build_marts & run_dq_gate (Run ID: {run_2_id})...")
     load_staging(run_id=run_2_id)
     load_dimensions(run_id=run_2_id)
     recon_2 = load_fact_sales(run_id=run_2_id)
+    marts_2 = build_marts(run_id=run_2_id)
+    dq_2 = run_dq_gate(run_id=run_2_id)
     metrics_run_2 = get_warehouse_metrics()
-    print(">>> [PASS 2/2] Completed successfully.")
+    print(">>> [PASS 2/2] Completed successfully (all 15 DQ checks passed).")
 
     # -------------------------------------------------------------------------
     # Comparison & Idempotency Audit Table
@@ -160,6 +165,30 @@ def main():
     print(f"Total Allocated Shipping Fees    : Rs {recon_2['total_allocated_shipping']:,.2f}")
     print(f"Total Authoritative Order Fees   : Rs {recon_2['total_order_shipping']:,.2f}")
     print(f"Shipping Fee Allocation Diff     : Rs {recon_2['shipping_diff']:.2f} (Line sum matches deduplicated order fees within cent rounding)")
+    print("=" * 115)
+
+    # -------------------------------------------------------------------------
+    # Analytical Business Marts Verification Block
+    # -------------------------------------------------------------------------
+    print("\n" + "=" * 115)
+    print("ANALYTICAL BUSINESS MARTS RECONCILIATION BLOCK (CUSTOMER RFM & SELLER SCORECARD)")
+    print("=" * 115)
+    print(f"Total Customer Dimension Rows    : {marts_2['total_customers']:,}")
+    print(f"  - Champions (R>=4, F>=4, M>=4) : {marts_2['champions']:,}")
+    print(f"  - Loyal (F>=4)                 : {marts_2['loyal']:,}")
+    print(f"  - Potential Loyalist (R>=4,F2-3): {marts_2['potential_loyalist']:,}")
+    print(f"  - New Customers (R>=4, F=1)    : {marts_2['new_customers']:,}")
+    print(f"  - At Risk (R<=2, F>=3)         : {marts_2['at_risk']:,}")
+    print(f"  - Hibernating (R<=2, F<=2)     : {marts_2['hibernating']:,}")
+    print(f"  - Needs Attention (other)      : {marts_2['needs_attention']:,}")
+    print(f"  - No Completed Orders          : {marts_2['no_completed_orders']:,}")
+    print(f"Total Seller Dimension Rows      : {marts_2['total_sellers']:,}")
+    print(f"  - Evaluated Sellers (>=30 lines): {marts_2['scored_sellers']:,}")
+    print(f"  - Excellent (Score >= 70)      : {marts_2['excellent_sellers']:,}")
+    print(f"  - Good (Score 55-70)           : {marts_2['good_sellers']:,}")
+    print(f"  - Fair (Score 40-55)           : {marts_2['fair_sellers']:,}")
+    print(f"  - At Risk (Score < 40)         : {marts_2['at_risk_sellers']:,}")
+    print(f"  - Insufficient Data (<30 lines): {marts_2['insufficient_data_sellers']:,}")
     print("=" * 115)
 
     # -------------------------------------------------------------------------

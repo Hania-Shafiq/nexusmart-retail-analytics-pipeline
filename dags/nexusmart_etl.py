@@ -34,6 +34,7 @@ from nexusmart.etl_tasks import (
     task_load_staging,
     task_load_dimensions,
     task_load_fact_sales,
+    task_build_marts,
     task_dq_gate,
     task_mark_success,
 )
@@ -135,6 +136,11 @@ with DAG(
         python_callable=task_load_fact_sales,
     )
 
+    build_marts = PythonOperator(
+        task_id="build_marts",
+        python_callable=task_build_marts,
+    )
+
     dq_gate = PythonOperator(
         task_id="dq_gate",
         python_callable=task_dq_gate,
@@ -154,6 +160,7 @@ with DAG(
         >> load_staging
         >> load_dimensions
         >> load_fact_sales
+        >> build_marts
         >> dq_gate
         >> mark_success
     )
